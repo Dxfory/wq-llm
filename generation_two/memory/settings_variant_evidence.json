@@ -1,0 +1,635 @@
+{
+  "best_variants": [
+    {
+      "alpha_id": "WjNQmjPd",
+      "baseline_fitness": 0.09,
+      "baseline_sharpe": 0.4,
+      "classification": "improved",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0011",
+      "recommended_action": "observe_or_light_mutation",
+      "source_run_plan_id": "settings_variant_run_0013",
+      "variant_fitness": 0.15,
+      "variant_sharpe": 0.51
+    }
+  ],
+  "counts": {
+    "completed_rows": 12,
+    "failed_count": 2,
+    "failed_or_insufficient_count": 4,
+    "improved_count": 1,
+    "insufficient_count": 2,
+    "mixed_count": 1,
+    "total_rows": 14,
+    "worse_count": 10
+  },
+  "evidence_version": "settings_variant_experiment_evidence_v1",
+  "experiment_status": "weak",
+  "field_families_with_poor_outcomes": [
+    {
+      "failed_count": 0,
+      "field_family": "actual_value_fundamental",
+      "improved_count": 0,
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 2
+    },
+    {
+      "failed_count": 0,
+      "field_family": "earnings_surprise",
+      "improved_count": 0,
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 2
+    },
+    {
+      "failed_count": 0,
+      "field_family": "esg_policy",
+      "improved_count": 0,
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 2
+    },
+    {
+      "failed_count": 2,
+      "field_family": "quality_profitability",
+      "improved_count": 0,
+      "insufficient_count": 2,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 0
+    }
+  ],
+  "field_family_outcomes": [
+    {
+      "failed_count": 0,
+      "field_family": "actual_value_fundamental",
+      "improved_count": 0,
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 2
+    },
+    {
+      "failed_count": 0,
+      "field_family": "analyst_quarterly_forecast",
+      "improved_count": 1,
+      "insufficient_count": 0,
+      "mixed_count": 1,
+      "recommendation": "observe_only",
+      "total_count": 6,
+      "worse_count": 4
+    },
+    {
+      "failed_count": 0,
+      "field_family": "earnings_surprise",
+      "improved_count": 0,
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 2
+    },
+    {
+      "failed_count": 0,
+      "field_family": "esg_policy",
+      "improved_count": 0,
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 2
+    },
+    {
+      "failed_count": 2,
+      "field_family": "quality_profitability",
+      "improved_count": 0,
+      "insufficient_count": 2,
+      "mixed_count": 0,
+      "recommendation": "reduce_or_review",
+      "total_count": 2,
+      "worse_count": 0
+    }
+  ],
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "generation_policy_recommendations": {
+    "auto_submission_allowed": false,
+    "avoid_invalid_fields": [
+      "fnd44_cashflow_accruals"
+    ],
+    "enable_controlled_generation_from_this_experiment": false,
+    "enable_step12_generation_integration": false,
+    "next_recommended_step": "correlation_proxy_or_seed_quality_improvement",
+    "reasons": [
+      "improved_count/completed_rows=1/12",
+      "only one variant improved",
+      "manual settings evidence is insufficient for generation integration"
+    ],
+    "retain_queue_ids": [
+      "settings_variant_manual_queue_0011"
+    ],
+    "retained_variant_action": "observe_or_light_mutation",
+    "scale_settings_variants": false,
+    "settings_variant_experiment_status": "do_not_scale"
+  },
+  "harmful_settings_patterns": [
+    {
+      "insufficient_count": 1,
+      "mixed_count": 1,
+      "queue_ids": [
+        "settings_variant_manual_queue_0001",
+        "settings_variant_manual_queue_0009",
+        "settings_variant_manual_queue_0012"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0005",
+        "settings_variant_manual_queue_0013"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=5; neutralization=MARKET; pasteurization=Off; truncation=0.05",
+      "worse_count": 2
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0004",
+        "settings_variant_manual_queue_0006"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=8; neutralization=MARKET; pasteurization=Off; truncation=0.03",
+      "worse_count": 2
+    },
+    {
+      "insufficient_count": 1,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0007",
+        "settings_variant_manual_queue_0010"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=8; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0008"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=SECTOR; pasteurization=Off; truncation=0.03",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0002"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=STATISTICAL; pasteurization=Off; truncation=0.01",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0003"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=STATISTICAL; pasteurization=Off; truncation=0.05",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0014"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=4; neutralization=MARKET; pasteurization=Off; truncation=0.03",
+      "worse_count": 1
+    }
+  ],
+  "helpful_settings_patterns": [
+    {
+      "improved_count": 1,
+      "queue_ids": [
+        "settings_variant_manual_queue_0011"
+      ],
+      "recommended_action": "observe_or_light_mutation",
+      "settings_pattern": "decay=5; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+      "support_level": "weak_single_variant"
+    }
+  ],
+  "improved_ratio_completed": 0.083333,
+  "input_file_status": {
+    "comparison": {
+      "malformed_lines": 0,
+      "path": "generation_two\\reports\\settings_variant_comparison_report.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "results": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\settings_variant_results_filled.jsonl",
+      "record_count": 14,
+      "skipped_lines": 0,
+      "status": "ok"
+    }
+  },
+  "invalid_fields": [
+    {
+      "alpha_ids": [
+        "Vk2rEXAA"
+      ],
+      "count": 2,
+      "field": "fnd44_cashflow_accruals",
+      "queue_ids": [
+        "settings_variant_manual_queue_0009",
+        "settings_variant_manual_queue_0010"
+      ],
+      "recommended_action": "exclude_from_future_settings_variant_inputs_until_field_availability_is_verified"
+    }
+  ],
+  "keep_patterns": [
+    {
+      "improved_count": 1,
+      "queue_ids": [
+        "settings_variant_manual_queue_0011"
+      ],
+      "recommended_action": "observe_or_light_mutation",
+      "settings_pattern": "decay=5; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+      "support_level": "weak_single_variant"
+    }
+  ],
+  "overall_verdict": "mostly_unsuccessful",
+  "recommended_action": "retain settings_variant_manual_queue_0011 as observe_or_light_mutation only; do not scale settings variants",
+  "reject_patterns": [
+    {
+      "insufficient_count": 1,
+      "mixed_count": 1,
+      "queue_ids": [
+        "settings_variant_manual_queue_0001",
+        "settings_variant_manual_queue_0009",
+        "settings_variant_manual_queue_0012"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0005",
+        "settings_variant_manual_queue_0013"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=5; neutralization=MARKET; pasteurization=Off; truncation=0.05",
+      "worse_count": 2
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0004",
+        "settings_variant_manual_queue_0006"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=8; neutralization=MARKET; pasteurization=Off; truncation=0.03",
+      "worse_count": 2
+    },
+    {
+      "insufficient_count": 1,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0007",
+        "settings_variant_manual_queue_0010"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=8; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0008"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=SECTOR; pasteurization=Off; truncation=0.03",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0002"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=STATISTICAL; pasteurization=Off; truncation=0.01",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0003"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=10; neutralization=STATISTICAL; pasteurization=Off; truncation=0.05",
+      "worse_count": 1
+    },
+    {
+      "insufficient_count": 0,
+      "mixed_count": 0,
+      "queue_ids": [
+        "settings_variant_manual_queue_0014"
+      ],
+      "recommended_action": "do_not_scale_or_auto_submit",
+      "reject_reason": "non_improving_setting_variant",
+      "settings_pattern": "decay=4; neutralization=MARKET; pasteurization=Off; truncation=0.03",
+      "worse_count": 1
+    }
+  ],
+  "risk_warnings": [
+    "Evidence-only sidecar; no API, submission, simulation, database, or runtime generation action was performed.",
+    "This settings experiment was mostly unsuccessful and should not be used to scale settings variants.",
+    "Do not enable Step 12 or controlled generation integration from this experiment alone."
+  ],
+  "variants_to_reject": [
+    {
+      "alpha_id": "3qEQrO3N",
+      "baseline_fitness": 0.07,
+      "baseline_sharpe": 0.51,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; low activity / weak result; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0001",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0007",
+      "variant_fitness": -0.17,
+      "variant_sharpe": -0.99
+    },
+    {
+      "alpha_id": "3qEQrO3N",
+      "baseline_fitness": 0.07,
+      "baseline_sharpe": 0.51,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; low activity / weak result; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0002",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0008",
+      "variant_fitness": -0.04,
+      "variant_sharpe": -0.49
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "baseline_fitness": 0.11,
+      "baseline_sharpe": 0.61,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0003",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0017",
+      "variant_fitness": 0.11,
+      "variant_sharpe": 0.49
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "baseline_fitness": 0.11,
+      "baseline_sharpe": 0.61,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0004",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0018",
+      "variant_fitness": 0.01,
+      "variant_sharpe": 0.05
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "baseline_fitness": 0.13,
+      "baseline_sharpe": 0.58,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0005",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0003",
+      "variant_fitness": 0.05,
+      "variant_sharpe": 0.25
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "baseline_fitness": 0.13,
+      "baseline_sharpe": 0.58,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0006",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0004",
+      "variant_fitness": 0.05,
+      "variant_sharpe": 0.23
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "baseline_fitness": 0.19,
+      "baseline_sharpe": 0.44,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0007",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0015",
+      "variant_fitness": -0.01,
+      "variant_sharpe": -0.04
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "baseline_fitness": 0.19,
+      "baseline_sharpe": 0.44,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0008",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0016",
+      "variant_fitness": -0.01,
+      "variant_sharpe": -0.06
+    },
+    {
+      "alpha_id": "Vk2rEXAA",
+      "baseline_fitness": 0.25,
+      "baseline_sharpe": 0.75,
+      "classification": "insufficient_data",
+      "manual_notes": "known invalid field in current WQ environment: fnd44_cashflow_accruals",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0009",
+      "recommended_action": "reject_invalid_field_or_failed_variant",
+      "source_run_plan_id": "settings_variant_run_0001",
+      "variant_fitness": null,
+      "variant_sharpe": null
+    },
+    {
+      "alpha_id": "Vk2rEXAA",
+      "baseline_fitness": 0.25,
+      "baseline_sharpe": 0.75,
+      "classification": "insufficient_data",
+      "manual_notes": "known invalid field in current WQ environment: fnd44_cashflow_accruals",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0010",
+      "recommended_action": "reject_invalid_field_or_failed_variant",
+      "source_run_plan_id": "settings_variant_run_0002",
+      "variant_fitness": null,
+      "variant_sharpe": null
+    },
+    {
+      "alpha_id": "WjNQmjPd",
+      "baseline_fitness": 0.09,
+      "baseline_sharpe": 0.4,
+      "classification": "mixed",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0012",
+      "recommended_action": "do_not_retain_mixed_variant",
+      "source_run_plan_id": "settings_variant_run_0014",
+      "variant_fitness": 0.13,
+      "variant_sharpe": 0.41
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "baseline_fitness": 0.12,
+      "baseline_sharpe": 0.6,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0013",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0005",
+      "variant_fitness": 0.04,
+      "variant_sharpe": 0.23
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "baseline_fitness": 0.12,
+      "baseline_sharpe": 0.6,
+      "classification": "worse",
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 4,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0014",
+      "recommended_action": "reject_worse_variant",
+      "source_run_plan_id": "settings_variant_run_0006",
+      "variant_fitness": 0.04,
+      "variant_sharpe": 0.22
+    }
+  ]
+}

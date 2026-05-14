@@ -1,0 +1,85 @@
+{
+  "action_distribution": {
+    "mutate_heavy": 2,
+    "mutate_light": 35,
+    "observe": 135,
+    "reject": 30
+  },
+  "average_quality_score": 0.342148,
+  "average_risk_score": 0.532941,
+  "blocking_issues": [
+    "severe failure labels are too frequent"
+  ],
+  "distinct_field_families": 7,
+  "distinct_structure_families": 15,
+  "field_family_distribution": {
+    "actual/value/fundamental actual": 1,
+    "analyst forecast": 2,
+    "analyst quarterly forecast": 4,
+    "analyst yearly forecast": 1,
+    "model/qes score": 2,
+    "quality/profitability": 1,
+    "unknown": 6
+  },
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "max_ra_count": 1000,
+  "min_ra_count": 10,
+  "readiness_reasons": [
+    "selected candidate count meets minimum RA count",
+    "structure-family diversity is acceptable",
+    "field-family diversity is acceptable",
+    "field-family concentration is manageable",
+    "average risk score is manageable",
+    "reject ratio is manageable"
+  ],
+  "readiness_status": "ready",
+  "recommended_next_actions": [
+    "filter malformed/operator/submit-failed records before SA work"
+  ],
+  "reject_ratio": 0.148515,
+  "selected_combo_candidates": 17,
+  "severe_failure_distribution": {
+    "malformed_expression": 25,
+    "submit_failed": 1,
+    "unknown_operator": 4
+  },
+  "total_ra_candidates": 202,
+  "weighting_policy_summary": {
+    "equal_weight": {
+      "available": true,
+      "description": "All selected candidates receive 1 / n."
+    },
+    "inverse_risk_weight": {
+      "available": true,
+      "description": "Weights are proportional to 1 / (risk_score + epsilon), falling back to equal weight if needed."
+    },
+    "inverse_volatility_placeholder": {
+      "available": false,
+      "note": "WorldQuant concept only: stat = generate_stats(alpha); 1 / ts_std_dev(stat.returns, 252). Daily return series are not available locally, so this v1 report does not fake inverse-volatility weights.",
+      "policy": "inverse_volatility_placeholder",
+      "weights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "quality_weight": {
+      "available": true,
+      "description": "Weights are proportional to non-negative quality_score, falling back to equal weight if needed."
+    }
+  }
+}

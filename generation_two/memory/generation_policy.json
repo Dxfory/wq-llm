@@ -1,0 +1,135 @@
+{
+  "ab_hybrid_share_recommendation": 0.02,
+  "blocked_seed_families": [
+    "unknown",
+    "innovation score",
+    "analyst normal forecast",
+    "actual/value/fundamental actual",
+    "analyst yearly forecast",
+    "growth",
+    "analyst yearly balance-sheet forecast",
+    "risk/credit score",
+    "analyst balance-sheet forecast"
+  ],
+  "blocking_issues": [
+    "generation integration should remain delayed"
+  ],
+  "delay_generation_integration": true,
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "increase_field_families": [
+    "analyst quarterly forecast",
+    "model/qes score",
+    "actual/value/fundamental actual",
+    "analyst normal forecast",
+    "analyst yearly forecast",
+    "quality/profitability",
+    "analyst forecast"
+  ],
+  "increase_operators": [
+    "ts_zscore",
+    "ts_rank",
+    "ts_delta",
+    "ts_mean",
+    "rank",
+    "zscore"
+  ],
+  "max_heavy_operator_share": 0.05,
+  "mutation_share_recommendation": 0.03,
+  "next_actions": [
+    "Do not connect generation_policy.json to Step4 until blocking issues are resolved.",
+    "Do not proceed to Step 12; no keep_core_seed candidates were confirmed by seed diversity recommendations.",
+    "Do not scale settings variants; retain only observe_or_light_mutation evidence from the best variant.",
+    "Do not turn on feature flags from the policy builder.",
+    "Keep A-B hybrids as planned-only records until a safe resolver is explicitly implemented.",
+    "Keep SuperAlpha preparation analysis-only until correlation and robustness evidence improves.",
+    "Keep generation integration delayed; address blocking quality and safety issues first.",
+    "Prioritize correlation proxy / seed quality improvement before another settings-variant scale-up.",
+    "Rerun Step 11 Generation Policy so unknown-family risk reflects the latest classifier audit.",
+    "Run Seed Quality Improvement Planner before Step 12 or broader generation integration.",
+    "Select a small high-priority settings variant experiment; do not run all settings plans at once.",
+    "Treat structural duplication as secondary; focus on seed quality improvement."
+  ],
+  "policy_status": "blocked",
+  "policy_version": "memory_aware_generation_policy_v1",
+  "preferred_seed_families": [
+    "abs(and(ANALYST_YEARLY_FORECAST_FIELD,LB_10))",
+    "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))",
+    "abs(ts_delta(ts_rank(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5),LB_5))",
+    "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)",
+    "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)",
+    "ts_rank(MODEL_QES_FIELD,LB_10)",
+    "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))",
+    "ts_rank(UNKNOWN_FIELD,LB_10)",
+    "ts_min(MODEL_QES_FIELD,LB_20)",
+    "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)"
+  ],
+  "quality_gate_recommendation": {
+    "maximum_risk_score_for_mutation": 0.45,
+    "minimum_quality_score_for_mutation": 0.55,
+    "observed_reject_ratio": 0.148515,
+    "observed_severe_failure_ratio": 0.091057,
+    "reject_malformed_expression": true,
+    "reject_severe_submit_failed": true,
+    "reject_unknown_operator": true,
+    "require_quality_gate_before_generation_integration": true
+  },
+  "reasons": [
+    "A-B hybrids are planned-only with null resolved expressions",
+    "elite seeds are fewer than 20; keep mutation share conservative",
+    "research state report indicates generation integration should remain delayed",
+    "settings plans exist; recommend a small settings variant experiment only",
+    "severe failure labels are frequent; reduce mutation and hybrid shares",
+    "unknown field family appears in seed or combo memory"
+  ],
+  "reduce_field_families": [
+    "unknown",
+    "innovation score",
+    "analyst normal forecast",
+    "actual/value/fundamental actual",
+    "analyst yearly forecast",
+    "growth",
+    "analyst yearly balance-sheet forecast",
+    "risk/credit score",
+    "analyst balance-sheet forecast"
+  ],
+  "reduce_operators": [
+    "ts_corr",
+    "ts_covariance",
+    "ts_regression"
+  ],
+  "risk_warnings": [
+    "A-B hybrids are planning-only; do not submit them directly",
+    "Correlation proxy found zero keep_core_seed candidates; do not recommend Step 12",
+    "Correlation proxy is structural only, not real PnL correlation",
+    "Do not create generation_policy.json in Step 9",
+    "Do not enable full evolutionary generation yet",
+    "Do not recommend Step 12 from this proxy report alone",
+    "Do not recommend Step 12 generation integration from settings evidence alone",
+    "Do not run all settings variants at once",
+    "Do not submit A-B hybrid plans directly",
+    "Exclude invalid fields from future candidate generation and settings variants: fnd44_cashflow_accruals",
+    "Field family audit has remaining unknowns; keep as a mild warning and rerun Step 11 policy.",
+    "Invalid fields found in settings evidence: fnd44_cashflow_accruals",
+    "Only one settings variant should be retained, and only as observe_or_light_mutation evidence",
+    "Reduce unknown field family until classifier coverage improves",
+    "Seed diversity recommendations include avoid_settings_scale; do not expand settings variants",
+    "Seed diversity recommendations point to seed quality improvement before broader integration",
+    "Settings plans exist; run only a small selected experiment, not the full plan",
+    "Settings variant evidence is weak; settings variants should not be scaled",
+    "Settings variant experiment was weak; do not scale settings variants",
+    "Severe failure labels are frequent; fix safety issues before scaling",
+    "Structural diversity is not real self-correlation",
+    "Structural duplication is not the primary blocker in the current seed pool"
+  ],
+  "safe_random_share_minimum": 0.05,
+  "settings_variant_share_recommendation": 0.02,
+  "source_report_status": {
+    "blocking_issues": [],
+    "malformed_lines": 0,
+    "path": "generation_two\\reports\\research_state_report.json",
+    "reasons": [],
+    "record_count": 1,
+    "skipped_lines": 0,
+    "status": "ok"
+  }
+}

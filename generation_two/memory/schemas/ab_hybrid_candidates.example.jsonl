@@ -1,0 +1,1 @@
+{"candidate_id":"C_P0001_001","parent_a":"row_202","parent_b":"row_184","mode":"mild_corr_breaker","expression_template":"rank(A) + 0.05 * rank(B)","resolved_expression":null,"status":"planned","risk":"planning-only; requires safe expression resolver before submission"}

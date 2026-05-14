@@ -1,0 +1,5020 @@
+[
+  {
+    "id": "fnd22_as_value",
+    "description": "Value of the field",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.395,
+    "userCount": 13,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd22_value",
+    "description": "Numerical value of the specific ESG KPI for the given entity and date",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.395,
+    "userCount": 11,
+    "alphaCount": 23,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "daily_event_announcement_time",
+    "description": "Time of the announcement in the announcedDateTimeZoneId time zone",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 122,
+    "alphaCount": 339,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_announcement_time_utc",
+    "description": "Time the event was announced (UTC)",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 52,
+    "alphaCount": 80,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_earnings_release_time",
+    "description": "Time of the earnings release",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 11,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_entry_time",
+    "description": "The time when the event was entered in the dataset.",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 59,
+    "alphaCount": 146,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_entry_time_utc",
+    "description": "Time the record was first entered into the system (UTC)",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 40,
+    "alphaCount": 68,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_last_update_time",
+    "description": "Time the event record was last modified",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 43,
+    "alphaCount": 115,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_last_update_time_utc",
+    "description": "Time the record was last modified (UTC)",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 44,
+    "alphaCount": 94,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_record_end_time",
+    "description": "The time when the current record for the daily event ceased to be active.",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 40,
+    "alphaCount": 88,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_record_start_time",
+    "description": "The time when the current record for the daily event became active.",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 75,
+    "alphaCount": 198,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "daily_event_relevant_time_utc",
+    "description": "Time in UTC of the event’s key moment (often the event time; otherwise announcement time)",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 30,
+    "alphaCount": 46,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_announcement_time",
+    "description": "The UTC time at which the event was announced",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9884,
+    "userCount": 73,
+    "alphaCount": 174,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_entry_time",
+    "description": "The time when the event record was entered into the system",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9884,
+    "userCount": 119,
+    "alphaCount": 247,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_last_update_time",
+    "description": "The time when the event record was last modified",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9884,
+    "userCount": 57,
+    "alphaCount": 109,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_relevant_time_utc",
+    "description": "UTC time of the key moment for the event (usually the announced time; for scheduled events, the event time)",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9884,
+    "userCount": 51,
+    "alphaCount": 91,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_announcement_time",
+    "description": "Time the announcement is scheduled to be made, in UTC",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 53,
+    "alphaCount": 103,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_announcement_time_utc",
+    "description": "Time the announcement is scheduled/made in UTC",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 68,
+    "alphaCount": 187,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_entry_time",
+    "description": "Time when this Future Event was entered",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 74,
+    "alphaCount": 212,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_entry_time_utc",
+    "description": "Time the Future Event was entered, in UTC",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 33,
+    "alphaCount": 48,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_last_update_time",
+    "description": "Time of the last modification to the Future Event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 58,
+    "alphaCount": 145,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_last_update_time_utc",
+    "description": "Time of the last modification in UTC",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 48,
+    "alphaCount": 129,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_record_end_time",
+    "description": "End time of the S&P effective window during which this record is valid",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 34,
+    "alphaCount": 68,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_record_start_time",
+    "description": "Start time of the S&P effective window for this record",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 65,
+    "alphaCount": 164,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "future_event_relevant_time_utc",
+    "description": "Time the event occurs in UTC time zone",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 25,
+    "alphaCount": 38,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventcallbasicinfo_cancelledflag",
+    "description": "Flag indicating whether the event call was cancelled, 0=no, 1=yes",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 10,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventcallbasicinfo_fiscalquarter",
+    "description": "Fiscal quarter associated with the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 50,
+    "alphaCount": 93,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventcallbasicinfo_fiscalyear",
+    "description": "Fiscal year pertaining to the event call",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 28,
+    "alphaCount": 33,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventcallbasicinfo_postponedflag",
+    "description": "Indicator whether the event call was postponed; 0=no, 1=yes",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 7,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventerinfo_calendarmonth",
+    "description": "Calendar month of the earnings release",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventerinfo_calendaryear",
+    "description": "Calendar year of the earnings release",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 16,
+    "alphaCount": 33,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventerinfo_cancelledflag",
+    "description": "Indicator that the earnings event was canceled",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventerinfo_fiscalquarter",
+    "description": "Fiscal quarter associated with the earnings release",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 20,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventerinfo_fiscalyear",
+    "description": "Fiscal year of the earnings release",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 18,
+    "alphaCount": 30,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventerinfo_fullyearflag",
+    "description": "Flag indicating the earnings release covers a full fiscal year, 0=no, 1=yes",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 11,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventsdaily_headline",
+    "description": "Headline text for the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 15,
+    "alphaCount": 19,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_eventsdaily_situation",
+    "description": "Additional descriptive text for the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8728,
+    "userCount": 17,
+    "alphaCount": 30,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_factor",
+    "description": "Numeric amount/factor associated with the event, e.g., dividend amount or stock split ratio",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 48,
+    "alphaCount": 61,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_futureeventmkt_headline",
+    "description": "Headline for the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 8,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_futureeventmkt_situation",
+    "description": "Additional descriptive text/details for the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9305,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_keydevelopments_headline",
+    "description": "Headline text describing the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9884,
+    "userCount": 18,
+    "alphaCount": 28,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws54_keydevelopments_situation",
+    "description": "Additional descriptive narrative text about the event",
+    "dataset": {
+      "id": "news54",
+      "name": "Key Developments Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9884,
+    "userCount": 24,
+    "alphaCount": 33,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl140_qes_sinc_comp",
+    "description": "Composite factor combining both pure inflation sensitivity and interest rate sensitivity into a holistic metric of a stock's macro inflation exposure; preferred for portfolio risk modeling and thematic tilts",
+    "dataset": {
+      "id": "model140",
+      "name": "Sensitivity to the Inflation Change"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7367,
+    "userCount": 69,
+    "alphaCount": 95,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "mdl140_qes_sinc_neut",
+    "description": "Stock-level sensitivity to expected inflation changes, \"neutralized\" or adjusted to remove the contemporaneous effect of benchmark interest rate changes; captures pure inflation beta orthogonal to interest rates",
+    "dataset": {
+      "id": "model140",
+      "name": "Sensitivity to the Inflation Change"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7695,
+    "userCount": 100,
+    "alphaCount": 183,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "mdl140_qes_sinc_sensitivity",
+    "description": "Stock-level estimated “beta” sensitivity to expected inflation, specifically to changes in the 10-year breakeven inflation rate, derived from elastic net regression",
+    "dataset": {
+      "id": "model140",
+      "name": "Sensitivity to the Inflation Change"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7328,
+    "userCount": 42,
+    "alphaCount": 83,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "market_impact_indicator",
+    "description": "A numeric measure of the level of attention, novelty, or “heat” associated with a news story; higher values indicate more attention or crowding around this story",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 23,
+    "alphaCount": 25,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_action",
+    "description": "Integer code describing the lifecycle event or state (e.g. add, update, cancel), requires label-mapping for precise meaning",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 51,
+    "alphaCount": 76,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_analytics_entitlement",
+    "description": "System/internal field for permissioning or logical gating; must not be used for modeling/analytics",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9439,
+    "userCount": 47,
+    "alphaCount": 111,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_analytics_time",
+    "description": "Publication time of the analytics entry as an integer (hhmmss), region-compliant",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9439,
+    "userCount": 40,
+    "alphaCount": 61,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_action",
+    "description": "Integer code describing the type of event for the story (e.g., add, update, cancel); must be label-mapped for exact meaning using module/date-specific overlays",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 42,
+    "alphaCount": 78,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_entitlement",
+    "description": "Internal field for system permissioning or data access control; should not be used for modeling or analytics",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 32,
+    "alphaCount": 57,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_hotlevel",
+    "description": "A quantitative score representing the attention, novelty, or “heat” level of a news story; higher value indicates more crowd or news attention",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 30,
+    "alphaCount": 41,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_related_num",
+    "description": "Number of related entities or news items linked to this story; used in crowding or attention analytics",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 33,
+    "alphaCount": 45,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_relevances",
+    "description": "Degree of relevance the news has to the corresponding stock; likely a score reflecting topical/entity/stock connection",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 29,
+    "alphaCount": 61,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_time",
+    "description": "Time the news story was published, as integer in hhmmss regional format",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 36,
+    "alphaCount": 56,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_d1_version",
+    "description": "Numeric code representing the version or revision number of the story; indicates if and how the story text has been updated or changed",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 28,
+    "alphaCount": 52,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_entitlement",
+    "description": "System/internal field indicating permissioning or logical gating for access; must not be used in research or modeling as it relates only to internal Bloomberg system rules",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 41,
+    "alphaCount": 75,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_headlinetones_entitlement",
+    "description": "A system/internal field used for permissioning or logical gating; contains internal system information and must not be used for modeling or analytics",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 32,
+    "alphaCount": 52,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_headlinetones_tc_entitlement",
+    "description": "Internal system or permissioning field, used for logical gating; must be excluded from analytics or modeling",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 37,
+    "alphaCount": 75,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_headlinetones_tc_time",
+    "description": "Publication time of the news story, as integer hhmmss in region-local time",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 22,
+    "alphaCount": 38,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_headlinetones_time",
+    "description": "Publication time of the news headline, as integer hhmmss in local region timezone",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 30,
+    "alphaCount": 45,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_negative_freq",
+    "description": "Raw count of negatively scored words or tokens found in the headline; not normalized",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 38,
+    "alphaCount": 62,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_negative_score",
+    "description": "Magnitude of negative sentiment features detected in the news headline; always zero or positive",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 43,
+    "alphaCount": 87,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_positive_freq",
+    "description": "Raw count of positively scored words or tokens found in the headline; not normalized",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 27,
+    "alphaCount": 46,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_positive_score",
+    "description": "Magnitude of positive sentiment features detected in the news headline; always zero or positive",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 48,
+    "alphaCount": 106,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_previous",
+    "description": "Pointer or index referencing the previous event tuple in the same story chain or analytic sequence",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9439,
+    "userCount": 31,
+    "alphaCount": 66,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_related_num",
+    "description": "Number of stocks or entities related to or affected by the news",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 41,
+    "alphaCount": 103,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_relevances",
+    "description": "Numeric score(s) indicating how relevant the news is to the corresponding stock(s); higher values indicate stronger relevance",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 26,
+    "alphaCount": 52,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_score",
+    "description": "Composite or rolling sentiment/analytics score for a company-date or entity-date tuple within the module",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9439,
+    "userCount": 47,
+    "alphaCount": 83,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_tc_negative_freq",
+    "description": "Raw count of negatively scored tokens or words detected in the headline of the news story",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 57,
+    "alphaCount": 173,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_tc_negative_score",
+    "description": "Magnitude (float, >=0) of negative sentiment features detected in the headline by the tonal analytics model",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 45,
+    "alphaCount": 129,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_tc_positive_freq",
+    "description": "Raw count of positively scored tokens or words detected in the headline of the news story",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 21,
+    "alphaCount": 47,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_tc_positive_score",
+    "description": "Magnitude (float, >=0) of positive sentiment features detected in the headline by the tonal analytics model",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 24,
+    "alphaCount": 34,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_tc_tone_score",
+    "description": "Float value representing overall sentiment score of the news headline, typically normalized from -1 (very negative) to +1 (very positive)",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 75,
+    "alphaCount": 194,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_time",
+    "description": "Integer representing the news publication time in hhmmss format (local market time zone)",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 30,
+    "alphaCount": 54,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_tone_score",
+    "description": "General sentiment or tonality score for the news headline, normalized between -1 (most negative) to +1 (most positive)",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 44,
+    "alphaCount": 102,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_type",
+    "description": "Categorical code representing the analytic or news type, which must be dynamically label-mapped to decode its exact meaning for each dataset or time",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9439,
+    "userCount": 43,
+    "alphaCount": 75,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_action",
+    "description": "Code representing the lifecycle event of a news story (e.g., added, updated, cancelled); must be mapped to its label per module/date",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 29,
+    "alphaCount": 50,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_entitlement",
+    "description": "Integer or string for system/internal permissioning; should be excluded from analytics or modeling",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 35,
+    "alphaCount": 73,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_hotlevel",
+    "description": "Floating-point score indicating the level of attention, novelty, or \"heat\" of a news story; higher values reflect more crowding",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 14,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_related_num",
+    "description": "Number of stocks/entities related to or affected by the news story",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 29,
+    "alphaCount": 61,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_relevances",
+    "description": "Score(s) representing how relevant the news is to the corresponding stock(s)",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 21,
+    "alphaCount": 35,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_time",
+    "description": "Time when the news was published (formatted as hhmmss, region/local time)",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 26,
+    "alphaCount": 64,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_uniq_version",
+    "description": "Numeric code indicating the version or revision of the news story; used to track updates",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9373,
+    "userCount": 27,
+    "alphaCount": 46,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_value",
+    "description": "News value",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9439,
+    "userCount": 12,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws38_version",
+    "description": "Numeric code representing the version or revision number of the news story or event instance",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5744,
+    "userCount": 36,
+    "alphaCount": 63,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_analytics_category",
+    "description": "Integer code representing the analytics type or classification for the story/event, which must be dynamically label-mapped per module and date via NIO_IX overlays",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9377,
+    "userCount": 27,
+    "alphaCount": 43,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_analytics_metric_value",
+    "description": "Numeric value of the analytics metric for the news story.",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9377,
+    "userCount": 64,
+    "alphaCount": 164,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_analytics_relevance_score",
+    "description": "Composite or rolling analytics score (e.g., sentiment, attention, or relevance) for the news story at the given time point",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9377,
+    "userCount": 73,
+    "alphaCount": 167,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "article_title_text",
+    "description": "The article title",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 15,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "earliest_story_time_gap",
+    "description": "Time difference in milliseconds between the current story and the oldest similar story in the chain",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 11,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "entity_relevance_score",
+    "description": "Overall relevance of the story to the entity or subject on a 0–100 scale, with higher values more relevant",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 9,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_certainty_score",
+    "description": "Confidence score for the event classification",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 6,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_effect_magnitude",
+    "description": "Planned impact magnitude on affected entities; not yet populated (<0.1 minor, 0.1–0.9 moderate, >0.9 high)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_impact_value",
+    "description": "Impact magnitude score for the key event (0–1 scale; often unpopulated)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "event_influence_score",
+    "description": "Future feature, typically not populated; impact magnitude on affected entities where <0.1 minor, 0.1–0.9 moderate, >0.9 high",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "main_event_certainty",
+    "description": "Confidence score for the primary event classification (float)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_key_event_confidence",
+    "description": "Confidence score of the key event classification for this story",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 18,
+    "alphaCount": 24,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_novelty",
+    "description": "Novelty score within subscribed content sets (100 novel, 50 partially novel, 0 not novel)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 23,
+    "alphaCount": 59,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_novelty_newest_span",
+    "description": "Milliseconds between this story and the most recent older similar story; empty if first",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 10,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_novelty_oldest_span",
+    "description": "Milliseconds between this story and the oldest known similar story starting the novelty sequence; empty if first",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 7,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_relevance",
+    "description": "Overall relevance score of the news story to the referenced entity/entities, on a 0–100 scale where higher means more relevant (e.g., ~100 highly relevant, ~10 marginal)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 13,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_sentiment_negative_confidence",
+    "description": "Confidence score that the story is negative; higher means more confident negative classification",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 8,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_sentiment_phrase_negative",
+    "description": "Count of negative sentiment phrases detected by the bigram classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 10,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_sentiment_phrase_positive",
+    "description": "Count of positive sentiment phrases detected by the bigram classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_sentiment_positive_confidence",
+    "description": "Confidence score that the story is positive; higher means more confident positive classification",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 9,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_sentiment_words_negative",
+    "description": "Count of negative sentiment tokens detected by the unigram classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 5,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_sentiment_words_positive",
+    "description": "Count of positive sentiment tokens detected by the unigram classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_timestamp_time",
+    "description": "Time component of the story’s publication timestamp as an integer (e.g., HHMMSS or milliseconds)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 18,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_title",
+    "description": "The article title text",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws36_total_words",
+    "description": "Total tokens examined by the unigram classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7028,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "negative_phrase_count",
+    "description": "The count of negative sentiment-associated phrases detected by the bigram aspect of the classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 8,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "negative_phrase_total",
+    "description": "Count of negative sentiment phrases detected by the classifier (integer)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "negative_sentiment_certainty",
+    "description": "Confidence score that the story is negative; higher means more confident in a negative label",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "negative_sentiment_score",
+    "description": "Confidence score for negative sentiment classification (float)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "negative_token_count",
+    "description": "The count of negative sentiment-associated tokens detected by the unigram aspect of the classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "negative_word_count",
+    "description": "Count of negative-polarity words detected in the story text (integer)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "newest_story_time_gap",
+    "description": "The time in milliseconds between this story and the most recent older similar story; empty if first in sequence",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "news_headline_text_2",
+    "description": "The article title",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "novelty_score_value",
+    "description": "Novelty score of the story on a 0–100 scale (100 new, ~50 partial, 0 echo)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 2,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oldest_story_time_gap",
+    "description": "The time in milliseconds between this story and the oldest known similar story that started the current novelty sequence; empty if this story is first in the sequence",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "positive_phrase_count",
+    "description": "The count of positive sentiment-associated phrases detected by the bigram aspect of the classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "positive_phrase_total",
+    "description": "Count of positive sentiment phrases detected by the classifier (integer)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "positive_sentiment_certainty",
+    "description": "Confidence score indicating how strongly the story is classified as positive; higher values mean greater confidence",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "positive_sentiment_score_2",
+    "description": "Confidence score for positive sentiment classification (float)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "positive_token_count",
+    "description": "The count of positive sentiment-associated tokens detected by the unigram aspect of the classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "positive_word_count",
+    "description": "Count of positive-polarity words detected in the story text (integer)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "recent_story_time_gap",
+    "description": "Time span in milliseconds between the current story and the nearest newer similar story in its novelty chain; empty if none",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_entity_relevance",
+    "description": "Overall relevance of the story (0–100 scale)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 5,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_uniqueness_score",
+    "description": "Novelty score within subscribed content sets: 100 novel, 50 partially novel, 0 not novel",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 9,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "token_count_total",
+    "description": "Count of tokens examined by the unigram classifier",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7034,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "total_token_count",
+    "description": "Total number of tokens/words examined in the story (integer)",
+    "dataset": {
+      "id": "news36",
+      "name": "News Analytics Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news-sentiment",
+      "name": "News Sentiment"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.703,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "annual_price_peak",
+    "description": "The highest share price of the stock in the past 52 weeks as of the given date",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 15,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "annual_price_trough",
+    "description": "The lowest share price of the stock in the past 52 weeks as of the given date",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "composite_fundamental_score",
+    "description": "Composite score evaluating company’s fundamental quality relative to peers, across valuation, operations, and diagnostics; updated daily",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "dividend_quality_composite_score",
+    "description": "Overall numerical score (not relative) evaluating the company’s current dividend quality, historical trend, and dividend coverage (scored 0-100 where higher is better)",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "implied_price_range_maximum",
+    "description": "Implied maximum share price threshold estimated by CapitalCube analytical models",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 10,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "implied_price_range_minimum",
+    "description": "CapitalCube model's implied minimum price range for the company's stock",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 6,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "latest_implied_valuation_price",
+    "description": "CapitalCube's model-derived implied price for the company's stock as of the most recent date",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "price_position_within_annual_range",
+    "description": "Current share price’s position relative to the 52-week price range (e.g., high, median, low)",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 10,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "prior_close_price",
+    "description": "The most recent closing price of the company's stock prior to the current date",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 6,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "recent_dividend_yield_pct",
+    "description": "Most recent dividend yield percentage for the company’s stock",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 10,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "recent_earnings_momentum_score",
+    "description": "Recent average score of earnings quality or momentum, scaled 0-100",
+    "dataset": {
+      "id": "model170",
+      "name": "Asia Technical and Fundamental ranking model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9252,
+    "coverage": 0.7427,
+    "userCount": 11,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.3,
+    "themes": []
+  },
+  {
+    "id": "aggregate_director_compensation",
+    "description": "Sum of salary and bonus received by the director for the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "aggregate_director_compensation_2",
+    "description": "Sum of the director's salary and bonus for the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "annual_base_salary",
+    "description": "Base annual cash salary for the director in the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 1,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "annual_bonus_payment",
+    "description": "Bonus payment received by the director during the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "board_nationality_diversity_ratio",
+    "description": "Proportion of executive directors from different countries on the board",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 5,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "board_nationality_diversity_ratio_2",
+    "description": "Proportion of directors from different countries among executive directors (board nationality diversity)",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 11,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "bonus_proportion_total_comp",
+    "description": "Bonus amount as a proportion of total direct compensation excluding defined contribution pension",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "bonus_to_compensation_ratio",
+    "description": "Bonus as a proportion of total direct compensation less defined contribution pension for the director",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "compensation_change_percent",
+    "description": "Percentage change in the director's total compensation compared to the previous reporting period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "compensation_change_percent_2",
+    "description": "Percentage change in total compensation from previous report period for the director",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "compensation_currency_code",
+    "description": "ISO currency code representing the currency in which all values in the row are displayed",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "compensation_currency_code_2",
+    "description": "ISO code of the currency in which all reported values are displayed",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "current_other_board_total",
+    "description": "Number of other boards the director serves on as of the selected annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "current_other_listed_boards_count",
+    "description": "Number of other types of boards (neither quoted nor private) an executive director serves on as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "current_other_listed_boards_count_2",
+    "description": "Number of other boards the individual currently serves on as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_attrition_ratio",
+    "description": "Proportion of executive directors who left since previous period to average number of directors in previous period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 9,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_attrition_ratio_2",
+    "description": "Proportion of executive directors who have left roles relative to average number for the preceding reporting period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_attrition_ratio_3yr",
+    "description": "Proportion of executive directors who have left roles relative to average number for the preceding 3 years",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 26,
+    "alphaCount": 27,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_base_salary",
+    "description": "Base annual cash salary paid to the director during the reported period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_bonus_payment",
+    "description": "Bonus payments received by the director during the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_current_other_listed_boards_count",
+    "description": "Number of other types of boards the individual currently serves on at the selected date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "director_total_other_listed_boards_count",
+    "description": "Total number of other types of boards the individual has served on up to the selected date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "employer_pension_contribution",
+    "description": "Employer's defined contribution to the director's pension for each report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "employer_pension_contribution_2",
+    "description": "Employer’s defined pension contribution for each director during the reporting period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "equity_linked_compensation_ratio",
+    "description": "Ratio of equity-linked compensation to total compensation for the director, calculated at closing stock price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "equity_linked_compensation_ratio_2",
+    "description": "Equity-linked compensation (such as shares/options/LTIPs) as a proportion of total compensation, based on annual report date stock price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "estimated_option_value_held",
+    "description": "Estimated value of options held by the director at the end of the reporting period, calculated at the closing stock price of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_options_awarded",
+    "description": "Estimated valuation of options awarded to the director during the period, calculated at the closing stock price on the report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5622,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_options_awarded_2",
+    "description": "Estimated value of options awarded to the director during the period, based on closing stock price from the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_options_held",
+    "description": "Estimated value of options held at end of period by the director, valued at annual report closing price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5632,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_avgtimeothco",
+    "description": "Average time executive directors serve on other quoted boards (excluding the one analyzed)",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 8,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_avgtimeothco",
+    "description": "Average time executive directors sit on the boards of quoted companies (excluding current organization)",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_noquals",
+    "description": "Total number of educational qualifications undergraduate and above held by the individual",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_timebrd",
+    "description": "Length of time the individual has served on the board up to the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_timeinco",
+    "description": "Tenure of the individual at the company as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_timeretirement",
+    "description": "Time to retirement for the individual at the chosen AnnualReportDate",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_timerole",
+    "description": "Time in current role for the individual at the chosen AnnualReportDate",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_totcurrnolstdbrd",
+    "description": "Number of quoted (publicly listed) boards an executive director serves on as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_totcurrnounlstdbrd",
+    "description": "Number of private (non-quoted) boards an executive director serves on as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 4,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_totnolstdbrd",
+    "description": "Total number of quoted (public) boards an individual has served up to the AnnualReportDate",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 12,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_filtered_totnounlstdbrd",
+    "description": "Total number of private (non-quoted) boards an executive director has ever served on to date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5621,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_noquals",
+    "description": "Total number of educational qualifications at undergraduate level or above as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_timebrd",
+    "description": "Average time spent on the board by executive directors as of the selected annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_timeinco",
+    "description": "Average time spent at the company by executive directors as of the selected annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_timeretirement",
+    "description": "Average time to retirement for executive directors as of the selected annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_timerole",
+    "description": "The average length of time executive directors have served in their current role",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_totcurrnolstdbrd",
+    "description": "The average number of quoted (public) boards currently served on by executive directors in the company",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 7,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_totcurrnounlstdbrd",
+    "description": "The average number of private (unlisted) boards currently served on by executive directors in the company",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_totnolstdbrd",
+    "description": "The average cumulative number of quoted (public) boards served on over time by executive directors",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 3,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "fnd1_board_characteristics_totnounlstdbrd",
+    "description": "Average number of private boards served on over time by Executive Directors",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "IND",
+    "delay": 1,
+    "universe": "TOP500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.563,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  }
+]

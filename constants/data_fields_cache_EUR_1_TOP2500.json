@@ -1,0 +1,6715 @@
+[
+  {
+    "id": "mdl144_predict",
+    "description": "Raw output score from the StarPerformer (wolfe_star) deep learning model for each stock",
+    "dataset": {
+      "id": "model144",
+      "name": "Stock Selection DL model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-technical-models",
+      "name": "Technical Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5511,
+    "userCount": 22,
+    "alphaCount": 33,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl144_score",
+    "description": "The post-processed and normalized model score designed for systematic alpha generation, usually clipped to [0,1]",
+    "dataset": {
+      "id": "model144",
+      "name": "Stock Selection DL model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-technical-models",
+      "name": "Technical Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5511,
+    "userCount": 71,
+    "alphaCount": 112,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "deferred_income_tax_cashflow",
+    "description": "Deferred income taxes as reported in the cash flow statement.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.1573,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "dilution_adjustment_amount",
+    "description": "Adjustment amount for share dilution reported for the quarter.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8355,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "dilution_adjustment_value",
+    "description": "The adjustment amount applied to earnings per share to account for the effect of share dilution.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6254,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "discontinued_operations_amount",
+    "description": "Total results from discontinued operations reported for the quarter.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7201,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "dividends_paid_cashflow_quarterly",
+    "description": "Total cash dividends paid during the quarter as reported in the cash flow statement.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4735,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "earning_assets_to_total_assets_ratio",
+    "description": "Ratio of earning assets to total assets, indicating the proportion of assets generating income.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.1781,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "equity_securities_and_real_estate_to_capital_annual",
+    "description": "The ratio of equity securities and real estate to total capital for the annual period.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.2555,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "equity_securities_and_real_estate_to_invested_assets_annual",
+    "description": "The ratio of equity securities and real estate to invested assets for the annual period.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.2087,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "esop_debt_guarantee_amount",
+    "description": "The value of guarantees or debt obligations related to employee stock ownership plans.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9409,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "excise_tax_expense_amount",
+    "description": "Total excise tax expense reported for the quarter.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.2556,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "extraordinary_credit_pretax_quarterly",
+    "description": "The pretax credit amount from extraordinary items reported in the quarter.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5658,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "extraordinary_items_total_quarterly",
+    "description": "The total value of extraordinary gains or losses reported in the quarter.",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4859,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_aor_tr",
+    "description": "Return On Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9309,
+    "userCount": 36,
+    "alphaCount": 41,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_acconts_pay",
+    "description": "Accounts Payable",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.9916,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_accr_payr",
+    "description": "Other Accrued Expenses",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.4798,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_accrued_income_taxes",
+    "description": "Income Tax Payable",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.8529,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_accum_depr",
+    "description": "Accumulated Depreciation",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 1.0,
+    "userCount": 9,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_allow_doubtful_acc_rec",
+    "description": "Allowance for Doubtful Accounts",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.6357,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_curr_oth_q",
+    "description": "Other Current Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7937,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_curr_q",
+    "description": "Total Current Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8467,
+    "userCount": 9,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_intl",
+    "description": "Assets - International",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.6975,
+    "userCount": 6,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_oth",
+    "description": "Other Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.852,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_oth_intang_q",
+    "description": "Other Assets(incl. Intangibles)",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8989,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_oth_q",
+    "description": "Other Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7858,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_oth_tang",
+    "description": "Other Assets (Incl. Tangibles)",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.5295,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_oth_tot",
+    "description": "Other Long-Term Assets, Total",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.7457,
+    "userCount": 5,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_oth_tot_q",
+    "description": "Other Long Term Assets, Total",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7386,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_tot",
+    "description": "Total Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 1.0,
+    "userCount": 8,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_assets_tot_q",
+    "description": "Total Assets",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.914,
+    "userCount": 8,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_bps_tang_q",
+    "description": "Tangible Book Value per Share",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8923,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_bv_tang",
+    "description": "Tangible Book Value",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.9552,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_cap_lease_q",
+    "description": "Capitalized Lease Obligations",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7257,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_cap_surp",
+    "description": "Capital Surplus",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.9035,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_cash_equiv_q",
+    "description": "Cash and equivalents",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8707,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_cash_only_q",
+    "description": "Net Cash",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8833,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_cash_st_invest",
+    "description": "Cash & Short-Term Investments",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.869,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_cash_st_q",
+    "description": "Cash & Short-Term Investments",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.896,
+    "userCount": 7,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_com_eq_apic_q",
+    "description": "Additional Paid-In Capital",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8348,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_com_eq_for_exch_q",
+    "description": "Unrealized Foreign Exchange Gain/Loss",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5255,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_com_eq_par_q",
+    "description": "Common Stock Par/Carry Value",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8684,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_com_eq_retain_earn_q",
+    "description": "Retained Earnings",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7586,
+    "userCount": 16,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_common_eq",
+    "description": "Common Equity",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 1.0,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_common_eqt_tot",
+    "description": "Common Equity - Total",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.9808,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_common_stk",
+    "description": "Common Stock",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 1.0,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_curr_asset_tot",
+    "description": "Current Assets - Total",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.9629,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_curr_assets_oth",
+    "description": "Current Assets - Other",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.6992,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_curr_liab_oth",
+    "description": "Other Current Liabilities",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 1.0,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_curr_liab_tot",
+    "description": "Total Current Liabilities",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.9629,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_curr_por_lt_debt",
+    "description": "Current Portion of Long-Term Debt",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "coverage": 0.8716,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd94_bs_debt_lt_curr_q",
+    "description": "Current Portion of Long Term Debt",
+    "dataset": {
+      "id": "fundamental94",
+      "name": "Aggregated Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8082,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_6351_rp",
+    "description": "15-week moving average price divided by 36-week moving average price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9736,
+    "userCount": 49,
+    "alphaCount": 97,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn12m",
+    "description": "12-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9679,
+    "userCount": 77,
+    "alphaCount": 129,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn18m",
+    "description": "18-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9606,
+    "userCount": 26,
+    "alphaCount": 34,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn1m",
+    "description": "1-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9815,
+    "userCount": 30,
+    "alphaCount": 32,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn24m",
+    "description": "24-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9535,
+    "userCount": 20,
+    "alphaCount": 30,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn2m",
+    "description": "2-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9807,
+    "userCount": 11,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn36m",
+    "description": "36-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9395,
+    "userCount": 18,
+    "alphaCount": 19,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn3m",
+    "description": "3-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9797,
+    "userCount": 8,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn60m",
+    "description": "60-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9085,
+    "userCount": 20,
+    "alphaCount": 26,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn6m",
+    "description": "6-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9749,
+    "userCount": 14,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_actrtn9m",
+    "description": "9-month active return representing the percent change in stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.972,
+    "userCount": 19,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_ags",
+    "description": "SG&A expenses-to-sales ratio calculated as selling, general, and administrative expenses divided by sales.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8731,
+    "userCount": 17,
+    "alphaCount": 23,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_alpha60m",
+    "description": "60-month alpha calculated as the intercept of a regression of stock returns against a benchmark.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9096,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_aoer",
+    "description": "Retained earnings-to-total assets ratio calculated as cumulative retained earnings divided by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9766,
+    "userCount": 6,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_aor",
+    "description": "Return on assets calculated as net income divided by average total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9795,
+    "userCount": 16,
+    "alphaCount": 88,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_apemtt",
+    "description": "Trailing 12-month EPS after extraordinary items-to-price ratio calculated as EPS divided by price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9784,
+    "userCount": 31,
+    "alphaCount": 36,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_aspanratio",
+    "description": "Attention span ratio measuring operating assets minus liabilities scaled by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9075,
+    "userCount": 4,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_astcomp",
+    "description": "Asset composition ratio representing current assets divided by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8148,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_astto",
+    "description": "Asset turnover ratio calculated as sales divided by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9792,
+    "userCount": 8,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_beta",
+    "description": "Beta calculated over 60 months, measuring stock volatility relative to the market.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9172,
+    "userCount": 13,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_betasigma",
+    "description": "Product of beta and sigma, combining volatility and market sensitivity.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9093,
+    "userCount": 6,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_bmpo",
+    "description": "Operating profit margin calculated as operating income divided by sales.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.972,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_booklev",
+    "description": "Book leverage calculated as total assets divided by book equity.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.979,
+    "userCount": 8,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_bpemtt",
+    "description": "Trailing 12-month EPS before extraordinary items-to-price ratio calculated as EPS divided by price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9784,
+    "userCount": 19,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_capacq",
+    "description": "Capital acquisition ratio measuring operating cash flow less dividends divided by expenditures.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9713,
+    "userCount": 13,
+    "alphaCount": 42,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_capexast",
+    "description": "Capital expenditure-to-assets ratio measuring investment intensity.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9771,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_capexsale",
+    "description": "Capital expenditure-to-sales ratio measuring investment relative to revenue.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9761,
+    "userCount": 18,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashburnrate",
+    "description": "Cash burn rate calculated as negative operating and investment cash flows divided by cash holdings.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9059,
+    "userCount": 12,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashc",
+    "description": "Cash cycle calculated as inventory days plus collection days minus payable days.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8044,
+    "userCount": 12,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashp",
+    "description": "Cash-to-price ratio calculated as cash per share divided by stock price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9077,
+    "userCount": 10,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashratio",
+    "description": "Cash-to-current liabilities ratio measuring liquidity.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8147,
+    "userCount": 10,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashratiofixed",
+    "description": "Cash ratio calculated as cash and equivalents divided by current liabilities.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8141,
+    "userCount": 7,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashsale",
+    "description": "Cash-to-sales ratio calculated as average cash divided by sales.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9068,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cashsev",
+    "description": "Cash-to-enterprise value ratio representing total cash divided by enterprise value.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9075,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_ccacw",
+    "description": "Working capital accruals calculated as changes in current assets minus liabilities.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.7732,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cfita",
+    "description": "Cash flow from investment-to-assets ratio calculated over trailing 12 months.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9788,
+    "userCount": 8,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cfleverage",
+    "description": "Cash flow leverage calculated as total liabilities divided by operating cash flow.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9633,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cfroi",
+    "description": "Cash flow return on invested capital calculated over trailing 12 months.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9747,
+    "userCount": 7,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_cg3ysales",
+    "description": "3-year compound annual growth rate of sales.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.949,
+    "userCount": 8,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chg3ycfast",
+    "description": "3-year change in cash flow from assets scaled by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9537,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chg3yepsast",
+    "description": "3-year change in EPS scaled by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9667,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chg3yepsp",
+    "description": "3-year change in EPS scaled by price.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9659,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chg3yfcfast",
+    "description": "3-year change in free cash flow scaled by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.959,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chg3yocfast",
+    "description": "3-year change in operating cash flow scaled by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9595,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chg6malpha18m",
+    "description": "6-month change in 18-month alpha.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9546,
+    "userCount": 7,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chgalpha12m",
+    "description": "6-month change in 12-month alpha.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9617,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chgalpha36m",
+    "description": "6-month change in 36-month alpha.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9331,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chgars",
+    "description": "1-year change in accounts receivable as a percentage of sales.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9033,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chgnoa",
+    "description": "Change in net operating assets scaled by total assets.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9069,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "mdl219_1_chgollev",
+    "description": "Change in operating liability leverage over the last year.",
+    "dataset": {
+      "id": "model219",
+      "name": "Canadian Equity Quantitative Models"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-estimates-models",
+      "name": "Estimates Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.9334,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ebit_fp0",
+    "description": "Earnings Before Interest & Taxes - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 133,
+    "alphaCount": 190,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ebitda_fp0",
+    "description": "Earnings Before Interest, Taxes, Depreciation & Amortization - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 54,
+    "alphaCount": 56,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_eps_fp0",
+    "description": "Earnings per share - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 72,
+    "alphaCount": 83,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_epsrep_fp0",
+    "description": "Reported Earnings Per Share - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 44,
+    "alphaCount": 56,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ntp_fp0",
+    "description": "Net Profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 52,
+    "alphaCount": 68,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ntprep_fp0",
+    "description": "Reported Net Profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 32,
+    "alphaCount": 41,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ptp_fp0",
+    "description": "Pretax profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 21,
+    "alphaCount": 32,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ptprep_fp0",
+    "description": "Reported pretax profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 30,
+    "alphaCount": 38,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_revenue_fp0",
+    "description": "Revenue - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 64,
+    "alphaCount": 94,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_buy",
+    "description": "Number of recommendations to buy -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 265,
+    "alphaCount": 554,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_curperiodnum",
+    "description": "Number of period -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 46,
+    "alphaCount": 57,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_curperiodtype",
+    "description": "Type of Period -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 58,
+    "alphaCount": 62,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_cursharesoutstanding",
+    "description": "Current Share Outstanding -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 48,
+    "alphaCount": 61,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ebit_fp1",
+    "description": "The highest estimation of earnings before interest & taxes - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 16,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ebit_fp2",
+    "description": "The Highest Estimation of Earnings Before Interest & Taxes - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 18,
+    "alphaCount": 23,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ebitda_fp1",
+    "description": "The highest estimation of earnings before interest, taxes, depreciation & amortization - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 12,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_eps_fp1",
+    "description": "The highest estimation of Earnings Per Share - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 18,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_eps_fp2",
+    "description": "The highest estimation of Earnings Per Share - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 14,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_epsrep_fp1",
+    "description": "The highest estimation of reported earnings per share - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 9,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_epsrep_fp2",
+    "description": "The Highest Estimation of Reported Earnings Per Share - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 10,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ntp_fp1",
+    "description": "The Highest Estimation of Net Profit - Upcoming Quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 12,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ntp_fp2",
+    "description": "The highest estimation of Net Profit - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 24,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ntprep_fp1",
+    "description": "The Highest Estimation of Reported Net Profit - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 17,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ntprep_fp2",
+    "description": "The Highest Estimation of Reported Net Profit - Upcoming 2 Quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 15,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ptp_fp1",
+    "description": "The Highest Estimation of Pretax Profit - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 16,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ptp_fp2",
+    "description": "The highest estimation of pretax profit - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_ptprep_fp1",
+    "description": "The highest estimation of reported pretax profit - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 19,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_revenue_fp1",
+    "description": "The highest estimation of Revenue - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 19,
+    "alphaCount": 22,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_revenue_fp2",
+    "description": "The highest estimation of revenue - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 12,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_hold",
+    "description": "Num of recommendations to hold -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 56,
+    "alphaCount": 62,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ebit_fp1",
+    "description": "The lowest estimation of earnings before interest & taxes - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 32,
+    "alphaCount": 35,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ebit_fp2",
+    "description": "The Lowest estimation of Earnings Before Interest & Taxes - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 11,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ebitda_fp1",
+    "description": "The lowest estimation of Earnings Before Interest, Taxes, Depreciation & Amortization - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 12,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_eps_fp1",
+    "description": "The lowest estimation of earnings per share - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 12,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_eps_fp2",
+    "description": "The Lowest Estimation of Earnings Per Share - Upcoming 2 Quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_epsrep_fp1",
+    "description": "The Lowest Estimation of Reported Earnings Per Share - Upcoming Quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 11,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_epsrep_fp2",
+    "description": "The Lowest Estimation of Reported Earnings Per Share - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ntp_fp1",
+    "description": "The lowest estimation of net profit - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ntp_fp2",
+    "description": "The lowest estimation of net profit - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 11,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ntprep_fp1",
+    "description": "The lowest estimation of reported net profit - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 15,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ntprep_fp2",
+    "description": "The Lowest Estimation of Reported Net Profit - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 9,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ptp_fp1",
+    "description": "The Lowest Estimation of Pretax Profit - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 15,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ptp_fp2",
+    "description": "The lowest estimation of pretax profit - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_ptprep_fp1",
+    "description": "The Lowest Estimation of Reported Pretax Profit - Upcoming Quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_revenue_fp1",
+    "description": "The lowest estimation of revenue - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 11,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_low_revenue_fp2",
+    "description": "The lowest estimation of Revenue - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 6,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_mean_ebit_fp1",
+    "description": "Mean of estimations of Earnings Before Interest & Taxes - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 19,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_mean_ebit_fp2",
+    "description": "Mean of estimations of earnings before interest & taxes - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_mean_ebitda_fp1",
+    "description": "Mean of Estimations of Earnings Before Interest, Taxes, Depreciation & Amortization - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 14,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl14_mean_eps_fp1",
+    "description": "Mean of estimations of earnings per share - upcoming quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 13,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_accuracy_analyst_analyst",
+    "description": "Mask code of analyst",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9785,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_accuracy_estimator_analyst",
+    "description": "the number of analysts who belong to this estimator and have forecasts over this stock",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_accuracy1",
+    "description": "Ratio of correct_forecast_times1 to total_forecast_times1 of the analyst",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7287,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_accuracy2",
+    "description": "Accuracy ratio of correct forecasts to total forecasts made by the analyst",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6913,
+    "userCount": 5,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_consistency",
+    "description": "Consistency is defined as the standard deviation of the difference between the forecast value and the actual value. For price_target, the actual value is the closing price of equity ii on the horizon day.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9057,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_correct_forecast_times1",
+    "description": "Count of unique IDs of industry participants. Industry stands for an aggregate view of all  equity clearance activity for the date, symbol, and transaction type in question.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7287,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_correct_forecast_times2",
+    "description": "Number of correct forecasts with rule 2#. It counts the correct ones from total_forecast_times2 forecasts. The definition of 'correct' with correct_forecast_times2 is: if the equity raw price once hits a price_target on the exact horizon date, then correct_forecast_times2 increases by 1.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6913,
+    "userCount": 2,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_correct_revision_ratio",
+    "description": "Correct_revision_times/total_revision_times.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9347,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_correct_revision_times",
+    "description": "correct revision times",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9347,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_accuracy1",
+    "description": "Rank of accuracy1 over the analysts covering the same stock.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_accuracy2",
+    "description": "(Accuracy 1 - Minimum accuracy 1 covering equity II) / (Maximum accuracy 1 covering equity II - Minimum accuracy 1 covering equity II)",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.696,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_accuracy3",
+    "description": "rank(accuracy2) over the analysts covering the same stock",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_accuracy4",
+    "description": "(Accuracy 2 - Minimum accuracy 2 covering equity II) / (Maximum accuracy 2 covering equity II - Minimum accuracy 2 covering equity II)",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6769,
+    "userCount": 2,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_consistency1",
+    "description": "rank(consistency) over analysts covering the same stock",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9057,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_consistency2",
+    "description": "(Consistency-Min(Consistency))/(Max(Consistency)-Min(Consistency)).",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8229,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_ratio1",
+    "description": "Rank of correct revision ratio among analysts covering equity II",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9635,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_relative_ratio2",
+    "description": "Ratio of correct revision compared to the minimum and maximum correct revision ratios",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9057,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_total_forecast_times1",
+    "description": "total forecast times that analyst made in past days. The past days are set as [Today-504, min{Today-126, Today-horizon_days}].",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_total_forecast_times2",
+    "description": "total forecast times that analyst made in past days. The past days are set as [Today-504, min{Today-126, Today-horizon_days}].",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_analyst_total_revision_times",
+    "description": "total revision times",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9635,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_consistency_analyst_analyst",
+    "description": "Mask code of analyst",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9785,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_consistency_analyst_total_forecast_times",
+    "description": "total forecast times that analyst made in past days. The past days are set as [Today-504, min{Today-126, Today-horizon_days}].",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_consistency_estimator_analyst",
+    "description": "the number of analysts who belong to this estimator and have forecasts over this stock",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_consistency_estimator_total_forecast_times",
+    "description": "total forecast times that estimator made in past days. The past days are set as [Today-504, min{Today-126, Today-horizon_days}].",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_correv_analyst_analyst",
+    "description": "Maskcode of analyst.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9785,
+    "userCount": 6,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_correv_estimator_analyst",
+    "description": "Number of analysts who belong to this estimator and have forecasts for this stock",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_accuracy1",
+    "description": "correct_forecast_times1/total_forecast_times1 of the estimator",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7287,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_accuracy2",
+    "description": "Correct forecast times 2 divided by total forecast times 2 of the estimator",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6944,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_consistency",
+    "description": "Consistency is defined as the standard deviation of the difference between the forecast value and the actual value. For price_target, the actual value is the closing price of equity ii on the horizon day.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.916,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_correct_forecast_times1",
+    "description": "Count of unique IDs of industry participants. Industry stands for an aggregate view of all  equity clearance activity for the date, symbol, and transaction type in question.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7287,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_correct_forecast_times2",
+    "description": "number of correct forecasts with rule 2#. It counts the correct ones from total_forecast_times2 forecasts. The definition of correct\" with correct_forecast_times2 is: if the equity raw price once hits a price_target in exact the horizon date, then correct_forecast_times2 increases by 1.\"",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6944,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_correct_revision_ratio",
+    "description": "correc_revision_times/total_revision_times",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9356,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_correct_revision_times",
+    "description": "correct revision times",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9356,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_accuracy1",
+    "description": "Rank of accuracy1 over the estimator covering the same stock.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_accuracy2",
+    "description": "(accuracy1-min(accuracy1 covering equity ii))/(max(accuracy1 covering equity ii)-min(accuracy1 covering equity ii))",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6947,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_accuracy3",
+    "description": "Rank of accuracy2 over the estimator covering the same stock",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_accuracy4",
+    "description": "(accuracy2-min(accuracy2 covering equity ii))/(max(accuracy2 covering equity ii)-min(accuracy2 covering equity ii)).",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6801,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_consistency1",
+    "description": "Rank of consistency over analysts covering the same stock.",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.916,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_consistency2",
+    "description": "(Consistency-Min(Consistency))/(Max(Consistency)-Min(Consistency)).",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8412,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_ratio1",
+    "description": "Rank of correct revision ratio over estimator covering equity II",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9653,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_relative_ratio2",
+    "description": "(Correct revision ratio - Minimum correct revision ratio) / (Maximum correct revision ratio - Minimum correct revision ratio)",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9082,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_total_forecast_times1",
+    "description": "total forecast times that analyst made in past days. The past days are set as [Today-504, min{Today-126, Today-horizon_days}].",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_total_forecast_times2",
+    "description": "total forecast times that analyst made in past days. The past days are set as [Today-504, min{Today-126, Today-horizon_days}].",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9789,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_estimator_total_revision_times",
+    "description": "total revision times",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9653,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_profitabilityprev_analyst_analyst",
+    "description": "maskcode of analyst",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.994,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_profitabilityprev_analyst_profitability1",
+    "description": "average daily return by following the estimator's forecast in the last period, using comparison to his previous forecast",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9809,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_profitabilityprev_analyst_profitability1_120d",
+    "description": "average daily return by following the analyst's forecast in the past 120 days, using comparison to his previous forecast",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9809,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_profitabilityprev_analyst_profitability1_20d",
+    "description": "Average daily return by following the analyst's forecast in the past 20 days, using comparison to their previous forecast",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9806,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_profitabilityprev_analyst_profitability1_60d",
+    "description": "Average daily return by following the analyst's forecast in the past 60 days, using comparison to their previous forecast",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9807,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "oth419_profitabilityprev_analyst_profitability2",
+    "description": "Average daily return by following the analyst's forecast in the last period, using comparison to the current close price",
+    "dataset": {
+      "id": "other419",
+      "name": "Europe Analyst Estimate Daily Data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.9939,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "aggregate_director_compensation",
+    "description": "Sum of salary and bonus received by the director for the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "aggregate_director_compensation_2",
+    "description": "Sum of the director's salary and bonus for the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_base_salary",
+    "description": "Base annual cash salary for the director in the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_bonus_payment",
+    "description": "Bonus payment received by the director during the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "board_nationality_diversity_ratio",
+    "description": "Proportion of executive directors from different countries on the board",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6474,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "board_nationality_diversity_ratio_2",
+    "description": "Proportion of directors from different countries among executive directors (board nationality diversity)",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6476,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "bonus_proportion_total_comp",
+    "description": "Bonus amount as a proportion of total direct compensation excluding defined contribution pension",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "bonus_to_compensation_ratio",
+    "description": "Bonus as a proportion of total direct compensation less defined contribution pension for the director",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "cash_incentive_plan_value",
+    "description": "Value of any cash-based incentive plan awarded",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2991,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "cash_incentive_plan_value_ltip",
+    "description": "Value held in cash-based incentive plans for the director or period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.29,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "cash_incentive_plan_value_ltipw",
+    "description": "Value of any cash-based incentive plan held",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2183,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "compensation_change_percent",
+    "description": "Percentage change in the director's total compensation compared to the previous reporting period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "compensation_change_percent_2",
+    "description": "Percentage change in total compensation from previous report period for the director",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "compensation_currency_code",
+    "description": "ISO currency code representing the currency in which all values in the row are displayed",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "compensation_currency_code_2",
+    "description": "ISO code of the currency in which all reported values are displayed",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "current_other_board_total",
+    "description": "Number of other boards the director serves on as of the selected annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6476,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "current_other_listed_boards_count",
+    "description": "Number of other types of boards (neither quoted nor private) an executive director serves on as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6474,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "current_other_listed_boards_count_2",
+    "description": "Number of other boards the individual currently serves on as of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6476,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_attrition_ratio",
+    "description": "Proportion of executive directors who left since previous period to average number of directors in previous period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6474,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_attrition_ratio_2",
+    "description": "Proportion of executive directors who have left roles relative to average number for the preceding reporting period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6476,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_attrition_ratio_3yr",
+    "description": "Proportion of executive directors who have left roles relative to average number for the preceding 3 years",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6476,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_base_salary",
+    "description": "Base annual cash salary paid to the director during the reported period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_bonus_payment",
+    "description": "Bonus payments received by the director during the report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_current_other_listed_boards_count",
+    "description": "Number of other types of boards the individual currently serves on at the selected date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6474,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "director_total_other_listed_boards_count",
+    "description": "Total number of other types of boards the individual has served on up to the selected date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6474,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "employer_pension_contribution",
+    "description": "Employer's defined contribution to the director's pension for each report period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "employer_pension_contribution_2",
+    "description": "Employer’s defined pension contribution for each director during the reporting period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "equity_linked_compensation_ratio",
+    "description": "Ratio of equity-linked compensation to total compensation for the director, calculated at closing stock price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "equity_linked_compensation_ratio_2",
+    "description": "Equity-linked compensation (such as shares/options/LTIPs) as a proportion of total compensation, based on annual report date stock price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_option_value_held",
+    "description": "Estimated value of options held by the director at the end of the reporting period, calculated at the closing stock price of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_exercisable_options",
+    "description": "Estimated value of exercisable options awarded in the period, valued at closing stock price on annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2991,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_exercisable_options_ltip",
+    "description": "Estimated valuation of exercisable options awarded in the period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.29,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_exercisable_options_ltipw",
+    "description": "Valuation of exercisable options awarded in the period at closing price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2183,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_exercisable_options_opt",
+    "description": "Estimated value of exercisable options awarded in the period, valued at the closing stock price of the selected annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2174,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_options_awarded",
+    "description": "Estimated valuation of options awarded to the director during the period, calculated at the closing stock price on the report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6479,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_options_awarded_2",
+    "description": "Estimated value of options awarded to the director during the period, based on closing stock price from the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_options_held",
+    "description": "Estimated value of options held at end of period by the director, valued at annual report closing price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.648,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_unexercisable_options",
+    "description": "Estimated value of unexercisable options awarded in the period, valued at closing stock price on annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2991,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_unexercisable_options_ltip",
+    "description": "Estimated valuation of unexercisable options awarded in the period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.29,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_unexercisable_options_ltipw",
+    "description": "Valuation of unexercisable options awarded in the period at closing price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2183,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "estimated_value_unexercisable_options_opt",
+    "description": "Estimated value of unexercisable options awarded in the period, valued at the closing stock price of the annual report date",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2174,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_estimated_value",
+    "description": "Estimated value of exercisable options awarded, valued at the closing stock price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2554,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_intrinsic_value",
+    "description": "Valuation of exercisable options, usually at the period's closing stock price",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2554,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_quantity",
+    "description": "Maximum number of exercisable options awarded for that incentive plan in the period",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2991,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_quantity_ltip",
+    "description": "Number of exercisable options awarded in the incentive plan",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.29,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_quantity_ltipw",
+    "description": "Number of exercisable options awarded in that plan",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2183,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_quantity_opt",
+    "description": "Number of exercisable options awarded under the plan for the director",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2174,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "exercisable_option_volume",
+    "description": "Number of exercisable options awarded in the incentive plan",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2554,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "expired_option_quantity",
+    "description": "Number of expired options in the incentive plan",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2991,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "expired_option_quantity_ltip",
+    "description": "Number of expired options in the incentive plan",
+    "dataset": {
+      "id": "fundamental1",
+      "name": "Management and Executive Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8048,
+    "coverage": 0.29,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "five_day_sentiment_score_change",
+    "description": "5-day change in sentiment z-score (today minus 5 trading days ago of sent_volume_z)",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "normalized_sentiment_volume_score",
+    "description": "20-day z-score of sent_volume ((current minus 20D mean) divided by 20D std)",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "one_day_sentiment_score_change",
+    "description": "1-day change in sentiment z-score (today minus prior day of sent_volume_z)",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "relative_tweet_volume_stddev",
+    "description": "20-day coefficient of variation of tweet volume (std divided by mean), indicating activity burstiness",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "sentiment_volume_adjusted_score",
+    "description": "Daily volume-adjusted social sentiment score derived from relevant tweets",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "sentiment_volume_score_stddev",
+    "description": "20-day rolling standard deviation of sent_volume",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  },
+  {
+    "id": "twenty_day_avg_sentiment_volume_score",
+    "description": "20-day rolling mean of sent_volume",
+    "dataset": {
+      "id": "london_sentiment",
+      "name": "London Stock Sentiment Signals"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-sentiment",
+      "name": "Sentiment"
+    },
+    "region": "EUR",
+    "delay": 1,
+    "universe": "TOP2500",
+    "type": "VECTOR",
+    "dateCoverage": 0.8368,
+    "coverage": 0.1634,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.4,
+    "themes": []
+  }
+]

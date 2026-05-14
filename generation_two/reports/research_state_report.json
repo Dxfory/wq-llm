@@ -1,0 +1,1910 @@
+{
+  "ab_hybrid_summary": {
+    "hybrid_candidate_count": 76,
+    "mode_distribution": {
+      "correlation_breaker": 19,
+      "mild_modifier": 19,
+      "settings_variant": 19,
+      "weak_gate": 19
+    },
+    "resolved_expression_not_null_count": 0,
+    "resolved_expression_warning": null,
+    "safety_status_distribution": {
+      "planned_only": 76
+    }
+  },
+  "ab_pair_summary": {
+    "pair_count": 19,
+    "purpose_distribution": {
+      "correlation_breaker": 13,
+      "diversity_pair": 3,
+      "weak_gate": 3
+    },
+    "repeated_parent_usage": {
+      "12": 3,
+      "120": 3,
+      "137": 3,
+      "141": 3,
+      "149": 2,
+      "153": 3,
+      "156": 3,
+      "157": 3,
+      "159": 3,
+      "170": 3,
+      "184": 3,
+      "1Yob19gz": 6,
+      "20": 3,
+      "3qEQrO3N": 6,
+      "58aPm9en": 6,
+      "78xkVgv2": 6,
+      "83": 3,
+      "A1go6jEd": 6,
+      "Grn1P8J3": 6,
+      "GrnAwppQ": 6,
+      "P0namAqL": 6,
+      "Vk2rEXAA": 6,
+      "WjNQmjPd": 4,
+      "ZYjY8Zn3": 6,
+      "blNZ7WEZ": 6,
+      "xAeAjYkg": 6
+    },
+    "tag_pair_distribution": {
+      "actual/value/fundamental actual + model/qes score": 1,
+      "analyst quarterly forecast + analyst normal forecast": 1,
+      "analyst quarterly forecast + model/qes score": 3,
+      "analyst quarterly forecast + unknown": 1,
+      "analyst yearly forecast + analyst quarterly forecast": 2,
+      "analyst yearly forecast + quality/profitability": 1,
+      "model/qes score + actual/value/fundamental actual": 2,
+      "model/qes score + analyst quarterly forecast": 1,
+      "quality/profitability + analyst quarterly forecast": 2,
+      "unknown + analyst normal forecast": 2,
+      "unknown + analyst quarterly forecast": 1,
+      "unknown + model/qes score": 2
+    }
+  },
+  "blocking_issues": [
+    "generation integration should remain delayed"
+  ],
+  "combo_candidate_summary": {
+    "action_source_distribution": {
+      "mutate_heavy": 2,
+      "mutate_light": 15
+    },
+    "average_quality_score": 0.342148,
+    "average_risk_score": 0.532941,
+    "combo_candidate_count": 17,
+    "field_family_distribution": {
+      "actual/value/fundamental actual": 1,
+      "analyst forecast": 2,
+      "analyst quarterly forecast": 4,
+      "analyst yearly forecast": 1,
+      "model/qes score": 2,
+      "quality/profitability": 1,
+      "unknown": 6
+    }
+  },
+  "correlation_proxy_summary": {
+    "diversity_verdict": "diverse_enough_for_analysis",
+    "duplicate_count": 0,
+    "invalid_fields": [
+      "fnd44_cashflow_accruals"
+    ],
+    "near_duplicate_count": 1,
+    "proxy_status": "ok",
+    "recommended_next_action": "seed_quality_improvement",
+    "risk_warnings": [
+      "Correlation proxy is structural only, not real PnL correlation",
+      "Do not recommend Step 12 from this proxy report alone",
+      "Invalid fields found in settings evidence: fnd44_cashflow_accruals",
+      "Settings variant experiment was weak; do not scale settings variants"
+    ],
+    "total_seeds_analyzed": 13
+  },
+  "elite_seed_summary": {
+    "average_sharpe": 0.547692,
+    "best_sharpe": 0.83,
+    "primary_field_family_distribution": {
+      "actual/value/fundamental actual": 1,
+      "analyst normal forecast": 1,
+      "analyst quarterly forecast": 4,
+      "analyst yearly forecast": 1,
+      "model/qes score": 3,
+      "quality/profitability": 1,
+      "unknown": 2
+    },
+    "seed_count": 13,
+    "structure_family_diversity": 13,
+    "top_seeds_by_quality_score": [
+      {
+        "alpha_id": "A1go6jEd",
+        "expression": "abs(and(anl10_cpsfy2_smart_ests_v2_2359, 10))",
+        "primary_field_family": "analyst yearly forecast",
+        "quality_score": 0.91233,
+        "sharpe": 0.83,
+        "source_row_id": 20,
+        "structure_family_key": "abs(and(ANALYST_YEARLY_FORECAST_FIELD,LB_10))"
+      },
+      {
+        "alpha_id": "Vk2rEXAA",
+        "expression": "rank(ts_mean(fnd44_cashflow_accruals, 10))",
+        "primary_field_family": "quality/profitability",
+        "quality_score": 0.78204,
+        "sharpe": 0.75,
+        "source_row_id": 12,
+        "structure_family_key": "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))"
+      },
+      {
+        "alpha_id": "78xkVgv2",
+        "expression": "abs(ts_delta(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 5), 5))",
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.61918,
+        "sharpe": 0.61,
+        "source_row_id": 120,
+        "structure_family_key": "abs(ts_delta(ts_rank(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5),LB_5))"
+      },
+      {
+        "alpha_id": "xAeAjYkg",
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 10)",
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.61091,
+        "sharpe": 0.6,
+        "source_row_id": 137,
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)"
+      },
+      {
+        "alpha_id": "GrnAwppQ",
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.59326,
+        "sharpe": 0.58,
+        "source_row_id": 170,
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)"
+      },
+      {
+        "alpha_id": "ZYjY8Zn3",
+        "expression": "ts_rank(mdl140_qes_sinc_comp, 10)",
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.55503,
+        "sharpe": 0.55,
+        "source_row_id": 157,
+        "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_10)"
+      },
+      {
+        "alpha_id": "58aPm9en",
+        "expression": "zscore(quantile(mdl219_1_actrtn36m - mdl219_1_chgollev))",
+        "primary_field_family": "unknown",
+        "quality_score": 0.53592,
+        "sharpe": 0.52,
+        "source_row_id": 83,
+        "structure_family_key": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))"
+      },
+      {
+        "alpha_id": "3qEQrO3N",
+        "expression": "ts_rank(anti_pollution_policy_industry_percentile, 10)",
+        "primary_field_family": "unknown",
+        "quality_score": 0.52051,
+        "sharpe": 0.51,
+        "source_row_id": 156,
+        "structure_family_key": "ts_rank(UNKNOWN_FIELD,LB_10)"
+      },
+      {
+        "alpha_id": "1Yob19gz",
+        "expression": "ts_min(mdl140_qes_sinc_neut, 20)",
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.4681,
+        "sharpe": 0.45,
+        "source_row_id": 159,
+        "structure_family_key": "ts_min(MODEL_QES_FIELD,LB_20)"
+      },
+      {
+        "alpha_id": "Grn1P8J3",
+        "expression": "ts_rank(zscore(anl10_cpsnormal_increase_fy1), 50)",
+        "primary_field_family": "analyst normal forecast",
+        "quality_score": 0.44744,
+        "sharpe": 0.45,
+        "source_row_id": 141,
+        "structure_family_key": "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)"
+      }
+    ],
+    "top_seeds_by_sharpe": [
+      {
+        "alpha_id": "A1go6jEd",
+        "expression": "abs(and(anl10_cpsfy2_smart_ests_v2_2359, 10))",
+        "primary_field_family": "analyst yearly forecast",
+        "quality_score": 0.91233,
+        "sharpe": 0.83,
+        "source_row_id": 20,
+        "structure_family_key": "abs(and(ANALYST_YEARLY_FORECAST_FIELD,LB_10))"
+      },
+      {
+        "alpha_id": "Vk2rEXAA",
+        "expression": "rank(ts_mean(fnd44_cashflow_accruals, 10))",
+        "primary_field_family": "quality/profitability",
+        "quality_score": 0.78204,
+        "sharpe": 0.75,
+        "source_row_id": 12,
+        "structure_family_key": "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))"
+      },
+      {
+        "alpha_id": "78xkVgv2",
+        "expression": "abs(ts_delta(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 5), 5))",
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.61918,
+        "sharpe": 0.61,
+        "source_row_id": 120,
+        "structure_family_key": "abs(ts_delta(ts_rank(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5),LB_5))"
+      },
+      {
+        "alpha_id": "xAeAjYkg",
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 10)",
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.61091,
+        "sharpe": 0.6,
+        "source_row_id": 137,
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)"
+      },
+      {
+        "alpha_id": "GrnAwppQ",
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.59326,
+        "sharpe": 0.58,
+        "source_row_id": 170,
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)"
+      },
+      {
+        "alpha_id": "ZYjY8Zn3",
+        "expression": "ts_rank(mdl140_qes_sinc_comp, 10)",
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.55503,
+        "sharpe": 0.55,
+        "source_row_id": 157,
+        "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_10)"
+      },
+      {
+        "alpha_id": "58aPm9en",
+        "expression": "zscore(quantile(mdl219_1_actrtn36m - mdl219_1_chgollev))",
+        "primary_field_family": "unknown",
+        "quality_score": 0.53592,
+        "sharpe": 0.52,
+        "source_row_id": 83,
+        "structure_family_key": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))"
+      },
+      {
+        "alpha_id": "3qEQrO3N",
+        "expression": "ts_rank(anti_pollution_policy_industry_percentile, 10)",
+        "primary_field_family": "unknown",
+        "quality_score": 0.52051,
+        "sharpe": 0.51,
+        "source_row_id": 156,
+        "structure_family_key": "ts_rank(UNKNOWN_FIELD,LB_10)"
+      },
+      {
+        "alpha_id": "1Yob19gz",
+        "expression": "ts_min(mdl140_qes_sinc_neut, 20)",
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.4681,
+        "sharpe": 0.45,
+        "source_row_id": 159,
+        "structure_family_key": "ts_min(MODEL_QES_FIELD,LB_20)"
+      },
+      {
+        "alpha_id": "Grn1P8J3",
+        "expression": "ts_rank(zscore(anl10_cpsnormal_increase_fy1), 50)",
+        "primary_field_family": "analyst normal forecast",
+        "quality_score": 0.44744,
+        "sharpe": 0.45,
+        "source_row_id": 141,
+        "structure_family_key": "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)"
+      }
+    ]
+  },
+  "failure_feedback_summary": {
+    "feedback_count": 615,
+    "label_distribution": {
+      "high_turnover": 118,
+      "low_fitness": 129,
+      "low_sharpe": 129,
+      "low_subuniverse": 74,
+      "low_turnover": 16,
+      "malformed_expression": 25,
+      "runtime_timeout": 26,
+      "submit_failed": 1,
+      "unknown": 15,
+      "unknown_operator": 4,
+      "weight_concentration": 78
+    },
+    "severe_labels_count": 56,
+    "top_recommended_fixes": {
+      "broaden coverage, avoid sparse fields, test different universe or field family": 74,
+      "change field family, change direction, reduce weak patterns": 129,
+      "fix generator safety gate": 29,
+      "increase lookback, add smoothing, test higher decay": 118,
+      "reduce concurrency or retry later": 1,
+      "reduce heavy operators, reduce expression complexity": 26,
+      "reduce lookback, use delta/rank variation, avoid static value exposure": 16,
+      "reduce turnover, smooth signal, test decay/truncation": 129,
+      "store raw message for later manual review": 15,
+      "use rank/scale/winsorize/neutralization": 78
+    }
+  },
+  "failure_mode_recommendations": [
+    {
+      "count": 118,
+      "failure_label": "high_turnover",
+      "recommendation": "Increase decay and reduce reactive transformations."
+    },
+    {
+      "count": 129,
+      "failure_label": "low_fitness",
+      "recommendation": "Test conservative decay/settings variants and smooth noisy signals."
+    },
+    {
+      "count": 129,
+      "failure_label": "low_sharpe",
+      "recommendation": "Improve seed quality, change field family, and avoid weak repeated patterns."
+    },
+    {
+      "count": 74,
+      "failure_label": "low_subuniverse",
+      "recommendation": "Review raw messages and add a specific classifier or repair rule if repeated."
+    },
+    {
+      "count": 16,
+      "failure_label": "low_turnover",
+      "recommendation": "Avoid overly static exposures; test shorter lookbacks or delta/rank variants."
+    },
+    {
+      "count": 25,
+      "failure_label": "malformed_expression",
+      "recommendation": "Fix generator safety gates before scaling."
+    },
+    {
+      "count": 26,
+      "failure_label": "runtime_timeout",
+      "recommendation": "Reduce heavy operators and expression complexity."
+    },
+    {
+      "count": 1,
+      "failure_label": "submit_failed",
+      "recommendation": "Review raw messages and add a specific classifier or repair rule if repeated."
+    },
+    {
+      "count": 15,
+      "failure_label": "unknown",
+      "recommendation": "Review raw messages and add a specific classifier or repair rule if repeated."
+    },
+    {
+      "count": 4,
+      "failure_label": "unknown_operator",
+      "recommendation": "Fix operator safety gates before scaling."
+    },
+    {
+      "count": 78,
+      "failure_label": "weight_concentration",
+      "recommendation": "Test lower truncation and stronger neutralization."
+    }
+  ],
+  "family_memory_summary": {
+    "best_families": [
+      {
+        "avg_sharpe": 0.83,
+        "best_sharpe": 0.83,
+        "count": 1.0,
+        "primary_field_family": "analyst yearly forecast",
+        "recommendation": "promote: strong seed family",
+        "structure_family_key": "abs(and(ANALYST_YEARLY_FORECAST_FIELD,LB_10))",
+        "worst_sharpe": 0.83
+      },
+      {
+        "avg_sharpe": 0.75,
+        "best_sharpe": 0.75,
+        "count": 1.0,
+        "primary_field_family": "quality/profitability",
+        "recommendation": "promote: strong seed family",
+        "structure_family_key": "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))",
+        "worst_sharpe": 0.75
+      },
+      {
+        "avg_sharpe": 0.61,
+        "best_sharpe": 0.61,
+        "count": 1.0,
+        "primary_field_family": "analyst quarterly forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "abs(ts_delta(ts_rank(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5),LB_5))",
+        "worst_sharpe": 0.61
+      },
+      {
+        "avg_sharpe": 0.6,
+        "best_sharpe": 0.6,
+        "count": 1.0,
+        "primary_field_family": "analyst quarterly forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)",
+        "worst_sharpe": 0.6
+      },
+      {
+        "avg_sharpe": 0.58,
+        "best_sharpe": 0.58,
+        "count": 1.0,
+        "primary_field_family": "analyst quarterly forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)",
+        "worst_sharpe": 0.58
+      },
+      {
+        "avg_sharpe": 0.55,
+        "best_sharpe": 0.55,
+        "count": 1.0,
+        "primary_field_family": "model/qes score",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_10)",
+        "worst_sharpe": 0.55
+      },
+      {
+        "avg_sharpe": 0.52,
+        "best_sharpe": 0.52,
+        "count": 1.0,
+        "primary_field_family": "unknown",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))",
+        "worst_sharpe": 0.52
+      },
+      {
+        "avg_sharpe": 0.51,
+        "best_sharpe": 0.51,
+        "count": 1.0,
+        "primary_field_family": "unknown",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(UNKNOWN_FIELD,LB_10)",
+        "worst_sharpe": 0.51
+      },
+      {
+        "avg_sharpe": 0.45,
+        "best_sharpe": 0.45,
+        "count": 1.0,
+        "primary_field_family": "model/qes score",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_min(MODEL_QES_FIELD,LB_20)",
+        "worst_sharpe": 0.45
+      },
+      {
+        "avg_sharpe": 0.45,
+        "best_sharpe": 0.45,
+        "count": 1.0,
+        "primary_field_family": "analyst normal forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)",
+        "worst_sharpe": 0.45
+      }
+    ],
+    "family_count": 13,
+    "repeated_bad_families": [],
+    "weak_families": [
+      {
+        "avg_sharpe": 0.4,
+        "best_sharpe": 0.4,
+        "count": 1.0,
+        "primary_field_family": "analyst quarterly forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_delta(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5)",
+        "worst_sharpe": 0.4
+      },
+      {
+        "avg_sharpe": 0.43,
+        "best_sharpe": 0.43,
+        "count": 1.0,
+        "primary_field_family": "model/qes score",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_20)",
+        "worst_sharpe": 0.43
+      },
+      {
+        "avg_sharpe": 0.44,
+        "best_sharpe": 0.44,
+        "count": 1.0,
+        "primary_field_family": "actual/value/fundamental actual",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_zscore(ACTUAL_VALUE_FIELD,LB_20)",
+        "worst_sharpe": 0.44
+      },
+      {
+        "avg_sharpe": 0.45,
+        "best_sharpe": 0.45,
+        "count": 1.0,
+        "primary_field_family": "model/qes score",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_min(MODEL_QES_FIELD,LB_20)",
+        "worst_sharpe": 0.45
+      },
+      {
+        "avg_sharpe": 0.45,
+        "best_sharpe": 0.45,
+        "count": 1.0,
+        "primary_field_family": "analyst normal forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)",
+        "worst_sharpe": 0.45
+      },
+      {
+        "avg_sharpe": 0.51,
+        "best_sharpe": 0.51,
+        "count": 1.0,
+        "primary_field_family": "unknown",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(UNKNOWN_FIELD,LB_10)",
+        "worst_sharpe": 0.51
+      },
+      {
+        "avg_sharpe": 0.52,
+        "best_sharpe": 0.52,
+        "count": 1.0,
+        "primary_field_family": "unknown",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))",
+        "worst_sharpe": 0.52
+      },
+      {
+        "avg_sharpe": 0.55,
+        "best_sharpe": 0.55,
+        "count": 1.0,
+        "primary_field_family": "model/qes score",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_10)",
+        "worst_sharpe": 0.55
+      },
+      {
+        "avg_sharpe": 0.58,
+        "best_sharpe": 0.58,
+        "count": 1.0,
+        "primary_field_family": "analyst quarterly forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)",
+        "worst_sharpe": 0.58
+      },
+      {
+        "avg_sharpe": 0.6,
+        "best_sharpe": 0.6,
+        "count": 1.0,
+        "primary_field_family": "analyst quarterly forecast",
+        "recommendation": "keep: bootstrap elite candidate",
+        "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)",
+        "worst_sharpe": 0.6
+      }
+    ]
+  },
+  "field_family_audit_summary": {
+    "audit_status": "ok",
+    "family_distribution_after": {
+      "actual_value_fundamental": 21,
+      "analyst_balance_sheet_forecast": 2,
+      "analyst_normal_forecast": 34,
+      "analyst_quarterly_forecast": 31,
+      "analyst_yearly_forecast": 18,
+      "annual_fundamental": 37,
+      "earnings_surprise": 24,
+      "esg_policy": 5,
+      "financial_strength": 3,
+      "innovation_score": 12,
+      "model_qes_score": 58,
+      "quality_profitability": 3,
+      "risk_credit_score": 2,
+      "unknown": 43
+    },
+    "family_distribution_before": {
+      "actual/value/fundamental actual": 5,
+      "analyst forecast": 3,
+      "analyst normal forecast": 7,
+      "analyst quarterly forecast": 25,
+      "analyst yearly forecast": 7,
+      "model/qes score": 18,
+      "quality/profitability": 7,
+      "unknown": 221
+    },
+    "old_unknown_count": 221,
+    "reclassified_count": 212,
+    "remaining_unknown_count": 9,
+    "remaining_unknown_warning": "remaining unknown families require review but are not a hard blocker by themselves",
+    "step11_should_rerun": true,
+    "total_records_scanned": 293,
+    "unknown_examples": [
+      "broken_expression",
+      "community_corr_weighted_score",
+      "earning_assets_to_total_assets_ratio"
+    ],
+    "unknown_family_risk_improved": true
+  },
+  "field_family_recommendations": {
+    "increase": [
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 4,
+        "count": 0,
+        "elite_seed_count": 4,
+        "field_family": "analyst quarterly forecast",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      },
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 2,
+        "count": 0,
+        "elite_seed_count": 3,
+        "field_family": "model/qes score",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      },
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 1,
+        "count": 0,
+        "elite_seed_count": 1,
+        "field_family": "actual/value/fundamental actual",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      },
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 0,
+        "count": 0,
+        "elite_seed_count": 1,
+        "field_family": "analyst normal forecast",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      },
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 1,
+        "count": 0,
+        "elite_seed_count": 1,
+        "field_family": "analyst yearly forecast",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      },
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 1,
+        "count": 0,
+        "elite_seed_count": 1,
+        "field_family": "quality/profitability",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      },
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 2,
+        "count": 0,
+        "elite_seed_count": 0,
+        "field_family": "analyst forecast",
+        "positive_ratio": null,
+        "reason": "elite/combo representation with acceptable evidence"
+      }
+    ],
+    "reduce": [
+      {
+        "avg_sharpe": null,
+        "combo_candidate_count": 6,
+        "count": 0,
+        "elite_seed_count": 2,
+        "field_family": "unknown",
+        "positive_ratio": null,
+        "reason": "unknown field family should not be promoted"
+      }
+    ],
+    "sample_size_note": "Do not over-promote field families with small samples; use these as conservative hints only."
+  },
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "generation_policy_hints": {
+    "delay_generation_integration": true,
+    "increase_field_families": [
+      "analyst quarterly forecast",
+      "model/qes score",
+      "actual/value/fundamental actual",
+      "analyst normal forecast",
+      "analyst yearly forecast"
+    ],
+    "increase_operators": [],
+    "reasons": [
+      "A-B hybrids are planned_only with null resolved expressions; keep them as planning only",
+      "average risk score is high",
+      "correlation proxy found zero keep_core_seed recommendations; do not recommend Step 12",
+      "correlation proxy says structural duplication is not the primary blocker",
+      "do not recommend Step 12 generation integration from settings evidence alone",
+      "exclude invalid fields from future candidate generation and settings variants: fnd44_cashflow_accruals",
+      "field family audit significantly reduced unknown-family coverage risk",
+      "field family audit still has remaining unknowns; keep a mild warning and rerun Step 11",
+      "quality scores are weak; expand diagnosis and seed pool before integration",
+      "retain settings variant settings_variant_manual_queue_0011 as observe_or_light_mutation only",
+      "seed diversity recommendations include avoid_settings_scale candidates; do not expand settings variants",
+      "seed diversity recommendations include mutate_light candidates; prioritize seed_quality_improvement",
+      "settings plans exist; run only a small settings variant experiment",
+      "settings variant evidence is weak; settings variants should not be scaled"
+    ],
+    "reduce_field_families": [
+      "unknown"
+    ],
+    "reduce_operators": [],
+    "suggested_ab_hybrid_share": 0.02,
+    "suggested_heavy_operator_cap": 0.05,
+    "suggested_mutation_share": 0.03,
+    "unknown_family_blocking_severity": "mild_warning"
+  },
+  "input_file_counts": {
+    "empty_inputs": 0,
+    "malformed_inputs": 0,
+    "malformed_lines": 0,
+    "missing_inputs": 0,
+    "ok_inputs": 14,
+    "read_inputs": 14,
+    "skipped_lines": 0,
+    "total_inputs": 14
+  },
+  "input_file_status": {
+    "ab_hybrids": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\ab_hybrid_candidates.jsonl",
+      "record_count": 76,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "ab_pairs": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\ab_pair_plan.jsonl",
+      "record_count": 19,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "combo_candidates": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\combo_candidates.jsonl",
+      "record_count": 17,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "correlation_proxy": {
+      "malformed_lines": 0,
+      "path": "generation_two\\reports\\correlation_proxy_report.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "elite_pool": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\elite_seed_pool.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "family_memory": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\family_memory.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "feedback": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\failure_feedback.jsonl",
+      "record_count": 615,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "field_family_audit": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\field_family_classifier_audit.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "pattern": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\pattern_diagnosis_latest.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "quality": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\ra_quality_scores.jsonl",
+      "record_count": 202,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "sa_report": {
+      "malformed_lines": 0,
+      "path": "generation_two\\reports\\sa_readiness_report.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "seed_diversity": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\seed_diversity_recommendations.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "settings_evidence": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\settings_variant_evidence.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "settings_plan": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\settings_evolution_plan.jsonl",
+      "record_count": 148,
+      "skipped_lines": 0,
+      "status": "ok"
+    }
+  },
+  "input_files_read": [
+    "generation_two\\memory\\ab_hybrid_candidates.jsonl",
+    "generation_two\\memory\\ab_pair_plan.jsonl",
+    "generation_two\\memory\\combo_candidates.jsonl",
+    "generation_two\\reports\\correlation_proxy_report.json",
+    "generation_two\\memory\\elite_seed_pool.jsonl",
+    "generation_two\\memory\\family_memory.jsonl",
+    "generation_two\\memory\\failure_feedback.jsonl",
+    "generation_two\\memory\\field_family_classifier_audit.json",
+    "generation_two\\memory\\pattern_diagnosis_latest.json",
+    "generation_two\\memory\\ra_quality_scores.jsonl",
+    "generation_two\\reports\\sa_readiness_report.json",
+    "generation_two\\memory\\seed_diversity_recommendations.jsonl",
+    "generation_two\\memory\\settings_variant_evidence.json",
+    "generation_two\\memory\\settings_evolution_plan.jsonl"
+  ],
+  "key_summary_metrics": {
+    "ab_hybrid_candidate_count": 76,
+    "ab_pair_count": 19,
+    "combo_candidate_count": 17,
+    "correlation_diversity_verdict": "diverse_enough_for_analysis",
+    "correlation_duplicate_count": 0,
+    "correlation_near_duplicate_count": 1,
+    "correlation_proxy_status": "ok",
+    "correlation_recommended_next_action": "seed_quality_improvement",
+    "correlation_total_seeds_analyzed": 13,
+    "elite_seed_count": 13,
+    "family_count": 13,
+    "feedback_count": 615,
+    "field_family_old_unknown_count": 221,
+    "field_family_reclassified_count": 212,
+    "field_family_remaining_unknown_count": 9,
+    "field_family_unknown_risk_improved": true,
+    "ra_quality_count": 202,
+    "sa_readiness_status": "ready",
+    "seed_diversity_avoid_settings_scale_count": 6,
+    "seed_diversity_keep_core_seed_count": 0,
+    "seed_diversity_mutate_light_count": 6,
+    "seed_diversity_reject_invalid_field_count": 1,
+    "seed_diversity_total_recommendations": 13,
+    "settings_plan_count": 148,
+    "settings_variant_completed_rows": 12,
+    "settings_variant_evidence_status": "ok",
+    "settings_variant_experiment_status": "weak",
+    "settings_variant_improved_count": 1,
+    "settings_variant_improved_ratio": 0.083333,
+    "settings_variant_overall_verdict": "mostly_unsuccessful"
+  },
+  "next_actions": [
+    "Do not proceed to Step 12; no keep_core_seed candidates were confirmed by seed diversity recommendations.",
+    "Do not scale settings variants; retain only observe_or_light_mutation evidence from the best variant.",
+    "Keep A-B hybrids as planned-only records until a safe resolver is explicitly implemented.",
+    "Keep SuperAlpha preparation analysis-only until correlation and robustness evidence improves.",
+    "Keep generation integration delayed; address blocking quality and safety issues first.",
+    "Prioritize correlation proxy / seed quality improvement before another settings-variant scale-up.",
+    "Rerun Step 11 Generation Policy so unknown-family risk reflects the latest classifier audit.",
+    "Run Seed Quality Improvement Planner before Step 12 or broader generation integration.",
+    "Select a small high-priority settings variant experiment; do not run all settings plans at once.",
+    "Treat structural duplication as secondary; focus on seed quality improvement."
+  ],
+  "operator_recommendations": {
+    "heavy_operator_note": "Keep ts_corr/ts_covariance/ts_regression capped unless repeated evidence supports them.",
+    "increase": [],
+    "reduce": []
+  },
+  "pattern_diagnosis_summary": {
+    "avg_sharpe": -0.05609999999999998,
+    "best_sharpe": 0.61,
+    "field_family_stats": [
+      {
+        "avg_sharpe": 0.14333333333333334,
+        "best_sharpe": 0.55,
+        "count": 6,
+        "negative_count": 3,
+        "positive_count": 3,
+        "rows_with_sharpe": 6,
+        "value": "model/qes score",
+        "worst_sharpe": -0.36
+      },
+      {
+        "avg_sharpe": 0.09166666666666666,
+        "best_sharpe": 0.61,
+        "count": 24,
+        "negative_count": 7,
+        "positive_count": 15,
+        "rows_with_sharpe": 24,
+        "value": "analyst quarterly forecast",
+        "worst_sharpe": -0.31
+      },
+      {
+        "avg_sharpe": 0.045000000000000005,
+        "best_sharpe": 0.18,
+        "count": 4,
+        "negative_count": 1,
+        "positive_count": 2,
+        "rows_with_sharpe": 4,
+        "value": "annual fundamental",
+        "worst_sharpe": -0.09
+      },
+      {
+        "avg_sharpe": 0.025555555555555554,
+        "best_sharpe": 0.51,
+        "count": 27,
+        "negative_count": 3,
+        "positive_count": 5,
+        "rows_with_sharpe": 27,
+        "value": "unknown",
+        "worst_sharpe": -0.34
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "financial strength",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": -1.1102230246251566e-17,
+        "best_sharpe": 0.29,
+        "count": 5,
+        "negative_count": 3,
+        "positive_count": 1,
+        "rows_with_sharpe": 5,
+        "value": "innovation score",
+        "worst_sharpe": -0.16
+      },
+      {
+        "avg_sharpe": -0.013333333333333336,
+        "best_sharpe": 0.45,
+        "count": 6,
+        "negative_count": 2,
+        "positive_count": 3,
+        "rows_with_sharpe": 6,
+        "value": "analyst normal forecast",
+        "worst_sharpe": -0.52
+      },
+      {
+        "avg_sharpe": -0.06545454545454545,
+        "best_sharpe": 0.44,
+        "count": 11,
+        "negative_count": 6,
+        "positive_count": 3,
+        "rows_with_sharpe": 11,
+        "value": "actual/value/fundamental actual",
+        "worst_sharpe": -0.42
+      },
+      {
+        "avg_sharpe": -0.12428571428571429,
+        "best_sharpe": 0.24,
+        "count": 14,
+        "negative_count": 9,
+        "positive_count": 5,
+        "rows_with_sharpe": 14,
+        "value": "analyst yearly forecast",
+        "worst_sharpe": -0.55
+      },
+      {
+        "avg_sharpe": -0.31,
+        "best_sharpe": -0.31,
+        "count": 1,
+        "negative_count": 1,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "growth",
+        "worst_sharpe": -0.31
+      },
+      {
+        "avg_sharpe": -1.0350000000000001,
+        "best_sharpe": -0.54,
+        "count": 2,
+        "negative_count": 2,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "analyst yearly balance-sheet forecast",
+        "worst_sharpe": -1.53
+      },
+      {
+        "avg_sharpe": -1.25,
+        "best_sharpe": -0.85,
+        "count": 2,
+        "negative_count": 2,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "risk/credit score",
+        "worst_sharpe": -1.65
+      },
+      {
+        "avg_sharpe": -2.42,
+        "best_sharpe": -2.42,
+        "count": 1,
+        "negative_count": 1,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "analyst balance-sheet forecast",
+        "worst_sharpe": -2.42
+      }
+    ],
+    "lookback_stats": [
+      {
+        "avg_sharpe": 0.21625000000000003,
+        "best_sharpe": 0.61,
+        "count": 8,
+        "negative_count": 0,
+        "positive_count": 5,
+        "rows_with_sharpe": 8,
+        "value": "5",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.08444444444444445,
+        "best_sharpe": 0.45,
+        "count": 9,
+        "negative_count": 0,
+        "positive_count": 2,
+        "rows_with_sharpe": 9,
+        "value": "50",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 3,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 3,
+        "value": "1",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 7,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 7,
+        "value": "100",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": -0.024285714285714275,
+        "best_sharpe": 0.6,
+        "count": 14,
+        "negative_count": 5,
+        "positive_count": 5,
+        "rows_with_sharpe": 14,
+        "value": "10",
+        "worst_sharpe": -1.53
+      },
+      {
+        "avg_sharpe": -0.09481481481481481,
+        "best_sharpe": 0.58,
+        "count": 54,
+        "negative_count": 29,
+        "positive_count": 25,
+        "rows_with_sharpe": 54,
+        "value": "20",
+        "worst_sharpe": -2.42
+      },
+      {
+        "avg_sharpe": -0.16999999999999998,
+        "best_sharpe": 0.0,
+        "count": 5,
+        "negative_count": 1,
+        "positive_count": 0,
+        "rows_with_sharpe": 5,
+        "value": "30",
+        "worst_sharpe": -0.85
+      },
+      {
+        "avg_sharpe": -0.39000000000000007,
+        "best_sharpe": -0.29,
+        "count": 3,
+        "negative_count": 3,
+        "positive_count": 0,
+        "rows_with_sharpe": 3,
+        "value": "60",
+        "worst_sharpe": -0.54
+      }
+    ],
+    "operator_stats": [
+      {
+        "avg_sharpe": 0.61,
+        "best_sharpe": 0.61,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 1,
+        "rows_with_sharpe": 1,
+        "value": "abs",
+        "worst_sharpe": 0.61
+      },
+      {
+        "avg_sharpe": 0.155,
+        "best_sharpe": 0.31,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 1,
+        "rows_with_sharpe": 2,
+        "value": "subtract",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.15,
+        "best_sharpe": 0.45,
+        "count": 3,
+        "negative_count": 0,
+        "positive_count": 1,
+        "rows_with_sharpe": 3,
+        "value": "zscore",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.105,
+        "best_sharpe": 0.32,
+        "count": 6,
+        "negative_count": 0,
+        "positive_count": 2,
+        "rows_with_sharpe": 6,
+        "value": "to_nan",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.08083333333333333,
+        "best_sharpe": 0.6,
+        "count": 12,
+        "negative_count": 5,
+        "positive_count": 5,
+        "rows_with_sharpe": 12,
+        "value": "ts_zscore",
+        "worst_sharpe": -0.42
+      },
+      {
+        "avg_sharpe": 0.07875,
+        "best_sharpe": 0.32,
+        "count": 8,
+        "negative_count": 0,
+        "positive_count": 2,
+        "rows_with_sharpe": 8,
+        "value": "add",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.07875,
+        "best_sharpe": 0.32,
+        "count": 8,
+        "negative_count": 0,
+        "positive_count": 2,
+        "rows_with_sharpe": 8,
+        "value": "sqrt",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.041176470588235294,
+        "best_sharpe": 0.61,
+        "count": 17,
+        "negative_count": 7,
+        "positive_count": 8,
+        "rows_with_sharpe": 17,
+        "value": "ts_rank",
+        "worst_sharpe": -1.53
+      },
+      {
+        "avg_sharpe": 0.03875,
+        "best_sharpe": 0.31,
+        "count": 8,
+        "negative_count": 0,
+        "positive_count": 1,
+        "rows_with_sharpe": 8,
+        "value": "log",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.023333333333333345,
+        "best_sharpe": 0.27,
+        "count": 3,
+        "negative_count": 1,
+        "positive_count": 2,
+        "rows_with_sharpe": 3,
+        "value": "ts_covariance",
+        "worst_sharpe": -0.24
+      },
+      {
+        "avg_sharpe": 0.006666666666666664,
+        "best_sharpe": 0.45,
+        "count": 15,
+        "negative_count": 6,
+        "positive_count": 9,
+        "rows_with_sharpe": 15,
+        "value": "ts_min",
+        "worst_sharpe": -0.52
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "days_from_last_change",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "inverse",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "is_nan",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "jump_decay",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "kth_element",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "max",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 3,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 3,
+        "value": "min",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "normalize",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 3,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 3,
+        "value": "not",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "not_equal",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "power",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "reverse",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "scale",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "scale_down",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 1,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "sign",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 3,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 3,
+        "value": "vector_neut",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": 0.0,
+        "best_sharpe": 0.0,
+        "count": 2,
+        "negative_count": 0,
+        "positive_count": 0,
+        "rows_with_sharpe": 2,
+        "value": "winsorize",
+        "worst_sharpe": 0.0
+      },
+      {
+        "avg_sharpe": -0.065,
+        "best_sharpe": 0.17,
+        "count": 6,
+        "negative_count": 3,
+        "positive_count": 3,
+        "rows_with_sharpe": 6,
+        "value": "ts_max",
+        "worst_sharpe": -0.43
+      },
+      {
+        "avg_sharpe": -0.10333333333333333,
+        "best_sharpe": 0.0,
+        "count": 3,
+        "negative_count": 1,
+        "positive_count": 0,
+        "rows_with_sharpe": 3,
+        "value": "rank",
+        "worst_sharpe": -0.31
+      },
+      {
+        "avg_sharpe": -0.1675,
+        "best_sharpe": 0.18,
+        "count": 8,
+        "negative_count": 4,
+        "positive_count": 3,
+        "rows_with_sharpe": 8,
+        "value": "ts_mean",
+        "worst_sharpe": -0.55
+      },
+      {
+        "avg_sharpe": -0.2611111111111111,
+        "best_sharpe": 0.61,
+        "count": 9,
+        "negative_count": 5,
+        "positive_count": 3,
+        "rows_with_sharpe": 9,
+        "value": "ts_delta",
+        "worst_sharpe": -2.42
+      },
+      {
+        "avg_sharpe": -0.33714285714285713,
+        "best_sharpe": 0.03,
+        "count": 7,
+        "negative_count": 5,
+        "positive_count": 2,
+        "rows_with_sharpe": 7,
+        "value": "ts_std_dev",
+        "worst_sharpe": -1.65
+      },
+      {
+        "avg_sharpe": -0.34,
+        "best_sharpe": -0.34,
+        "count": 1,
+        "negative_count": 1,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "ts_regression",
+        "worst_sharpe": -0.34
+      },
+      {
+        "avg_sharpe": -0.38,
+        "best_sharpe": -0.38,
+        "count": 1,
+        "negative_count": 1,
+        "positive_count": 0,
+        "rows_with_sharpe": 1,
+        "value": "ts_corr",
+        "worst_sharpe": -0.38
+      }
+    ],
+    "positive_ratio": 0.36,
+    "recommendations": [
+      "Increase tested share of operators: subtract, zscore, to_nan, ts_zscore, add.",
+      "Reduce or review operators: ts_max, rank, ts_mean, ts_delta, ts_std_dev.",
+      "Increase tested share of lookbacks: 5, 50.",
+      "Reduce or review lookbacks: 10, 20, 30, 60.",
+      "Increase tested share of field families: model/qes score, analyst quarterly forecast, annual fundamental, unknown.",
+      "Reduce or review field families: innovation score, actual/value/fundamental actual, analyst yearly forecast, analyst yearly balance-sheet forecast, risk/credit score.",
+      "Heavy operator warning: keep ts_corr, ts_regression rare until stronger historical evidence appears.",
+      "ts_min/ts_max warning: reduce ts_max if recent runs continue to underperform."
+    ],
+    "worst_sharpe": -2.42
+  },
+  "ra_quality_summary": {
+    "action_distribution": {
+      "mutate_heavy": 2,
+      "mutate_light": 35,
+      "observe": 135,
+      "reject": 30
+    },
+    "average_quality_score": 0.044482,
+    "average_risk_score": 0.624901,
+    "elite_seed_candidate_count": 0,
+    "inverse_candidate_count": 3,
+    "mutate_heavy_count": 2,
+    "mutate_light_count": 35,
+    "reject_count": 30,
+    "total_scored": 202
+  },
+  "risk_warnings": [
+    "A-B hybrids are planning-only; do not submit them directly",
+    "Correlation proxy found zero keep_core_seed candidates; do not recommend Step 12",
+    "Correlation proxy is structural only, not real PnL correlation",
+    "Do not create generation_policy.json in Step 9",
+    "Do not enable full evolutionary generation yet",
+    "Do not recommend Step 12 from this proxy report alone",
+    "Do not recommend Step 12 generation integration from settings evidence alone",
+    "Exclude invalid fields from future candidate generation and settings variants: fnd44_cashflow_accruals",
+    "Field family audit has remaining unknowns; keep as a mild warning and rerun Step 11 policy.",
+    "Invalid fields found in settings evidence: fnd44_cashflow_accruals",
+    "Only one settings variant should be retained, and only as observe_or_light_mutation evidence",
+    "Seed diversity recommendations include avoid_settings_scale; do not expand settings variants",
+    "Seed diversity recommendations point to seed quality improvement before broader integration",
+    "Settings plans exist; run only a small selected experiment, not the full plan",
+    "Settings variant evidence is weak; settings variants should not be scaled",
+    "Settings variant experiment was weak; do not scale settings variants",
+    "Structural diversity is not real self-correlation",
+    "Structural duplication is not the primary blocker in the current seed pool"
+  ],
+  "sa_readiness_summary": {
+    "blocking_issues": [
+      "severe failure labels are too frequent"
+    ],
+    "distinct_field_families": 7.0,
+    "distinct_structure_families": 15.0,
+    "readiness_status": "ready",
+    "recommended_next_actions": [
+      "filter malformed/operator/submit-failed records before SA work"
+    ],
+    "selected_combo_candidates": 17.0
+  },
+  "seed_diversity_recommendation_summary": {
+    "action_distribution": {
+      "avoid_settings_scale": 6,
+      "mutate_light": 6,
+      "reject_invalid_field": 1
+    },
+    "avoid_settings_scale_candidates": [
+      {
+        "alpha_id": "78xkVgv2",
+        "invalid_fields": [],
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.61918,
+        "recommendation": "avoid_settings_scale",
+        "risk_score": 0.64,
+        "seed_key": "78xkVgv2",
+        "sharpe": 0.61
+      },
+      {
+        "alpha_id": "xAeAjYkg",
+        "invalid_fields": [],
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.61091,
+        "recommendation": "avoid_settings_scale",
+        "risk_score": 0.4,
+        "seed_key": "xAeAjYkg",
+        "sharpe": 0.6
+      },
+      {
+        "alpha_id": "GrnAwppQ",
+        "invalid_fields": [],
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.59326,
+        "recommendation": "avoid_settings_scale",
+        "risk_score": 0.4,
+        "seed_key": "GrnAwppQ",
+        "sharpe": 0.58
+      },
+      {
+        "alpha_id": "3qEQrO3N",
+        "invalid_fields": [],
+        "primary_field_family": "unknown",
+        "quality_score": 0.52051,
+        "recommendation": "avoid_settings_scale",
+        "risk_score": 0.5,
+        "seed_key": "3qEQrO3N",
+        "sharpe": 0.51
+      },
+      {
+        "alpha_id": "P0namAqL",
+        "invalid_fields": [],
+        "primary_field_family": "actual/value/fundamental actual",
+        "quality_score": 0.42906,
+        "recommendation": "avoid_settings_scale",
+        "risk_score": 0.74,
+        "seed_key": "P0namAqL",
+        "sharpe": 0.44
+      },
+      {
+        "alpha_id": "WjNQmjPd",
+        "invalid_fields": [],
+        "primary_field_family": "analyst quarterly forecast",
+        "quality_score": 0.40434,
+        "recommendation": "avoid_settings_scale",
+        "risk_score": 0.58,
+        "seed_key": "WjNQmjPd",
+        "sharpe": 0.4
+      }
+    ],
+    "avoid_settings_scale_count": 6,
+    "invalid_fields": [
+      "fnd44_cashflow_accruals"
+    ],
+    "keep_core_seed_count": 0,
+    "mutate_light_count": 6,
+    "observe_only_count": 0,
+    "recommendation_status": "ok",
+    "reject_invalid_field_count": 1,
+    "reject_weak_count": 0,
+    "rejected_candidates": [
+      {
+        "alpha_id": "Vk2rEXAA",
+        "invalid_fields": [
+          "fnd44_cashflow_accruals"
+        ],
+        "primary_field_family": "quality/profitability",
+        "quality_score": 0.78204,
+        "recommendation": "reject_invalid_field",
+        "risk_score": 0.58,
+        "seed_key": "Vk2rEXAA",
+        "sharpe": 0.75
+      }
+    ],
+    "top_mutate_light_candidates": [
+      {
+        "alpha_id": "A1go6jEd",
+        "invalid_fields": [],
+        "primary_field_family": "analyst yearly forecast",
+        "quality_score": 0.91233,
+        "recommendation": "mutate_light",
+        "risk_score": 0.8,
+        "seed_key": "A1go6jEd",
+        "sharpe": 0.83
+      },
+      {
+        "alpha_id": "ZYjY8Zn3",
+        "invalid_fields": [],
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.55503,
+        "recommendation": "mutate_light",
+        "risk_score": 0.86,
+        "seed_key": "ZYjY8Zn3",
+        "sharpe": 0.55
+      },
+      {
+        "alpha_id": "58aPm9en",
+        "invalid_fields": [],
+        "primary_field_family": "unknown",
+        "quality_score": 0.53592,
+        "recommendation": "mutate_light",
+        "risk_score": 0.56,
+        "seed_key": "58aPm9en",
+        "sharpe": 0.52
+      },
+      {
+        "alpha_id": "1Yob19gz",
+        "invalid_fields": [],
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.4681,
+        "recommendation": "mutate_light",
+        "risk_score": 0.4,
+        "seed_key": "1Yob19gz",
+        "sharpe": 0.45
+      },
+      {
+        "alpha_id": "Grn1P8J3",
+        "invalid_fields": [],
+        "primary_field_family": "analyst normal forecast",
+        "quality_score": 0.44744,
+        "recommendation": "mutate_light",
+        "risk_score": 0.86,
+        "seed_key": "Grn1P8J3",
+        "sharpe": 0.45
+      },
+      {
+        "alpha_id": "blNZ7WEZ",
+        "invalid_fields": [],
+        "primary_field_family": "model/qes score",
+        "quality_score": 0.42338,
+        "recommendation": "mutate_light",
+        "risk_score": 0.74,
+        "seed_key": "blNZ7WEZ",
+        "sharpe": 0.43
+      }
+    ],
+    "total_recommendations": 13
+  },
+  "settings_evolution_summary": {
+    "common_proposed_decay": {
+      "10": 77,
+      "4": 15,
+      "5": 17,
+      "8": 39
+    },
+    "common_proposed_neutralization": {
+      "MARKET": 34,
+      "SECTOR": 64,
+      "STATISTICAL": 33,
+      "SUBINDUSTRY": 17
+    },
+    "common_proposed_truncation": {
+      "0.01": 52,
+      "0.03": 54,
+      "0.05": 42
+    },
+    "priority_distribution": {
+      "high": 40,
+      "low": 12,
+      "medium": 96
+    },
+    "settings_plan_count": 148,
+    "top_feedback_reasons": {
+      "high_turnover": 88,
+      "low_fitness": 148,
+      "low_sharpe": 148,
+      "low_subuniverse": 48,
+      "weight_concentration": 64
+    }
+  },
+  "settings_variant_evidence_summary": {
+    "best_variants": [
+      {
+        "alpha_id": "WjNQmjPd",
+        "proposed_settings": {
+          "decay": 5,
+          "neutralization": "SECTOR",
+          "pasteurization": "Off",
+          "truncation": 0.01
+        },
+        "queue_id": "settings_variant_manual_queue_0011",
+        "recommended_action": "observe_or_light_mutation",
+        "source_run_plan_id": "settings_variant_run_0013",
+        "variant_fitness": 0.15,
+        "variant_sharpe": 0.51
+      }
+    ],
+    "completed_rows": 12,
+    "evidence_status": "ok",
+    "experiment_status": "weak",
+    "generation_policy_recommendations": {
+      "auto_submission_allowed": false,
+      "avoid_invalid_fields": [
+        "fnd44_cashflow_accruals"
+      ],
+      "enable_controlled_generation_from_this_experiment": false,
+      "enable_step12_generation_integration": false,
+      "next_recommended_step": "correlation_proxy_or_seed_quality_improvement",
+      "reasons": [
+        "improved_count/completed_rows=1/12",
+        "only one variant improved",
+        "manual settings evidence is insufficient for generation integration"
+      ],
+      "retain_queue_ids": [
+        "settings_variant_manual_queue_0011"
+      ],
+      "retained_variant_action": "observe_or_light_mutation",
+      "scale_settings_variants": false,
+      "settings_variant_experiment_status": "do_not_scale"
+    },
+    "improved_count": 1,
+    "improved_ratio": 0.083333,
+    "invalid_fields": [
+      {
+        "alpha_ids": [
+          "Vk2rEXAA"
+        ],
+        "count": 2,
+        "field": "fnd44_cashflow_accruals",
+        "queue_ids": [
+          "settings_variant_manual_queue_0009",
+          "settings_variant_manual_queue_0010"
+        ],
+        "recommended_action": "exclude_from_future_settings_variant_inputs_until_field_availability_is_verified"
+      }
+    ],
+    "keep_patterns": [
+      {
+        "improved_count": 1,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0011"
+        ],
+        "recommended_action": "observe_or_light_mutation",
+        "reject_reason": null,
+        "settings_pattern": "decay=5; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+        "support_level": "weak_single_variant",
+        "worse_count": 0
+      }
+    ],
+    "overall_verdict": "mostly_unsuccessful",
+    "reject_patterns": [
+      {
+        "improved_count": 0,
+        "insufficient_count": 1,
+        "mixed_count": 1,
+        "queue_ids": [
+          "settings_variant_manual_queue_0001",
+          "settings_variant_manual_queue_0009",
+          "settings_variant_manual_queue_0012"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=10; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+        "support_level": null,
+        "worse_count": 1
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0005",
+          "settings_variant_manual_queue_0013"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=5; neutralization=MARKET; pasteurization=Off; truncation=0.05",
+        "support_level": null,
+        "worse_count": 2
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0004",
+          "settings_variant_manual_queue_0006"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=8; neutralization=MARKET; pasteurization=Off; truncation=0.03",
+        "support_level": null,
+        "worse_count": 2
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 1,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0007",
+          "settings_variant_manual_queue_0010"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=8; neutralization=SECTOR; pasteurization=Off; truncation=0.01",
+        "support_level": null,
+        "worse_count": 1
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0008"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=10; neutralization=SECTOR; pasteurization=Off; truncation=0.03",
+        "support_level": null,
+        "worse_count": 1
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0002"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=10; neutralization=STATISTICAL; pasteurization=Off; truncation=0.01",
+        "support_level": null,
+        "worse_count": 1
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0003"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=10; neutralization=STATISTICAL; pasteurization=Off; truncation=0.05",
+        "support_level": null,
+        "worse_count": 1
+      },
+      {
+        "improved_count": 0,
+        "insufficient_count": 0,
+        "mixed_count": 0,
+        "queue_ids": [
+          "settings_variant_manual_queue_0014"
+        ],
+        "recommended_action": "do_not_scale_or_auto_submit",
+        "reject_reason": "non_improving_setting_variant",
+        "settings_pattern": "decay=4; neutralization=MARKET; pasteurization=Off; truncation=0.03",
+        "support_level": null,
+        "worse_count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "window": 30,
+  "positive_ratio": 0.4,
+  "avg_sharpe": -0.0433,
+  "operator_stats": {
+    "ts_min": {"n": 9, "avg_sharpe": -0.08, "recommendation": "reduce"},
+    "ts_zscore": {"n": 5, "avg_sharpe": 0.03, "recommendation": "neutral"},
+    "ts_delta": {"n": 2, "avg_sharpe": 0.22, "recommendation": "increase"}
+  },
+  "recommendations": [
+    "Reduce ts_min and ts_max",
+    "Disable heavy operators temporarily",
+    "Increase ts_delta, ts_rank, ts_zscore",
+    "Build seed family dedup before more generation"
+  ]
+}

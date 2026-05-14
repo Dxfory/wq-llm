@@ -1,0 +1,6632 @@
+[
+  {
+    "id": "fnd72_a1_acct_pay_to_tot_liab_and_eqy",
+    "description": "Ratio of accounts payable to total liabilities and equity, expressed in percentage",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7464,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_accum_depr_to_gross_fa",
+    "description": "Measures the percentage of accumulated depreciation to gross fixed assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6891,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_accum_depr_to_tot_asset",
+    "description": "Ratio to measure the percentage of accumulated depreciation over total assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7131,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_assets_cur_liab",
+    "description": "Assets less Current Liabilities",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6993,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_besion_fonds_de_roulement",
+    "description": "Company's non-cash working capital",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6936,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_bs_tot_invest_asset",
+    "description": "Total assets that a company invests in securities or loans to other parties",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5404,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cap_expend_ratio",
+    "description": "Measures how much of the cash generated from operations will be left after payment of capital expenditures to service the company's debt",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8518,
+    "userCount": 9,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cap_expend_to_gross_fa",
+    "description": "Measures the percentage of trailing 12-month capital expenditures to gross fixed assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6745,
+    "userCount": 3,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cap_expend_to_sales",
+    "description": "Measures the percentage of capital expenditures to sales",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.741,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cap_expend_to_tot_asset",
+    "description": "Measures the percentage of trailing 12-month capital expenditures to total assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7379,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cash_and_equiv_per_tot_liab",
+    "description": "Cash and cash equivalents as a percentage of total liabilities",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8748,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cash_dvd_coverage",
+    "description": "Ratio which shows whether the company generates enough earnings for dividend payout, in actual units",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4152,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cash_flow_to_net_inc",
+    "description": "Ratio which indicates a company's total net income that is available as cash for investing and financing ongoing business",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7215,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cf_free_cash_flow",
+    "description": "Measure of financial performance calculated as operating cash flow minus capital expenditures",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8753,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cfo_bef_non_cash_wc",
+    "description": "Cash Flow from Operating Activities less Net Changes in Non-Cash Working Capital",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7444,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cfo_to_sales",
+    "description": "Measures the percentage of Cash from Operations to Sales",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8673,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_chng_work_cap",
+    "description": "The change of current assets minus current liabilities during the period",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7056,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cogs_to_net_sales",
+    "description": "Percentage of revenue   used to pay costs of goods sold",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6618,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cogs_yr_growth",
+    "description": "Percentage growth in cost of goods sold from last year to the current year",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.646,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_com_eqy_to_tot_cap",
+    "description": "Percentage of a company's total equity capital attributable to common shareholders",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8761,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cont_inc_growth",
+    "description": "A percentage increase or decrease of income before extraordinary items by comparing current period with the same period prior year",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8205,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cur_asset_to_tot_asset",
+    "description": "Ratio to measure the percentage of total current assets over total assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7164,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_cur_liab_to_tot_liab_and_eqy",
+    "description": "Ratio of current liabilities to total liabilities and equity, expressed in percentage",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7163,
+    "userCount": 5,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_depr_exp_to_net_sales",
+    "description": "Depreciation expense as a percentage of revenue",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6437,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_depr_exp_yr_growth",
+    "description": "Percentage increase or decrease of depreciation expenses by comparing current period with same period prior year",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5647,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_earn_for_com_growth",
+    "description": "Percentage growth in earnings to common shareholders from the prior to the current year",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8203,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_earn_for_com_to_tot_rev",
+    "description": "Net income minus preferred dividends as a percentage of total revenue",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.2558,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_earn_yld",
+    "description": "This field returns the Earnings Yield, calculated as the reciprocal of the P/E ratio",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7913,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebit_to_net_sales",
+    "description": "Earnings before interest and taxes as a percentage of net sales",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7508,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebit_yr_growth",
+    "description": "Percentage change in earnings before interest and taxes from last year to the current year",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7158,
+    "userCount": 13,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebitda_margin",
+    "description": "Percentage margin of trailing 12-month Earnings Before Interest Taxes Depreciation and Amortization divided by the trailing 12-month Sales",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7806,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebitda_per_dil_sh",
+    "description": "EBITDA per diluted share",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7806,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebitda_return",
+    "description": "Measures the amount of earnings before interest, taxes, depreciation, and amortization profit generated with common equity",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7765,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebitda_to_net_interest",
+    "description": "Measure which assesses a company's financial durability by examining its profitability to pay off interest expense net with received interest income",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6707,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_ebitda_to_revenue",
+    "description": "Measure, in percentage, calculates the relation of Earnings Before Interest, Taxes, Depreciation and Amortization to Revenue",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7805,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_eps_annualized",
+    "description": "EPS Annualized is calculated using Basic EPS Before XO multiplied by 4 for quarters and by 2 for semi-annual",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.8683,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_excess_cash_flow",
+    "description": "Available cash left after expenditures and dividends are paid",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6558,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_fonds_de_roulement",
+    "description": "Company's long-term working capital",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6938,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_book_val",
+    "description": "Compound 5-year growth rate in book value per share",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6669,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_cash_flow_per_sh",
+    "description": "Compound 5-year growth rate in cash flow per share",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5828,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_cash_oper_act",
+    "description": "Compound 5-year growth rate in cash from operating activities",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6056,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_cogs_to_net_sales",
+    "description": "Compound 5-year growth rate in cost of goods sold as a percentage of revenue",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5513,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_com_eqy_to_asset",
+    "description": "Compound 5-year growth rate in common equity to total assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6855,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_cur_asset",
+    "description": "Compound 5-year growth rate in current assets",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5979,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_cur_ratio",
+    "description": "Compound 5-year growth rate in current ratio",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5972,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_debt_to_com_eqy",
+    "description": "Compound 5-year growth rate in debt to common equity",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6024,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_dvd_per_sh",
+    "description": "Compound 5-year growth rate in dividend per share",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3328,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_ebit_to_tot_int_exp",
+    "description": "Compound 5-year growth rate in earnings before interest and taxes to total interest expense",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3494,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_ebitda_cap_exp_to_int",
+    "description": "Compound 5-year growth rate in earnings before interest, taxes, depreciation, and amortization less capital expenditures to total interest expense",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3213,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "fnd72_a1_geo_grow_ebitda_to_int_exp",
+    "description": "Compound 5-year growth rate in earnings before interest, taxes, depreciation, and amortization   over interest expense",
+    "dataset": {
+      "id": "fundamental72",
+      "name": "Comprehensive Fundamental Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3948,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "mdl144_predict",
+    "description": "Raw output score from the StarPerformer (wolfe_star) deep learning model for each stock",
+    "dataset": {
+      "id": "model144",
+      "name": "Stock Selection DL model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-technical-models",
+      "name": "Technical Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8508,
+    "userCount": 6,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl144_score",
+    "description": "The post-processed and normalized model score designed for systematic alpha generation, usually clipped to [0,1]",
+    "dataset": {
+      "id": "model144",
+      "name": "Stock Selection DL model"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-technical-models",
+      "name": "Technical Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8508,
+    "userCount": 22,
+    "alphaCount": 37,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsff_2371",
+    "description": "Ff 2371 for cash per share",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 1.0,
+    "userCount": 99,
+    "alphaCount": 145,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_consensus_2351",
+    "description": "Consensus estimate value for cash per share Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 47,
+    "alphaCount": 62,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_pred_surps_v0_2389",
+    "description": "Predicted surprise version 0 for cash per share for Q1 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 17,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_pred_surps_v1_2381",
+    "description": "Predicted surprise version 1 for cash per share for Q1 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 11,
+    "alphaCount": 23,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_pred_surps_v2_2364",
+    "description": "Predicted surprise version 2 for cash per share for Q1 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 9,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_smart_ests_v0_2372",
+    "description": "Smart estimates version 0 value for cash per share for Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 18,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_smart_ests_v1_2357",
+    "description": "Smart estimates version 1 value for cash per share for Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 12,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq1_smart_ests_v2_2370",
+    "description": "Smart estimates version 2 value for cash per share for Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.657,
+    "userCount": 13,
+    "alphaCount": 23,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_consensus_2366",
+    "description": "Consensus estimate value for cash per share Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 19,
+    "alphaCount": 50,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_pred_surps_v0_2365",
+    "description": "Predicted surprise version 0 for cash per share for Q2 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 32,
+    "alphaCount": 41,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_pred_surps_v1_2352",
+    "description": "Predicted surprise version 1 for cash per share for Q2 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_pred_surps_v2_2379",
+    "description": "Predicted surprise version 2 for cash per share for Q2 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 12,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_smart_ests_v0_2354",
+    "description": "Smart estimates version 0 value for cash per share for Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_smart_ests_v1_2388",
+    "description": "Smart estimates version 1 value for cash per share for Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 16,
+    "alphaCount": 30,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfq2_smart_ests_v2_2355",
+    "description": "Smart estimates version 2 value for cash per share for Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5813,
+    "userCount": 12,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_consensus_2368",
+    "description": "Consensus estimate value for cash per share FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 19,
+    "alphaCount": 21,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_pred_surps_v0_2378",
+    "description": "Predicted surprise version 0 for cash per share for FY1 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 15,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_pred_surps_v1_2385",
+    "description": "Predicted surprise version 1 for cash per share for FY1 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 16,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_pred_surps_v2_2383",
+    "description": "Predicted surprise version 2 for cash per share for FY1 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 12,
+    "alphaCount": 22,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_smart_ests_v0_2384",
+    "description": "Smart estimates version 0 value for cash per share for FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 18,
+    "alphaCount": 23,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_smart_ests_v1_2369",
+    "description": "Smart estimates version 1 value for cash per share for FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 10,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy1_smart_ests_v2_2358",
+    "description": "Smart estimates version 2 value for cash per share for FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8953,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_consensus_2362",
+    "description": "Consensus estimate value for cash per share FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 6,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_pred_surps_v0_2356",
+    "description": "Predicted surprise version 0 for cash per share for FY2 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 11,
+    "alphaCount": 24,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_pred_surps_v1_2390",
+    "description": "Predicted surprise version 1 for cash per share for FY2 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_pred_surps_v2_2360",
+    "description": "Predicted surprise version 2 for cash per share for FY2 (calculated as (smart_ests - consensus)/consensus)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_smart_ests_v0_2391",
+    "description": "Smart estimates version 0 value for cash per share for FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_smart_ests_v1_2377",
+    "description": "Smart estimates version 1 value for cash per share for FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsfy2_smart_ests_v2_2359",
+    "description": "Smart estimates version 2 value for cash per share for FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8743,
+    "userCount": 8,
+    "alphaCount": 28,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_decrease_fq1",
+    "description": "Number of analysts with innovative negative revisions for cash per share Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.537,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_decrease_fq2",
+    "description": "Number of analysts with innovative negative revisions for cash per share Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4863,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_decrease_fy1",
+    "description": "Number of analysts with innovative negative revisions for cash per share FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6907,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_decrease_fy2",
+    "description": "Number of analysts with innovative negative revisions for cash per share FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6823,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_increase_fq1",
+    "description": "Number of analysts with innovative positive revisions for cash per share Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.537,
+    "userCount": 4,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_increase_fq2",
+    "description": "Number of analysts with innovative positive revisions for cash per share Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4863,
+    "userCount": 7,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_increase_fy1",
+    "description": "Number of analysts with innovative positive revisions for cash per share FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6907,
+    "userCount": 11,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovate_increase_fy2",
+    "description": "Number of analysts with innovative positive revisions for cash per share FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6823,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovation_score_fq1",
+    "description": "Innovation score for cash per share Q1 (innovate_increase - innovate_decrease)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.537,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovation_score_fq2",
+    "description": "Innovation score for cash per share Q2 (innovate_increase - innovate_decrease)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4863,
+    "userCount": 6,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovation_score_fy1",
+    "description": "Innovation score for cash per share FY1 (innovate_increase - innovate_decrease)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6907,
+    "userCount": 6,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsinnovation_score_fy2",
+    "description": "Innovation score for cash per share FY2 (innovate_increase - innovate_decrease)",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6823,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_decrease_fq1",
+    "description": "Number of analysts with normal negative revisions for cash per share Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.537,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_decrease_fq2",
+    "description": "Number of analysts with normal negative revisions for cash per share Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4863,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_decrease_fy1",
+    "description": "Number of analysts with normal negative revisions for cash per share FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6907,
+    "userCount": 5,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_decrease_fy2",
+    "description": "Number of analysts with normal negative revisions for cash per share FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6823,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_increase_fq1",
+    "description": "Number of analysts with normal positive revisions for cash per share Q1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.537,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_increase_fq2",
+    "description": "Number of analysts with normal positive revisions for cash per share Q2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.4863,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_increase_fy1",
+    "description": "Number of analysts with normal positive revisions for cash per share FY1",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6907,
+    "userCount": 7,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpsnormal_increase_fy2",
+    "description": "Number of analysts with normal positive revisions for cash per share FY2",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.6823,
+    "userCount": 7,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl10_cpspast_det_analyst_2196",
+    "description": "Analyst ID for cash per share estimates",
+    "dataset": {
+      "id": "analyst10",
+      "name": "Performance-Weighted Analyst Estimates"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.77,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "mdl138_3idpc",
+    "description": "Composite Performance Deviation Index over 3 quarters, aggregating all PDI3 factors using risk parity weighting to reflect overall abnormal absolute deviation across core fundamentals",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 53,
+    "alphaCount": 79,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_3idpqc",
+    "description": "Composite quality-adjusted performance deviation index over 3 trailing quarters, aggregating standardized deviations of multiple financial ratios (QPDI3 factors) across clusters using risk parity weighting",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 62,
+    "alphaCount": 98,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_4idpc",
+    "description": "Composite PDI score aggregated from raw four-quarter PDI factors using risk parity weighting, showing a holistic measure of absolute fundamental deviation",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 19,
+    "alphaCount": 26,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_4idpqc",
+    "description": "Composite quality PDI score over 4 trailing quarters, aggregating all quality-adjusted PDI factors by clustering similar metrics, equal-weighting within clusters and risk parity weighting across clusters, to summarize deviations in quality ratios",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 35,
+    "alphaCount": 52,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_5idpc",
+    "description": "Composite PDI score aggregating all PDI factors over 5 trailing quarters using risk parity weighting; summarizes absolute magnitude of fundamental deviations in accounting variables",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 24,
+    "alphaCount": 38,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_5idpqc",
+    "description": "Composite Quality-adjusted PDI score over 5 trailing quarters, aggregating QPDI5 factors across seven fundamental clusters with risk parity weighting, providing an overall measure of multi-ratio quality deviations from historical baselines",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 35,
+    "alphaCount": 54,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_aor_3idpq",
+    "description": "Quality-adjusted Performance Deviation Index over 3 trailing quarters based on Return on Assets (ROA), measuring deviation of ROA ratio from historical average",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 12,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_aor_4idpq",
+    "description": "Quality-adjusted Performance Deviation Index over 4 trailing quarters based on Return on Assets (Net Income divided by total assets), showing deviation in asset profitability versus history",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 9,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_aor_5idpq",
+    "description": "Quality-adjusted Performance Deviation Index over 5 quarters for return on assets, capturing deviations in firm profitability (net income / average assets) compared to historical baseline",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 8,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_dtl_3idp",
+    "description": "Performance Deviation Index over 3 trailing quarters, measuring deviation of long-term debt from historical levels, providing insight into changes in firm leverage in absolute terms, scaled for firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_dtl_4idp",
+    "description": "Performance Deviation Index over 4 trailing quarters measuring deviation of long-term debt from historical norm, likely scaled by firm size (e.g., total assets)",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 5,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_dtl_5idp",
+    "description": "Performance Deviation Index over 5 trailing quarters, measuring the absolute deviation of a firm's long-term debt from its historical norm, scaled by firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_epp_3idp",
+    "description": "3-quarter absolute-level PDI factor measuring deviation in property, plant, and equipment over the last 3 quarters versus historical trend, scaled by firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_epp_4idp",
+    "description": "4-quarter absolute-level PDI factor measuring deviation in the amount of property, plant, and equipment (PPE) from its historical trend, typically scaled by total assets for comparability",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_epp_5idp",
+    "description": "Performance Deviation Index over trailing 5 quarters based on Property, Plant & Equipment (PPE), likely representing deviation in the carrying value of fixed assets versus historical trend",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_er_3idp",
+    "description": "Raw Performance Deviation Index over 3 trailing quarters, measuring the deviation in retained earnings from its historical norm, scaled by size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_er_4idp",
+    "description": "PDI-4 Factor based on Retained Earnings",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_er_5idp",
+    "description": "Performance Deviation Index over trailing 5 quarters for retained earnings (cumulative net earnings retained in equity), measuring deviation from historical average",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_in_3idp",
+    "description": "Deviation over the past 3 quarters of the firm's net income (scaled by firm size) from its historical average, capturing recent abnormal earnings changes",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_in_4idp",
+    "description": "Performance Deviation Index over 4 trailing quarters based on absolute net income, measuring how much net earnings deviate from the firm's historical average, size-scaled",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_in_5idp",
+    "description": "Raw PDI factor over 5 trailing quarters measuring deviation in net income (scaled by firm size) from its long-term average",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_ofc_3idp",
+    "description": "Performance Deviation Index (PDI) over 3 quarters for Cash Flow from Operations (CFO), quantifying how much operational cash flows deviate from historical norms, adjusted for firm scale",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 6,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_ofc_4idp",
+    "description": "Performance Deviation Index (PDI) over 4 quarters for Cash Flow from Operations (CFO), indicating deviations in operating cash flow against baseline historical values, scaled by firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_ofc_5idp",
+    "description": "Performance Deviation Index (PDI) over 5 quarters for Cash Flow from Operations (CFO), capturing the deviation of operational cash flows from prior periods, scaled for comparability",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pa_3idp",
+    "description": "Performance Deviation Index over 3 trailing quarters measuring the deviation of accounts payable from its historical norm, likely scaled by firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 11,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pa_4idp",
+    "description": "Performance Deviation Index over trailing 4 quarters for absolute accounts payable, scaled, quantifying deviation from its historical baseline",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pa_5idp",
+    "description": "Performance Deviation Index over 5 trailing quarters, measuring the absolute deviation of Accounts Payable (amount owed to suppliers) from its historical norm, scaled by firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi3_caps",
+    "description": "Absolute deviation over the past 3 quarters in the firm's capital surplus (excess paid-in capital), scaled for firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi3_cash",
+    "description": "Deviation in the firm's total cash holdings, measured at an absolute level over 3 trailing quarters and scaled by firm size to identify abnormal cash accumulation or depletion",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi3_ebitda",
+    "description": "Performance Deviation Index over 3 trailing quarters, measuring absolute deviation in EBITDA from the firm's historical norm, scaled by firm size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi3_sale",
+    "description": "Raw Performance Deviation Index over 3 trailing quarters, quantifying how much the firm's sales have deviated from their historical norm, scaled for comparability",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi4_caps",
+    "description": "Performance Deviation Index over 4 quarters for Capital Surplus, measuring its deviation from the historical or expected value",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi4_cash",
+    "description": "PDI factor quantifying the absolute deviation in cash levels from the firm’s historical norm over the trailing 4 quarters, scaled by size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi4_ebitda",
+    "description": "Performance Deviation Index (PDI) over 4 quarters for EBITDA, measuring deviation of EBITDA from its historical baseline, scaled by total assets or similar size variable",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi4_sale",
+    "description": "Performance Deviation Index over 4 trailing quarters based on absolute sales (turnover), measuring deviation of firm's sales from its recent historical level, typically scaled by assets or size",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi5_caps",
+    "description": "Performance Deviation Index over five trailing quarters for capital surplus, quantifying absolute deviation from its historical values, size-standardized",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi5_cash",
+    "description": "The PDI factor over 5 trailing quarters, measuring the deviation in the firm's cash holdings from its historical average, scaled appropriately to account for size, indicating changes in cash management or liquidity",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi5_ebitda",
+    "description": "Performance Deviation Index (PDI) over 5 quarters for EBITDA, measuring the deviation in earnings before interest, taxes, depreciation, and amortization relative to historical norms, size-adjusted",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pdi5_sale",
+    "description": "Performance Deviation Index over trailing 5 quarters based on absolute sales revenue, scaled appropriately, capturing deviation in sales versus historical average",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pg_3idp",
+    "description": "The PDI factor over 3 trailing quarters, measuring the deviation of the firm's Gross Profit from its historical average, scaled for size, reflecting recent shifts in core profitability",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pg_4idp",
+    "description": "Performance Deviation Index over 4 quarters measuring the deviation of Gross Profit from its expected or average value (absolute, scaled by size)",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_pg_5idp",
+    "description": "Raw PDI factor over 5 trailing quarters measuring deviation in gross profit (scaled appropriately) from its historical value",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_berry",
+    "description": "Quality-adjusted Performance Deviation Index over 3 quarters capturing deviation in the Berry Ratio (Gross Profit / Operating Expenses), measuring changes in profitability efficiency over that window",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_cfo_curr_liab",
+    "description": "Quality-adjusted PDI factor measuring deviation of operating cash flow to current liabilities ratio over the trailing 3 quarters",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_cfrnoa",
+    "description": "Quality-adjusted PDI over 3 trailing quarters based on Cash Flow Return on Net Operating Assets, tracking deviation from the historical baseline for this ratio",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_cfroa",
+    "description": "Quality-adjusted Performance Deviation Index over 3 quarters measuring deviation in Cash Flow Return on Assets from its norm",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_cfroe",
+    "description": "3-quarter quality-adjusted PDI factor measuring deviation in cash flow return on equity (cash flow from operations divided by equity) from its historical baseline, reflecting cash flow profitability trends",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_current_r",
+    "description": "Quality-adjusted Performance Deviation Index over 3 quarters for the current ratio (Current Assets / Current Liabilities), measuring the deviation in liquidity from its historical norm",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_debt_capital",
+    "description": "Three-quarter trailing quality-adjusted PDI factor measuring deviation in the Debt-to-Capital ratio (Total Debt / [Debt + Shareholders’ Equity]) relative to its historical baseline",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 7,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl138_qpdi3_debt_equity",
+    "description": "Quality-adjusted Performance Deviation Index over 3 trailing quarters, measuring the deviation of the company's Debt to Equity ratio from its historical average",
+    "dataset": {
+      "id": "model138",
+      "name": "Stock Selection from Accounting-based Factors"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8661,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "annual_accounts_receivable_total",
+    "description": "Total accounts receivable as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.739,
+    "userCount": 13,
+    "alphaCount": 17,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_accounts_receivable_total_fast_d1",
+    "description": "Total accounts receivable as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7373,
+    "userCount": 28,
+    "alphaCount": 43,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_accrued_liabilities_change",
+    "description": "Change in accrued liabilities during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.3673,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_accrued_liabilities_change_fast_d1",
+    "description": "Change in accrued liabilities during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.3678,
+    "userCount": 8,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_additional_paid_in_capital",
+    "description": "Additional paid-in capital as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7697,
+    "userCount": 10,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_additional_paid_in_capital_fast_d1",
+    "description": "Additional paid-in capital as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7693,
+    "userCount": 8,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_avg_diluted_shares_count",
+    "description": "Average number of diluted shares outstanding during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7415,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_avg_diluted_shares_count_fast_d1",
+    "description": "Average number of diluted shares outstanding during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7421,
+    "userCount": 12,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_basic_eps_value",
+    "description": "Earnings per basic share for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8065,
+    "userCount": 5,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_basic_eps_value_fast_d1",
+    "description": "Earnings per basic share for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8064,
+    "userCount": 8,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_cash_change_amount",
+    "description": "Net change in cash balance during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7669,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_cash_change_amount_fast_d1",
+    "description": "Net change in cash balance during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7667,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_cost_of_sales_total",
+    "description": "Total cost incurred to generate revenue for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6859,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_cost_of_sales_total_fast_d1",
+    "description": "Total cost incurred to generate revenue for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6858,
+    "userCount": 9,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_current_liabilities_total",
+    "description": "Data date for total current liabilities",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8157,
+    "userCount": 6,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_current_liabilities_total_fast_d1",
+    "description": "Data date for total current liabilities",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8153,
+    "userCount": 8,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_current_long_term_debt_total",
+    "description": "Current portion of long-term debt as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.4656,
+    "userCount": 5,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_current_long_term_debt_total_fast_d1",
+    "description": "Current portion of long-term debt as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.4648,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_current_unearned_revenue_total",
+    "description": "Total current deferred revenue as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2588,
+    "userCount": 14,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_current_unearned_revenue_total_fast_d1",
+    "description": "Total current deferred revenue as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.2588,
+    "userCount": 25,
+    "alphaCount": 30,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_earnings_before_tax_total",
+    "description": "Earnings before taxes for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8254,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_earnings_before_tax_total_fast_d1",
+    "description": "Earnings before taxes for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8252,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_ebit_total",
+    "description": "Earnings before interest and taxes for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8249,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_ebit_total_fast_d1",
+    "description": "Earnings before interest and taxes for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8246,
+    "userCount": 4,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_ebitda_total",
+    "description": "Earnings before interest, taxes, depreciation, and amortization for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8231,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_ebitda_total_fast_d1",
+    "description": "Earnings before interest, taxes, depreciation, and amortization for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8228,
+    "userCount": 8,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_equity_compensation_expense",
+    "description": "Expense from share-based compensation for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6755,
+    "userCount": 6,
+    "alphaCount": 11,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_equity_compensation_expense_fast_d1",
+    "description": "Expense from share-based compensation for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6759,
+    "userCount": 15,
+    "alphaCount": 19,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_financing_cashflow_amount",
+    "description": "Net cash flow from financing activities for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8253,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_financing_cashflow_amount_fast_d1",
+    "description": "Net cash flow from financing activities for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8249,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_gross_capex_total",
+    "description": "Gross capital expenditures for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7878,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_gross_capex_total_fast_d1",
+    "description": "Gross capital expenditures for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7878,
+    "userCount": 2,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_gross_profit_total",
+    "description": "Data date for gross profit",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8069,
+    "userCount": 6,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_gross_profit_total_fast_d1",
+    "description": "Data date for gross profit",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8066,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_income_tax_expense",
+    "description": "Total income tax expense for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7199,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_income_tax_expense_fast_d1",
+    "description": "Total income tax expense for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7198,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_intangible_assets_excl_goodwill",
+    "description": "Data date for intangible assets excluding goodwill",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5835,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_intangible_assets_excl_goodwill_fast_d1",
+    "description": "Data date for intangible assets excluding goodwill",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5839,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_inventory_change_amount",
+    "description": "Change in inventory during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.4291,
+    "userCount": 3,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_inventory_change_amount_fast_d1",
+    "description": "Change in inventory during the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.429,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_long_term_tax_liability",
+    "description": "Total noncurrent tax liabilities as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.4535,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_long_term_tax_liability_fast_d1",
+    "description": "Total noncurrent tax liabilities as of the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.4526,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_minority_interest_net_income",
+    "description": "Data date for net income attributable to noncontrolling interests",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.3631,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_minority_interest_net_income_fast_d1",
+    "description": "Data date for net income attributable to noncontrolling interests",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.3633,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_net_income_from_continuing_ops",
+    "description": "Data date for net income from continuing operations",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8267,
+    "userCount": 5,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_net_income_from_continuing_ops_fast_d1",
+    "description": "Data date for net income from continuing operations",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8265,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_net_income_total",
+    "description": "Net income for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8269,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_net_income_total_fast_d1",
+    "description": "Net income for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8267,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_operating_cashflow_amount",
+    "description": "Net cash flow from operating activities for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.826,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "annual_operating_cashflow_amount_fast_d1",
+    "description": "Net cash flow from operating activities for the year.",
+    "dataset": {
+      "id": "fundamental3",
+      "name": "Fundamentals Data for US Equities"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-data",
+      "name": "Fundamental Data"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8257,
+    "userCount": 6,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_bvps_fp0",
+    "description": "Book Value Per Share - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 172,
+    "alphaCount": 560,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_bvps_fy0",
+    "description": "Book Value Per Share - Recent Last Year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 144,
+    "alphaCount": 457,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_capex_fp0",
+    "description": "Capital Expenditures - Recent Last Quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 142,
+    "alphaCount": 461,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_capex_fy0",
+    "description": "Capital Expenditures - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 112,
+    "alphaCount": 408,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_cfps_fp0",
+    "description": "Cash Flow Per Share - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 88,
+    "alphaCount": 183,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_cfps_fy0",
+    "description": "Cash Flow Per Share - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 94,
+    "alphaCount": 453,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_div_fp0",
+    "description": "Dividend - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 66,
+    "alphaCount": 96,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_div_fy0",
+    "description": "Dividend - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 66,
+    "alphaCount": 102,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ebit_fp0",
+    "description": "Earnings Before Interest & Taxes - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 252,
+    "alphaCount": 1552,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ebit_fy0",
+    "description": "Earnings before interest & taxes - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 110,
+    "alphaCount": 397,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ebitda_fp0",
+    "description": "Earnings Before Interest, Taxes, Depreciation & Amortization - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 123,
+    "alphaCount": 686,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ebitda_fy0",
+    "description": "Earnings Before Interest, Taxes, Depreciation & Amortization - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 91,
+    "alphaCount": 467,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_eps_fp0",
+    "description": "Earnings per share - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 213,
+    "alphaCount": 2004,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_eps_fy0",
+    "description": "Earnings Per Share - Recent Last Year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 140,
+    "alphaCount": 374,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_epsrep_fp0",
+    "description": "Reported Earnings Per Share - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 179,
+    "alphaCount": 1345,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_epsrep_fy0",
+    "description": "Reported Earnings Per Share - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 122,
+    "alphaCount": 602,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_nav_fy0",
+    "description": "Net Asset Value - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 62,
+    "alphaCount": 96,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ndebt_fp0",
+    "description": "Net Debt - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 39,
+    "alphaCount": 69,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ndebt_fy0",
+    "description": "Net Debt - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 56,
+    "alphaCount": 145,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ntp_fp0",
+    "description": "Net Profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 272,
+    "alphaCount": 3044,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ntp_fy0",
+    "description": "Net Profit - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 94,
+    "alphaCount": 364,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ntprep_fp0",
+    "description": "Reported Net Profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 176,
+    "alphaCount": 1110,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ntprep_fy0",
+    "description": "Reported Net Profit - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 82,
+    "alphaCount": 211,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ptp_fp0",
+    "description": "Pretax profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 27,
+    "alphaCount": 40,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ptp_fy0",
+    "description": "Pretax Profit - Recent Last Year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 23,
+    "alphaCount": 40,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ptprep_fp0",
+    "description": "Reported pretax profit - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 19,
+    "alphaCount": 31,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_ptprep_fy0",
+    "description": "Reported pretax profit - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 23,
+    "alphaCount": 35,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_revenue_fp0",
+    "description": "Revenue - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 134,
+    "alphaCount": 953,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_revenue_fy0",
+    "description": "Revenue - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 135,
+    "alphaCount": 734,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_roa_fy0",
+    "description": "Returns on assets - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 50,
+    "alphaCount": 89,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_roe_fp0",
+    "description": "Returns on equity - recent last quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 19,
+    "alphaCount": 27,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_actvalue_roe_fy0",
+    "description": "Returns on Equity - recent last year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 58,
+    "alphaCount": 137,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_buy",
+    "description": "Number of recommendations to buy -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 175,
+    "alphaCount": 1345,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_curperiodtype",
+    "description": "Type of Period -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 158,
+    "alphaCount": 735,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_cursharesoutstanding",
+    "description": "Current Share Outstanding -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 159,
+    "alphaCount": 636,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estimatetype",
+    "description": "Type of Estimation",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 65,
+    "alphaCount": 350,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estq_broker",
+    "description": "Broker name -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 58,
+    "alphaCount": 479,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estvalue",
+    "description": "Estimation Value -",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 52,
+    "alphaCount": 501,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estvalue_fp1",
+    "description": "Estimation Value - Upcoming Quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 65,
+    "alphaCount": 336,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estvalue_fp2",
+    "description": "Estimation value - upcoming 2 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 52,
+    "alphaCount": 323,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estvalue_fp3",
+    "description": "Estimation Value - upcoming 3 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 57,
+    "alphaCount": 430,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estvalue_fp4",
+    "description": "Estimation value - upcoming 4 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 40,
+    "alphaCount": 191,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_estvalue_fp5",
+    "description": "Estimation value - upcoming 5 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 59,
+    "alphaCount": 580,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fp1",
+    "description": "The Highest Estimation of Book Value Per Share - Upcoming Quarter",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 50,
+    "alphaCount": 117,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fp2",
+    "description": "The Highest Estimation of Book Value Per Share - Upcoming 2 Quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 34,
+    "alphaCount": 149,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fp3",
+    "description": "The Highest Estimation of Book Value Per Share - upcoming 3 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 32,
+    "alphaCount": 72,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fp4",
+    "description": "The highest estimation of book value per share - upcoming 4 quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 19,
+    "alphaCount": 25,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fp5",
+    "description": "The Highest Estimation of Book Value Per Share - Upcoming 5 Quarters",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 28,
+    "alphaCount": 49,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fy1",
+    "description": "The highest estimation of Book Value Per Share - upcoming year",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 57,
+    "alphaCount": 102,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "anl14_high_bvps_fy2",
+    "description": "The highest estimation of Book Value Per Share - upcoming 2 years",
+    "dataset": {
+      "id": "analyst14",
+      "name": "Estimations of Key Fundamentals"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.5,
+    "userCount": 74,
+    "alphaCount": 167,
+    "pyramidMultiplier": 1.2,
+    "themes": []
+  },
+  {
+    "id": "mdl140_qes_sinc_comp",
+    "description": "Composite factor combining both pure inflation sensitivity and interest rate sensitivity into a holistic metric of a stock's macro inflation exposure; preferred for portfolio risk modeling and thematic tilts",
+    "dataset": {
+      "id": "model140",
+      "name": "Sensitivity to the Inflation Change"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7579,
+    "userCount": 15,
+    "alphaCount": 73,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl140_qes_sinc_neut",
+    "description": "Stock-level sensitivity to expected inflation changes, \"neutralized\" or adjusted to remove the contemporaneous effect of benchmark interest rate changes; captures pure inflation beta orthogonal to interest rates",
+    "dataset": {
+      "id": "model140",
+      "name": "Sensitivity to the Inflation Change"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7388,
+    "userCount": 14,
+    "alphaCount": 33,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mdl140_qes_sinc_sensitivity",
+    "description": "Stock-level estimated “beta” sensitivity to expected inflation, specifically to changes in the 10-year breakeven inflation rate, derived from elastic net regression",
+    "dataset": {
+      "id": "model140",
+      "name": "Sensitivity to the Inflation Change"
+    },
+    "category": {
+      "id": "model",
+      "name": "Model"
+    },
+    "subcategory": {
+      "id": "model-mlai-models",
+      "name": "ML/AI Models"
+    },
+    "region": "USA",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7425,
+    "userCount": 10,
+    "alphaCount": 38,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  }
+]

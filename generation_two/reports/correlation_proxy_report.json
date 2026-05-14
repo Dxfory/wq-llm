@@ -1,0 +1,992 @@
+{
+  "cluster_summaries": {
+    "exact_duplicates": [],
+    "field_family_clusters": [
+      {
+        "alpha_ids": [
+          "78xkVgv2",
+          "GrnAwppQ",
+          "WjNQmjPd",
+          "xAeAjYkg"
+        ],
+        "best_seed": "78xkVgv2",
+        "cluster_key": "analyst quarterly forecast",
+        "seed_count": 4
+      },
+      {
+        "alpha_ids": [
+          "1Yob19gz",
+          "ZYjY8Zn3",
+          "blNZ7WEZ"
+        ],
+        "best_seed": "ZYjY8Zn3",
+        "cluster_key": "model/qes score",
+        "seed_count": 3
+      }
+    ],
+    "near_duplicates": [
+      {
+        "left_alpha_id": "ZYjY8Zn3",
+        "left_seed_key": "ZYjY8Zn3",
+        "reasons": [
+          "same_primary_field_family",
+          "same_main_field_token",
+          "operator_overlap=1.0",
+          "same_settings_fingerprint"
+        ],
+        "right_alpha_id": "blNZ7WEZ",
+        "right_seed_key": "blNZ7WEZ",
+        "similarity_score": 0.68
+      }
+    ],
+    "operator_similarity_clusters": [
+      {
+        "alpha_ids": [
+          "3qEQrO3N",
+          "ZYjY8Zn3",
+          "blNZ7WEZ"
+        ],
+        "best_seed": "ZYjY8Zn3",
+        "cluster_key": "ts_rank",
+        "seed_count": 3
+      },
+      {
+        "alpha_ids": [
+          "GrnAwppQ",
+          "P0namAqL",
+          "xAeAjYkg"
+        ],
+        "best_seed": "xAeAjYkg",
+        "cluster_key": "ts_zscore",
+        "seed_count": 3
+      }
+    ],
+    "same_family_clusters": [],
+    "weak_or_rejected_clusters": [
+      {
+        "alpha_ids": [
+          "3qEQrO3N",
+          "78xkVgv2",
+          "GrnAwppQ",
+          "P0namAqL",
+          "WjNQmjPd",
+          "xAeAjYkg"
+        ],
+        "cluster_key": "avoid_settings_scale",
+        "seed_count": 6
+      },
+      {
+        "alpha_ids": [
+          "Vk2rEXAA"
+        ],
+        "cluster_key": "reject_invalid_field",
+        "seed_count": 1
+      }
+    ]
+  },
+  "diversity_sufficient": true,
+  "duplicate_count": 0,
+  "family_diversity_distribution": {
+    "actual/value/fundamental actual": 1,
+    "analyst normal forecast": 1,
+    "analyst quarterly forecast": 4,
+    "analyst yearly forecast": 1,
+    "model/qes score": 3,
+    "quality/profitability": 1,
+    "unknown": 2
+  },
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "input_file_status": {
+    "elite_pool": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\elite_seed_pool.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "family_memory": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\family_memory.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "feedback": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\failure_feedback.jsonl",
+      "record_count": 615,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "quality": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\ra_quality_scores.jsonl",
+      "record_count": 202,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "research_report": {
+      "malformed_lines": 0,
+      "path": "generation_two\\reports\\research_state_report.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "settings_evidence": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\settings_variant_evidence.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    }
+  },
+  "input_files_read": [
+    "generation_two\\memory\\elite_seed_pool.jsonl",
+    "generation_two\\memory\\family_memory.jsonl",
+    "generation_two\\memory\\failure_feedback.jsonl",
+    "generation_two\\memory\\ra_quality_scores.jsonl",
+    "generation_two\\reports\\research_state_report.json",
+    "generation_two\\memory\\settings_variant_evidence.json"
+  ],
+  "invalid_fields_found": [
+    "fnd44_cashflow_accruals"
+  ],
+  "near_duplicate_count": 1,
+  "notes": [
+    "Correlation proxy uses structural similarity only; it is not real self-correlation.",
+    "No API, submission, simulation, database, or runtime generation action was performed.",
+    "Do not recommend Step 12 from this report alone."
+  ],
+  "operator_diversity_distribution": {
+    "abs": 2,
+    "and": 1,
+    "quantile": 1,
+    "rank": 1,
+    "ts_delta": 2,
+    "ts_mean": 1,
+    "ts_min": 1,
+    "ts_rank": 5,
+    "ts_zscore": 3,
+    "zscore": 2
+  },
+  "recommended_next_action": "seed_quality_improvement",
+  "reject_candidates": [
+    {
+      "alpha_id": "Vk2rEXAA",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.25,
+      "invalid_fields": [
+        "fnd44_cashflow_accruals"
+      ],
+      "primary_field_family": "quality/profitability",
+      "quality_score": 0.78204,
+      "reasons": [
+        "contains invalid field(s): fnd44_cashflow_accruals",
+        "family memory: promote: strong seed family",
+        "feedback labels: low_fitness, low_sharpe, weight_concentration",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "reject_invalid_field",
+      "risk_score": 0.58,
+      "seed_key": "Vk2rEXAA",
+      "settings_scale_allowed": false,
+      "sharpe": 0.75,
+      "source_row_id": 12,
+      "structure_family_key": "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))"
+    }
+  ],
+  "report_version": "correlation_proxy_seed_diversity_v1",
+  "risk_warnings": [
+    "Correlation proxy is structural only, not real PnL correlation",
+    "Do not recommend Step 12 from this proxy report alone",
+    "Invalid fields found in settings evidence: fnd44_cashflow_accruals",
+    "Settings variant experiment was weak; do not scale settings variants"
+  ],
+  "seed_diversity_recommendations": [
+    {
+      "alpha_id": "1Yob19gz",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "low_subuniverse"
+      ],
+      "fitness": 0.21,
+      "invalid_fields": [],
+      "primary_field_family": "model/qes score",
+      "quality_score": 0.4681,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: high_turnover, low_fitness, low_sharpe, low_subuniverse",
+        "usable seed but not strong enough for core-only promotion"
+      ],
+      "recommendation": "mutate_light",
+      "risk_score": 0.4,
+      "seed_key": "1Yob19gz",
+      "settings_scale_allowed": null,
+      "sharpe": 0.45,
+      "source_row_id": 159,
+      "structure_family_key": "ts_min(MODEL_QES_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "3qEQrO3N",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.07,
+      "invalid_fields": [],
+      "primary_field_family": "unknown",
+      "quality_score": 0.52051,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: low_fitness, low_sharpe, weight_concentration",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "avoid_settings_scale",
+      "risk_score": 0.5,
+      "seed_key": "3qEQrO3N",
+      "settings_scale_allowed": false,
+      "sharpe": 0.51,
+      "source_row_id": 156,
+      "structure_family_key": "ts_rank(UNKNOWN_FIELD,LB_10)"
+    },
+    {
+      "alpha_id": "58aPm9en",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "low_subuniverse"
+      ],
+      "fitness": 0.18,
+      "invalid_fields": [],
+      "primary_field_family": "unknown",
+      "quality_score": 0.53592,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: low_fitness, low_sharpe, low_subuniverse",
+        "usable seed but not strong enough for core-only promotion"
+      ],
+      "recommendation": "mutate_light",
+      "risk_score": 0.56,
+      "seed_key": "58aPm9en",
+      "settings_scale_allowed": null,
+      "sharpe": 0.52,
+      "source_row_id": 83,
+      "structure_family_key": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))"
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe"
+      ],
+      "fitness": 0.11,
+      "invalid_fields": [],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.61918,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: high_turnover, low_fitness, low_sharpe",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "avoid_settings_scale",
+      "risk_score": 0.64,
+      "seed_key": "78xkVgv2",
+      "settings_scale_allowed": false,
+      "sharpe": 0.61,
+      "source_row_id": 120,
+      "structure_family_key": "abs(ts_delta(ts_rank(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5),LB_5))"
+    },
+    {
+      "alpha_id": "A1go6jEd",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "low_subuniverse"
+      ],
+      "fitness": 0.6,
+      "invalid_fields": [],
+      "primary_field_family": "analyst yearly forecast",
+      "quality_score": 0.91233,
+      "reasons": [
+        "family memory: promote: strong seed family",
+        "feedback labels: high_turnover, low_fitness, low_sharpe, low_subuniverse",
+        "usable seed but not strong enough for core-only promotion"
+      ],
+      "recommendation": "mutate_light",
+      "risk_score": 0.8,
+      "seed_key": "A1go6jEd",
+      "settings_scale_allowed": null,
+      "sharpe": 0.83,
+      "source_row_id": 20,
+      "structure_family_key": "abs(and(ANALYST_YEARLY_FORECAST_FIELD,LB_10))"
+    },
+    {
+      "alpha_id": "Grn1P8J3",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.07,
+      "invalid_fields": [],
+      "primary_field_family": "analyst normal forecast",
+      "quality_score": 0.44744,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: high_turnover, low_fitness, low_sharpe, weight_concentration",
+        "usable seed but not strong enough for core-only promotion"
+      ],
+      "recommendation": "mutate_light",
+      "risk_score": 0.86,
+      "seed_key": "Grn1P8J3",
+      "settings_scale_allowed": null,
+      "sharpe": 0.45,
+      "source_row_id": 141,
+      "structure_family_key": "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)"
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe"
+      ],
+      "fitness": 0.13,
+      "invalid_fields": [],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.59326,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: low_fitness, low_sharpe",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "avoid_settings_scale",
+      "risk_score": 0.4,
+      "seed_key": "GrnAwppQ",
+      "settings_scale_allowed": false,
+      "sharpe": 0.58,
+      "source_row_id": 170,
+      "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.19,
+      "invalid_fields": [],
+      "primary_field_family": "actual/value/fundamental actual",
+      "quality_score": 0.42906,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: high_turnover, low_fitness, low_sharpe, weight_concentration",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "avoid_settings_scale",
+      "risk_score": 0.74,
+      "seed_key": "P0namAqL",
+      "settings_scale_allowed": false,
+      "sharpe": 0.44,
+      "source_row_id": 184,
+      "structure_family_key": "ts_zscore(ACTUAL_VALUE_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "Vk2rEXAA",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.25,
+      "invalid_fields": [
+        "fnd44_cashflow_accruals"
+      ],
+      "primary_field_family": "quality/profitability",
+      "quality_score": 0.78204,
+      "reasons": [
+        "contains invalid field(s): fnd44_cashflow_accruals",
+        "family memory: promote: strong seed family",
+        "feedback labels: low_fitness, low_sharpe, weight_concentration",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "reject_invalid_field",
+      "risk_score": 0.58,
+      "seed_key": "Vk2rEXAA",
+      "settings_scale_allowed": false,
+      "sharpe": 0.75,
+      "source_row_id": 12,
+      "structure_family_key": "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))"
+    },
+    {
+      "alpha_id": "WjNQmjPd",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.09,
+      "invalid_fields": [],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.40434,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: low_fitness, low_sharpe, weight_concentration",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "avoid_settings_scale",
+      "risk_score": 0.58,
+      "seed_key": "WjNQmjPd",
+      "settings_scale_allowed": false,
+      "sharpe": 0.4,
+      "source_row_id": 149,
+      "structure_family_key": "ts_delta(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5)"
+    },
+    {
+      "alpha_id": "ZYjY8Zn3",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.11,
+      "invalid_fields": [],
+      "primary_field_family": "model/qes score",
+      "quality_score": 0.55503,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: high_turnover, low_fitness, low_sharpe, weight_concentration",
+        "usable seed but not strong enough for core-only promotion"
+      ],
+      "recommendation": "mutate_light",
+      "risk_score": 0.86,
+      "seed_key": "ZYjY8Zn3",
+      "settings_scale_allowed": null,
+      "sharpe": 0.55,
+      "source_row_id": 157,
+      "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_10)"
+    },
+    {
+      "alpha_id": "blNZ7WEZ",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "fitness": 0.08,
+      "invalid_fields": [],
+      "primary_field_family": "model/qes score",
+      "quality_score": 0.42338,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: high_turnover, low_fitness, low_sharpe, weight_concentration",
+        "usable seed but not strong enough for core-only promotion"
+      ],
+      "recommendation": "mutate_light",
+      "risk_score": 0.74,
+      "seed_key": "blNZ7WEZ",
+      "settings_scale_allowed": null,
+      "sharpe": 0.43,
+      "source_row_id": 153,
+      "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe"
+      ],
+      "fitness": 0.12,
+      "invalid_fields": [],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.61091,
+      "reasons": [
+        "family memory: keep: bootstrap elite candidate",
+        "feedback labels: low_fitness, low_sharpe",
+        "settings variant evidence rejected or mixed this alpha; do not settings-scale"
+      ],
+      "recommendation": "avoid_settings_scale",
+      "risk_score": 0.4,
+      "seed_key": "xAeAjYkg",
+      "settings_scale_allowed": false,
+      "sharpe": 0.6,
+      "source_row_id": 137,
+      "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)"
+    }
+  ],
+  "seed_records": [
+    {
+      "alpha_id": "1Yob19gz",
+      "contains_invalid_field": false,
+      "expression": "ts_min(mdl140_qes_sinc_neut, 20)",
+      "family_memory_avg_sharpe": 0.45,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "low_subuniverse"
+      ],
+      "field_tokens": [
+        "mdl140_qes_sinc_neut"
+      ],
+      "fitness": 0.21,
+      "has_rejected_settings_evidence": false,
+      "invalid_fields": [],
+      "main_field_token": "mdl140_qes_sinc_neut",
+      "normalized_expression": "ts_min(mdl140_qes_sinc_neut,20)",
+      "operator_fingerprint": [
+        "ts_min"
+      ],
+      "primary_field_family": "model/qes score",
+      "quality_score": 0.4681,
+      "risk_score": 0.4,
+      "seed_key": "1Yob19gz",
+      "settings_fingerprint": "region=IND",
+      "sharpe": 0.45,
+      "source_row_id": 159,
+      "structure_family_key": "ts_min(MODEL_QES_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "3qEQrO3N",
+      "contains_invalid_field": false,
+      "expression": "ts_rank(anti_pollution_policy_industry_percentile, 10)",
+      "family_memory_avg_sharpe": 0.51,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "anti_pollution_policy_industry_percentile"
+      ],
+      "fitness": 0.07,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [],
+      "main_field_token": "anti_pollution_policy_industry_percentile",
+      "normalized_expression": "ts_rank(anti_pollution_policy_industry_percentile,10)",
+      "operator_fingerprint": [
+        "ts_rank"
+      ],
+      "primary_field_family": "unknown",
+      "quality_score": 0.52051,
+      "risk_score": 0.5,
+      "seed_key": "3qEQrO3N",
+      "settings_fingerprint": "region=ASI",
+      "sharpe": 0.51,
+      "source_row_id": 156,
+      "structure_family_key": "ts_rank(UNKNOWN_FIELD,LB_10)"
+    },
+    {
+      "alpha_id": "58aPm9en",
+      "contains_invalid_field": false,
+      "expression": "zscore(quantile(mdl219_1_actrtn36m - mdl219_1_chgollev))",
+      "family_memory_avg_sharpe": 0.52,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "low_subuniverse"
+      ],
+      "field_tokens": [
+        "mdl219_1_actrtn36m",
+        "mdl219_1_chgollev"
+      ],
+      "fitness": 0.18,
+      "has_rejected_settings_evidence": false,
+      "invalid_fields": [],
+      "main_field_token": "mdl219_1_actrtn36m",
+      "normalized_expression": "zscore(quantile(mdl219_1_actrtn36m-mdl219_1_chgollev))",
+      "operator_fingerprint": [
+        "quantile",
+        "zscore"
+      ],
+      "primary_field_family": "unknown",
+      "quality_score": 0.53592,
+      "risk_score": 0.56,
+      "seed_key": "58aPm9en",
+      "settings_fingerprint": "region=EUR",
+      "sharpe": 0.52,
+      "source_row_id": 83,
+      "structure_family_key": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))"
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "contains_invalid_field": false,
+      "expression": "abs(ts_delta(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 5), 5))",
+      "family_memory_avg_sharpe": 0.61,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe"
+      ],
+      "field_tokens": [
+        "anl10_cpsfq1_pred_surps_v2_2364"
+      ],
+      "fitness": 0.11,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [],
+      "main_field_token": "anl10_cpsfq1_pred_surps_v2_2364",
+      "normalized_expression": "abs(ts_delta(ts_rank(anl10_cpsfq1_pred_surps_v2_2364,5),5))",
+      "operator_fingerprint": [
+        "abs",
+        "ts_delta",
+        "ts_rank"
+      ],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.61918,
+      "risk_score": 0.64,
+      "seed_key": "78xkVgv2",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.61,
+      "source_row_id": 120,
+      "structure_family_key": "abs(ts_delta(ts_rank(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5),LB_5))"
+    },
+    {
+      "alpha_id": "A1go6jEd",
+      "contains_invalid_field": false,
+      "expression": "abs(and(anl10_cpsfy2_smart_ests_v2_2359, 10))",
+      "family_memory_avg_sharpe": 0.83,
+      "family_memory_recommendation": "promote: strong seed family",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "low_subuniverse"
+      ],
+      "field_tokens": [
+        "anl10_cpsfy2_smart_ests_v2_2359"
+      ],
+      "fitness": 0.6,
+      "has_rejected_settings_evidence": false,
+      "invalid_fields": [],
+      "main_field_token": "anl10_cpsfy2_smart_ests_v2_2359",
+      "normalized_expression": "abs(and(anl10_cpsfy2_smart_ests_v2_2359,10))",
+      "operator_fingerprint": [
+        "abs",
+        "and"
+      ],
+      "primary_field_family": "analyst yearly forecast",
+      "quality_score": 0.91233,
+      "risk_score": 0.8,
+      "seed_key": "A1go6jEd",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.83,
+      "source_row_id": 20,
+      "structure_family_key": "abs(and(ANALYST_YEARLY_FORECAST_FIELD,LB_10))"
+    },
+    {
+      "alpha_id": "Grn1P8J3",
+      "contains_invalid_field": false,
+      "expression": "ts_rank(zscore(anl10_cpsnormal_increase_fy1), 50)",
+      "family_memory_avg_sharpe": 0.45,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "anl10_cpsnormal_increase_fy1"
+      ],
+      "fitness": 0.07,
+      "has_rejected_settings_evidence": false,
+      "invalid_fields": [],
+      "main_field_token": "anl10_cpsnormal_increase_fy1",
+      "normalized_expression": "ts_rank(zscore(anl10_cpsnormal_increase_fy1),50)",
+      "operator_fingerprint": [
+        "ts_rank",
+        "zscore"
+      ],
+      "primary_field_family": "analyst normal forecast",
+      "quality_score": 0.44744,
+      "risk_score": 0.86,
+      "seed_key": "Grn1P8J3",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.45,
+      "source_row_id": 141,
+      "structure_family_key": "ts_rank(zscore(ANALYST_NORMAL_FORECAST_FIELD),LB_30_59)"
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "contains_invalid_field": false,
+      "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+      "family_memory_avg_sharpe": 0.58,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe"
+      ],
+      "field_tokens": [
+        "anl10_cpsfq1_smart_ests_v1_2357"
+      ],
+      "fitness": 0.13,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [],
+      "main_field_token": "anl10_cpsfq1_smart_ests_v1_2357",
+      "normalized_expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357,20)",
+      "operator_fingerprint": [
+        "ts_zscore"
+      ],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.59326,
+      "risk_score": 0.4,
+      "seed_key": "GrnAwppQ",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.58,
+      "source_row_id": 170,
+      "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "contains_invalid_field": false,
+      "expression": "ts_zscore(anl14_actvalue_cfps_fy0, 20)",
+      "family_memory_avg_sharpe": 0.44,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "anl14_actvalue_cfps_fy0"
+      ],
+      "fitness": 0.19,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [],
+      "main_field_token": "anl14_actvalue_cfps_fy0",
+      "normalized_expression": "ts_zscore(anl14_actvalue_cfps_fy0,20)",
+      "operator_fingerprint": [
+        "ts_zscore"
+      ],
+      "primary_field_family": "actual/value/fundamental actual",
+      "quality_score": 0.42906,
+      "risk_score": 0.74,
+      "seed_key": "P0namAqL",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.44,
+      "source_row_id": 184,
+      "structure_family_key": "ts_zscore(ACTUAL_VALUE_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "Vk2rEXAA",
+      "contains_invalid_field": true,
+      "expression": "rank(ts_mean(fnd44_cashflow_accruals, 10))",
+      "family_memory_avg_sharpe": 0.75,
+      "family_memory_recommendation": "promote: strong seed family",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "fnd44_cashflow_accruals"
+      ],
+      "fitness": 0.25,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [
+        "fnd44_cashflow_accruals"
+      ],
+      "main_field_token": "fnd44_cashflow_accruals",
+      "normalized_expression": "rank(ts_mean(fnd44_cashflow_accruals,10))",
+      "operator_fingerprint": [
+        "rank",
+        "ts_mean"
+      ],
+      "primary_field_family": "quality/profitability",
+      "quality_score": 0.78204,
+      "risk_score": 0.58,
+      "seed_key": "Vk2rEXAA",
+      "settings_fingerprint": "region=GLB",
+      "sharpe": 0.75,
+      "source_row_id": 12,
+      "structure_family_key": "rank(ts_mean(QUALITY_PROFITABILITY_FIELD,LB_10))"
+    },
+    {
+      "alpha_id": "WjNQmjPd",
+      "contains_invalid_field": false,
+      "expression": "ts_delta(anl10_cpsfq1_smart_ests_v0_2372, 5)",
+      "family_memory_avg_sharpe": 0.4,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "anl10_cpsfq1_smart_ests_v0_2372"
+      ],
+      "fitness": 0.09,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [],
+      "main_field_token": "anl10_cpsfq1_smart_ests_v0_2372",
+      "normalized_expression": "ts_delta(anl10_cpsfq1_smart_ests_v0_2372,5)",
+      "operator_fingerprint": [
+        "ts_delta"
+      ],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.40434,
+      "risk_score": 0.58,
+      "seed_key": "WjNQmjPd",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.4,
+      "source_row_id": 149,
+      "structure_family_key": "ts_delta(ANALYST_QUARTERLY_FORECAST_FIELD,LB_5)"
+    },
+    {
+      "alpha_id": "ZYjY8Zn3",
+      "contains_invalid_field": false,
+      "expression": "ts_rank(mdl140_qes_sinc_comp, 10)",
+      "family_memory_avg_sharpe": 0.55,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "mdl140_qes_sinc_comp"
+      ],
+      "fitness": 0.11,
+      "has_rejected_settings_evidence": false,
+      "invalid_fields": [],
+      "main_field_token": "mdl140_qes_sinc_comp",
+      "normalized_expression": "ts_rank(mdl140_qes_sinc_comp,10)",
+      "operator_fingerprint": [
+        "ts_rank"
+      ],
+      "primary_field_family": "model/qes score",
+      "quality_score": 0.55503,
+      "risk_score": 0.86,
+      "seed_key": "ZYjY8Zn3",
+      "settings_fingerprint": "region=IND",
+      "sharpe": 0.55,
+      "source_row_id": 157,
+      "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_10)"
+    },
+    {
+      "alpha_id": "blNZ7WEZ",
+      "contains_invalid_field": false,
+      "expression": "ts_rank(mdl140_qes_sinc_comp, 20)",
+      "family_memory_avg_sharpe": 0.43,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "high_turnover",
+        "low_fitness",
+        "low_sharpe",
+        "weight_concentration"
+      ],
+      "field_tokens": [
+        "mdl140_qes_sinc_comp"
+      ],
+      "fitness": 0.08,
+      "has_rejected_settings_evidence": false,
+      "invalid_fields": [],
+      "main_field_token": "mdl140_qes_sinc_comp",
+      "normalized_expression": "ts_rank(mdl140_qes_sinc_comp,20)",
+      "operator_fingerprint": [
+        "ts_rank"
+      ],
+      "primary_field_family": "model/qes score",
+      "quality_score": 0.42338,
+      "risk_score": 0.74,
+      "seed_key": "blNZ7WEZ",
+      "settings_fingerprint": "region=IND",
+      "sharpe": 0.43,
+      "source_row_id": 153,
+      "structure_family_key": "ts_rank(MODEL_QES_FIELD,LB_20)"
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "contains_invalid_field": false,
+      "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 10)",
+      "family_memory_avg_sharpe": 0.6,
+      "family_memory_recommendation": "keep: bootstrap elite candidate",
+      "feedback_labels": [
+        "low_fitness",
+        "low_sharpe"
+      ],
+      "field_tokens": [
+        "anl10_cpsfq1_smart_ests_v0_2372"
+      ],
+      "fitness": 0.12,
+      "has_rejected_settings_evidence": true,
+      "invalid_fields": [],
+      "main_field_token": "anl10_cpsfq1_smart_ests_v0_2372",
+      "normalized_expression": "ts_zscore(anl10_cpsfq1_smart_ests_v0_2372,10)",
+      "operator_fingerprint": [
+        "ts_zscore"
+      ],
+      "primary_field_family": "analyst quarterly forecast",
+      "quality_score": 0.61091,
+      "risk_score": 0.4,
+      "seed_key": "xAeAjYkg",
+      "settings_fingerprint": "region=USA",
+      "sharpe": 0.6,
+      "source_row_id": 137,
+      "structure_family_key": "ts_zscore(ANALYST_QUARTERLY_FORECAST_FIELD,LB_10)"
+    }
+  ],
+  "settings_evidence_summary": {
+    "experiment_status": "weak",
+    "improved_ratio": 0.083333,
+    "overall_verdict": "mostly_unsuccessful",
+    "rejected_alpha_ids": [
+      "3qEQrO3N",
+      "78xkVgv2",
+      "GrnAwppQ",
+      "P0namAqL",
+      "Vk2rEXAA",
+      "WjNQmjPd",
+      "xAeAjYkg"
+    ],
+    "rejected_patterns_count": 8,
+    "scale_settings_variants": false
+  },
+  "similarity_pairs": [
+    {
+      "classification": "near_duplicate",
+      "left_alpha_id": "ZYjY8Zn3",
+      "left_seed_key": "ZYjY8Zn3",
+      "left_selection_score": [
+        0.55503,
+        0.55,
+        0.11
+      ],
+      "reasons": [
+        "same_primary_field_family",
+        "same_main_field_token",
+        "operator_overlap=1.0",
+        "same_settings_fingerprint"
+      ],
+      "right_alpha_id": "blNZ7WEZ",
+      "right_seed_key": "blNZ7WEZ",
+      "right_selection_score": [
+        0.42338,
+        0.43,
+        0.08
+      ],
+      "similarity_score": 0.68
+    }
+  ],
+  "top_keep_core_seed_candidates": [],
+  "total_seeds_analyzed": 13
+}

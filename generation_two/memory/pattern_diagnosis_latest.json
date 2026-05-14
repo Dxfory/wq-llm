@@ -1,0 +1,2386 @@
+{
+  "available_columns": [
+    "id",
+    "template",
+    "region",
+    "sharpe",
+    "fitness",
+    "turnover",
+    "returns",
+    "drawdown",
+    "margin",
+    "longCount",
+    "shortCount",
+    "pnl",
+    "volatility",
+    "max_drawdown",
+    "win_rate",
+    "avg_return",
+    "correlations",
+    "power_pool_corr",
+    "prod_corr",
+    "checks",
+    "success",
+    "alpha_id",
+    "error_message",
+    "timestamp",
+    "raw_data",
+    "created_at"
+  ],
+  "avg_sharpe": -0.05609999999999998,
+  "best_sharpe": 0.61,
+  "bottom_alpha_records": [
+    {
+      "alpha_id": "vR5RoY2d",
+      "expression": "ts_delta(anl10_bpsff_4316, 20)",
+      "features": {
+        "field_families": [
+          "analyst balance-sheet forecast"
+        ],
+        "fields": [
+          "anl10_bpsff_4316"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_delta"
+        ],
+        "template_family": "momentum_delta"
+      },
+      "id": 130,
+      "metrics": {
+        "drawdown": 2.3235,
+        "fitness": -0.91,
+        "margin": -0.000284,
+        "returns": -0.231,
+        "sharpe": -2.42,
+        "turnover": 1.6242
+      },
+      "region": "CHN",
+      "status": null
+    },
+    {
+      "alpha_id": "VkX1188Y",
+      "expression": "ts_std_dev(credit_risk_coverage_score_main, 20)",
+      "features": {
+        "field_families": [
+          "risk/credit score"
+        ],
+        "fields": [
+          "credit_risk_coverage_score_main"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_std_dev"
+        ],
+        "template_family": "volatility"
+      },
+      "id": 140,
+      "metrics": {
+        "drawdown": 0.8152,
+        "fitness": -1.28,
+        "margin": -0.001196,
+        "returns": -0.0764,
+        "sharpe": -1.65,
+        "turnover": 0.1277
+      },
+      "region": "CHN",
+      "status": null
+    },
+    {
+      "alpha_id": "VkXkAM7Y",
+      "expression": "ts_rank(anl10_bpsfy1_consensus_4306, 10)",
+      "features": {
+        "field_families": [
+          "analyst yearly balance-sheet forecast"
+        ],
+        "fields": [
+          "anl10_bpsfy1_consensus_4306"
+        ],
+        "lookbacks": [
+          10
+        ],
+        "operators": [
+          "ts_rank"
+        ],
+        "template_family": "time_series_rank"
+      },
+      "id": 138,
+      "metrics": {
+        "drawdown": 0.8373,
+        "fitness": -0.68,
+        "margin": -0.000399,
+        "returns": -0.0791,
+        "sharpe": -1.53,
+        "turnover": 0.3968
+      },
+      "region": "CHN",
+      "status": null
+    },
+    {
+      "alpha_id": "rKbpYwQa",
+      "expression": "ts_delta(credit_risk_growth_score_main, 30)",
+      "features": {
+        "field_families": [
+          "risk/credit score"
+        ],
+        "fields": [
+          "credit_risk_growth_score_main"
+        ],
+        "lookbacks": [
+          30
+        ],
+        "operators": [
+          "ts_delta"
+        ],
+        "template_family": "momentum_delta"
+      },
+      "id": 142,
+      "metrics": {
+        "drawdown": 0.4365,
+        "fitness": -0.36,
+        "margin": -0.000367,
+        "returns": -0.0361,
+        "sharpe": -0.85,
+        "turnover": 0.1971
+      },
+      "region": "CHN",
+      "status": null
+    },
+    {
+      "alpha_id": "e7nwKmQE",
+      "expression": "ts_mean(anl10_cpsfy2_pred_surps_v2_2360, 20)",
+      "features": {
+        "field_families": [
+          "analyst yearly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfy2_pred_surps_v2_2360"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_mean"
+        ],
+        "template_family": "level_smoothing"
+      },
+      "id": 160,
+      "metrics": {
+        "drawdown": 0.6364,
+        "fitness": -0.37,
+        "margin": -0.00235,
+        "returns": -0.057,
+        "sharpe": -0.55,
+        "turnover": 0.0485
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "le7pqaVl",
+      "expression": "ts_mean(anl10_bpsfy1_pred_surps_v0_4328, 60)",
+      "features": {
+        "field_families": [
+          "analyst yearly balance-sheet forecast"
+        ],
+        "fields": [
+          "anl10_bpsfy1_pred_surps_v0_4328"
+        ],
+        "lookbacks": [
+          60
+        ],
+        "operators": [
+          "ts_mean"
+        ],
+        "template_family": "level_smoothing"
+      },
+      "id": 144,
+      "metrics": {
+        "drawdown": 0.3623,
+        "fitness": -0.23,
+        "margin": -0.00194,
+        "returns": -0.0231,
+        "sharpe": -0.54,
+        "turnover": 0.0238
+      },
+      "region": "CHN",
+      "status": null
+    },
+    {
+      "alpha_id": "P0naG6aJ",
+      "expression": "ts_min(anl10_cpsnormal_decrease_fq1, 20)",
+      "features": {
+        "field_families": [
+          "analyst normal forecast"
+        ],
+        "fields": [
+          "anl10_cpsnormal_decrease_fq1"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_min"
+        ],
+        "template_family": "level_smoothing"
+      },
+      "id": 179,
+      "metrics": {
+        "drawdown": 0.3357,
+        "fitness": -0.17,
+        "margin": -0.000214,
+        "returns": -0.0325,
+        "sharpe": -0.52,
+        "turnover": 0.3035
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "LLnad6M6",
+      "expression": "ts_max(anl10_cpsfy2_pred_surps_v0_2356, 20)",
+      "features": {
+        "field_families": [
+          "analyst yearly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfy2_pred_surps_v0_2356"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_max"
+        ],
+        "template_family": "level_smoothing"
+      },
+      "id": 178,
+      "metrics": {
+        "drawdown": 0.6386,
+        "fitness": -0.27,
+        "margin": -0.00149,
+        "returns": -0.0489,
+        "sharpe": -0.43,
+        "turnover": 0.0657
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "QPnka76p",
+      "expression": "ts_zscore(anl14_high_bvps_fy2, 20)",
+      "features": {
+        "field_families": [
+          "actual/value/fundamental actual"
+        ],
+        "fields": [
+          "anl14_high_bvps_fy2"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_zscore"
+        ],
+        "template_family": "normalization"
+      },
+      "id": 172,
+      "metrics": {
+        "drawdown": 0.3289,
+        "fitness": -0.09,
+        "margin": -9.1e-05,
+        "returns": -0.0191,
+        "sharpe": -0.42,
+        "turnover": 0.4195
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "O0nPpKrq",
+      "expression": "ts_min(anl10_cpsfy2_pred_surps_v0_2356, 20)",
+      "features": {
+        "field_families": [
+          "analyst yearly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfy2_pred_surps_v0_2356"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_min"
+        ],
+        "template_family": "level_smoothing"
+      },
+      "id": 171,
+      "metrics": {
+        "drawdown": 0.7349,
+        "fitness": -0.26,
+        "margin": -0.001371,
+        "returns": -0.0472,
+        "sharpe": -0.42,
+        "turnover": 0.0689
+      },
+      "region": "USA",
+      "status": null
+    }
+  ],
+  "candidate_bad_patterns": [
+    {
+      "avg_sharpe": -1.25,
+      "best_sharpe": -0.85,
+      "count": 2,
+      "negative_count": 2,
+      "pattern_scope": "field_family",
+      "pattern_value": "risk/credit score",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -1.0350000000000001,
+      "best_sharpe": -0.54,
+      "count": 2,
+      "negative_count": 2,
+      "pattern_scope": "field_family",
+      "pattern_value": "analyst yearly balance-sheet forecast",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.425,
+      "best_sharpe": -0.42,
+      "count": 2,
+      "negative_count": 2,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsfy2_pred_surps_v0_2356",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.39000000000000007,
+      "best_sharpe": -0.29,
+      "count": 3,
+      "negative_count": 3,
+      "pattern_scope": "lookback",
+      "pattern_value": "60",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.33714285714285713,
+      "best_sharpe": 0.03,
+      "count": 7,
+      "negative_count": 5,
+      "pattern_scope": "operator",
+      "pattern_value": "ts_std_dev",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.33714285714285713,
+      "best_sharpe": 0.03,
+      "count": 7,
+      "negative_count": 5,
+      "pattern_scope": "template_family",
+      "pattern_value": "volatility",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.335,
+      "best_sharpe": -0.12,
+      "count": 2,
+      "negative_count": 2,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsfy2_pred_surps_v2_2360",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.2611111111111111,
+      "best_sharpe": 0.61,
+      "count": 9,
+      "negative_count": 5,
+      "pattern_scope": "operator",
+      "pattern_value": "ts_delta",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.2611111111111111,
+      "best_sharpe": 0.61,
+      "count": 9,
+      "negative_count": 5,
+      "pattern_scope": "template_family",
+      "pattern_value": "momentum_delta",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.23,
+      "best_sharpe": 0.06,
+      "count": 2,
+      "negative_count": 1,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsnormal_decrease_fq1",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.21,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 1,
+      "pattern_scope": "field",
+      "pattern_value": "anl14_high_bvps_fy2",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.17666666666666667,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 2,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsfq1_pred_surps_v1_2381",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.16999999999999998,
+      "best_sharpe": 0.0,
+      "count": 5,
+      "negative_count": 1,
+      "pattern_scope": "lookback",
+      "pattern_value": "30",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.1675,
+      "best_sharpe": 0.18,
+      "count": 8,
+      "negative_count": 4,
+      "pattern_scope": "operator",
+      "pattern_value": "ts_mean",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.12999999999999998,
+      "best_sharpe": 0.27,
+      "count": 5,
+      "negative_count": 3,
+      "pattern_scope": "template_family",
+      "pattern_value": "pairwise_relationship",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.12428571428571429,
+      "best_sharpe": 0.24,
+      "count": 14,
+      "negative_count": 9,
+      "pattern_scope": "field_family",
+      "pattern_value": "analyst yearly forecast",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.105,
+      "best_sharpe": 0.04,
+      "count": 2,
+      "negative_count": 1,
+      "pattern_scope": "field",
+      "pattern_value": "anl14_actvalue_bvps_fy0",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.10333333333333333,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 1,
+      "pattern_scope": "operator",
+      "pattern_value": "rank",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.10333333333333333,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 1,
+      "pattern_scope": "template_family",
+      "pattern_value": "cross_sectional_rank",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.09481481481481481,
+      "best_sharpe": 0.58,
+      "count": 54,
+      "negative_count": 29,
+      "pattern_scope": "lookback",
+      "pattern_value": "20",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.075,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 1,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsff_2371",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.06545454545454545,
+      "best_sharpe": 0.44,
+      "count": 11,
+      "negative_count": 6,
+      "pattern_scope": "field_family",
+      "pattern_value": "actual/value/fundamental actual",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.065,
+      "best_sharpe": 0.17,
+      "count": 6,
+      "negative_count": 3,
+      "pattern_scope": "operator",
+      "pattern_value": "ts_max",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.04,
+      "best_sharpe": 0.12,
+      "count": 3,
+      "negative_count": 2,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsfy1_smart_ests_v2_2358",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.024285714285714275,
+      "best_sharpe": 0.6,
+      "count": 14,
+      "negative_count": 5,
+      "pattern_scope": "lookback",
+      "pattern_value": "10",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.01999999999999999,
+      "best_sharpe": 0.2,
+      "count": 2,
+      "negative_count": 1,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsfq2_smart_ests_v0_2354",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.015,
+      "best_sharpe": 0.16,
+      "count": 2,
+      "negative_count": 1,
+      "pattern_scope": "field",
+      "pattern_value": "anl10_cpsfq2_pred_surps_v1_2352",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -0.00999999999999999,
+      "best_sharpe": 0.45,
+      "count": 3,
+      "negative_count": 2,
+      "pattern_scope": "field",
+      "pattern_value": "mdl140_qes_sinc_neut",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    },
+    {
+      "avg_sharpe": -1.1102230246251566e-17,
+      "best_sharpe": 0.29,
+      "count": 5,
+      "negative_count": 3,
+      "pattern_scope": "field_family",
+      "pattern_value": "innovation score",
+      "reason": "repeated non-positive Sharpe pattern in analyzed rows"
+    }
+  ],
+  "db_path": "generation_two_backtests.db",
+  "errors": [],
+  "field_family_performance": [
+    {
+      "avg_sharpe": 0.14333333333333334,
+      "best_sharpe": 0.55,
+      "count": 6,
+      "negative_count": 3,
+      "positive_count": 3,
+      "rows_with_sharpe": 6,
+      "value": "model/qes score",
+      "worst_sharpe": -0.36
+    },
+    {
+      "avg_sharpe": 0.09166666666666666,
+      "best_sharpe": 0.61,
+      "count": 24,
+      "negative_count": 7,
+      "positive_count": 15,
+      "rows_with_sharpe": 24,
+      "value": "analyst quarterly forecast",
+      "worst_sharpe": -0.31
+    },
+    {
+      "avg_sharpe": 0.045000000000000005,
+      "best_sharpe": 0.18,
+      "count": 4,
+      "negative_count": 1,
+      "positive_count": 2,
+      "rows_with_sharpe": 4,
+      "value": "annual fundamental",
+      "worst_sharpe": -0.09
+    },
+    {
+      "avg_sharpe": 0.025555555555555554,
+      "best_sharpe": 0.51,
+      "count": 27,
+      "negative_count": 3,
+      "positive_count": 5,
+      "rows_with_sharpe": 27,
+      "value": "unknown",
+      "worst_sharpe": -0.34
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "financial strength",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": -1.1102230246251566e-17,
+      "best_sharpe": 0.29,
+      "count": 5,
+      "negative_count": 3,
+      "positive_count": 1,
+      "rows_with_sharpe": 5,
+      "value": "innovation score",
+      "worst_sharpe": -0.16
+    },
+    {
+      "avg_sharpe": -0.013333333333333336,
+      "best_sharpe": 0.45,
+      "count": 6,
+      "negative_count": 2,
+      "positive_count": 3,
+      "rows_with_sharpe": 6,
+      "value": "analyst normal forecast",
+      "worst_sharpe": -0.52
+    },
+    {
+      "avg_sharpe": -0.06545454545454545,
+      "best_sharpe": 0.44,
+      "count": 11,
+      "negative_count": 6,
+      "positive_count": 3,
+      "rows_with_sharpe": 11,
+      "value": "actual/value/fundamental actual",
+      "worst_sharpe": -0.42
+    },
+    {
+      "avg_sharpe": -0.12428571428571429,
+      "best_sharpe": 0.24,
+      "count": 14,
+      "negative_count": 9,
+      "positive_count": 5,
+      "rows_with_sharpe": 14,
+      "value": "analyst yearly forecast",
+      "worst_sharpe": -0.55
+    },
+    {
+      "avg_sharpe": -0.31,
+      "best_sharpe": -0.31,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "growth",
+      "worst_sharpe": -0.31
+    },
+    {
+      "avg_sharpe": -1.0350000000000001,
+      "best_sharpe": -0.54,
+      "count": 2,
+      "negative_count": 2,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "analyst yearly balance-sheet forecast",
+      "worst_sharpe": -1.53
+    },
+    {
+      "avg_sharpe": -1.25,
+      "best_sharpe": -0.85,
+      "count": 2,
+      "negative_count": 2,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "risk/credit score",
+      "worst_sharpe": -1.65
+    },
+    {
+      "avg_sharpe": -2.42,
+      "best_sharpe": -2.42,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "analyst balance-sheet forecast",
+      "worst_sharpe": -2.42
+    }
+  ],
+  "field_performance": [
+    {
+      "avg_sharpe": 0.61,
+      "best_sharpe": 0.61,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfq1_pred_surps_v2_2364",
+      "worst_sharpe": 0.61
+    },
+    {
+      "avg_sharpe": 0.51,
+      "best_sharpe": 0.51,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anti_pollution_policy_industry_percentile",
+      "worst_sharpe": 0.51
+    },
+    {
+      "avg_sharpe": 0.5,
+      "best_sharpe": 0.6,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfq1_smart_ests_v0_2372",
+      "worst_sharpe": 0.4
+    },
+    {
+      "avg_sharpe": 0.49,
+      "best_sharpe": 0.55,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 2,
+      "value": "mdl140_qes_sinc_comp",
+      "worst_sharpe": 0.43
+    },
+    {
+      "avg_sharpe": 0.44,
+      "best_sharpe": 0.44,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl14_actvalue_cfps_fy0",
+      "worst_sharpe": 0.44
+    },
+    {
+      "avg_sharpe": 0.31,
+      "best_sharpe": 0.31,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsnormal_decrease_fq2",
+      "worst_sharpe": 0.31
+    },
+    {
+      "avg_sharpe": 0.245,
+      "best_sharpe": 0.58,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfq1_smart_ests_v1_2357",
+      "worst_sharpe": -0.09
+    },
+    {
+      "avg_sharpe": 0.24,
+      "best_sharpe": 0.24,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy2_smart_ests_v2_2359",
+      "worst_sharpe": 0.24
+    },
+    {
+      "avg_sharpe": 0.1575,
+      "best_sharpe": 0.32,
+      "count": 4,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 4,
+      "value": "mdl144_predict",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.13,
+      "best_sharpe": 0.13,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy1_consensus_2368",
+      "worst_sharpe": 0.13
+    },
+    {
+      "avg_sharpe": 0.126,
+      "best_sharpe": 0.36,
+      "count": 5,
+      "negative_count": 0,
+      "positive_count": 5,
+      "rows_with_sharpe": 5,
+      "value": "anl10_cpsfq1_consensus_2351",
+      "worst_sharpe": 0.04
+    },
+    {
+      "avg_sharpe": 0.12,
+      "best_sharpe": 0.12,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfq2_smart_ests_v1_2388",
+      "worst_sharpe": 0.12
+    },
+    {
+      "avg_sharpe": 0.1,
+      "best_sharpe": 0.17,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsinnovate_decrease_fy1",
+      "worst_sharpe": 0.03
+    },
+    {
+      "avg_sharpe": 0.09000000000000001,
+      "best_sharpe": 0.18,
+      "count": 3,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 3,
+      "value": "annual_basic_eps_value_fast_d1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.085,
+      "best_sharpe": 0.27,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfq2_smart_ests_v2_2355",
+      "worst_sharpe": -0.1
+    },
+    {
+      "avg_sharpe": 0.035,
+      "best_sharpe": 0.45,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsnormal_increase_fy1",
+      "worst_sharpe": -0.38
+    },
+    {
+      "avg_sharpe": 0.035,
+      "best_sharpe": 0.07,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl14_buy",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.03,
+      "best_sharpe": 0.03,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfq2_pred_surps_v2_2379",
+      "worst_sharpe": 0.03
+    },
+    {
+      "avg_sharpe": 0.026666666666666655,
+      "best_sharpe": 0.29,
+      "count": 3,
+      "negative_count": 2,
+      "positive_count": 1,
+      "rows_with_sharpe": 3,
+      "value": "anl10_cpsinnovation_score_fy2",
+      "worst_sharpe": -0.16
+    },
+    {
+      "avg_sharpe": 0.023333333333333334,
+      "best_sharpe": 0.27,
+      "count": 3,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 3,
+      "value": "anl10_cpsfq2_pred_surps_v0_2365",
+      "worst_sharpe": -0.2
+    },
+    {
+      "avg_sharpe": 0.02,
+      "best_sharpe": 0.02,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfq1_smart_ests_v2_2370",
+      "worst_sharpe": 0.02
+    },
+    {
+      "avg_sharpe": 0.02,
+      "best_sharpe": 0.02,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy1_pred_surps_v1_2385",
+      "worst_sharpe": 0.02
+    },
+    {
+      "avg_sharpe": 0.01,
+      "best_sharpe": 0.01,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy2_smart_ests_v1_2377",
+      "worst_sharpe": 0.01
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsinnovation_score_fq1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsnormal_increase_fy2",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 5,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 5,
+      "value": "anl11_1g",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "anl11_1pme",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 5,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 5,
+      "value": "anl11_1tic",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_accounts_receivable_total_fast_d1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_accrued_liabilities_change_fast_d1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_avg_diluted_shares_count_fast_d1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_current_liabilities_total",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_earnings_before_tax_total_fast_d1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_gross_capex_total_fast_d1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "broken_expression",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "fnd94_bs_cash_equiv_q",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "fnd94_bs_cash_st_q",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "mdl219_1_aspanratio",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "mdl219_1_cfleverage",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "mdl219_1_chg3ycfast",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "mdl219_1_chgalpha12m",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "sensitivity",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": -0.00999999999999999,
+      "best_sharpe": 0.45,
+      "count": 3,
+      "negative_count": 2,
+      "positive_count": 1,
+      "rows_with_sharpe": 3,
+      "value": "mdl140_qes_sinc_neut",
+      "worst_sharpe": -0.36
+    },
+    {
+      "avg_sharpe": -0.01,
+      "best_sharpe": -0.01,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy1_smart_ests_v0_2384",
+      "worst_sharpe": -0.01
+    },
+    {
+      "avg_sharpe": -0.015,
+      "best_sharpe": 0.16,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfq2_pred_surps_v1_2352",
+      "worst_sharpe": -0.19
+    },
+    {
+      "avg_sharpe": -0.01999999999999999,
+      "best_sharpe": 0.2,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfq2_smart_ests_v0_2354",
+      "worst_sharpe": -0.24
+    },
+    {
+      "avg_sharpe": -0.04,
+      "best_sharpe": 0.12,
+      "count": 3,
+      "negative_count": 2,
+      "positive_count": 1,
+      "rows_with_sharpe": 3,
+      "value": "anl10_cpsfy1_smart_ests_v2_2358",
+      "worst_sharpe": -0.19
+    },
+    {
+      "avg_sharpe": -0.04,
+      "best_sharpe": -0.04,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl14_actvalue_nav_fy0",
+      "worst_sharpe": -0.04
+    },
+    {
+      "avg_sharpe": -0.05,
+      "best_sharpe": -0.05,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl14_actvalue_ebit_fy0",
+      "worst_sharpe": -0.05
+    },
+    {
+      "avg_sharpe": -0.075,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsff_2371",
+      "worst_sharpe": -0.15
+    },
+    {
+      "avg_sharpe": -0.08,
+      "best_sharpe": -0.08,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsinnovation_score_fq2",
+      "worst_sharpe": -0.08
+    },
+    {
+      "avg_sharpe": -0.09,
+      "best_sharpe": -0.09,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_basic_eps_value",
+      "worst_sharpe": -0.09
+    },
+    {
+      "avg_sharpe": -0.09,
+      "best_sharpe": -0.09,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "mdl140_qes_sinc_sensitivity",
+      "worst_sharpe": -0.09
+    },
+    {
+      "avg_sharpe": -0.105,
+      "best_sharpe": 0.04,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl14_actvalue_bvps_fy0",
+      "worst_sharpe": -0.25
+    },
+    {
+      "avg_sharpe": -0.16,
+      "best_sharpe": -0.16,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "community_corr_weighted_score",
+      "worst_sharpe": -0.16
+    },
+    {
+      "avg_sharpe": -0.17,
+      "best_sharpe": -0.17,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy1_pred_surps_v2_2383",
+      "worst_sharpe": -0.17
+    },
+    {
+      "avg_sharpe": -0.17,
+      "best_sharpe": -0.17,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl14_high_bvps_fy1",
+      "worst_sharpe": -0.17
+    },
+    {
+      "avg_sharpe": -0.17666666666666667,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 2,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "anl10_cpsfq1_pred_surps_v1_2381",
+      "worst_sharpe": -0.29
+    },
+    {
+      "avg_sharpe": -0.21,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "anl14_high_bvps_fy2",
+      "worst_sharpe": -0.42
+    },
+    {
+      "avg_sharpe": -0.23,
+      "best_sharpe": 0.06,
+      "count": 2,
+      "negative_count": 1,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsnormal_decrease_fq1",
+      "worst_sharpe": -0.52
+    },
+    {
+      "avg_sharpe": -0.31,
+      "best_sharpe": -0.31,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfq2_consensus_2366",
+      "worst_sharpe": -0.31
+    },
+    {
+      "avg_sharpe": -0.31,
+      "best_sharpe": -0.31,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "annual_current_unearned_revenue_total",
+      "worst_sharpe": -0.31
+    },
+    {
+      "avg_sharpe": -0.32,
+      "best_sharpe": -0.32,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsfy2_smart_ests_v0_2391",
+      "worst_sharpe": -0.32
+    },
+    {
+      "avg_sharpe": -0.335,
+      "best_sharpe": -0.12,
+      "count": 2,
+      "negative_count": 2,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfy2_pred_surps_v2_2360",
+      "worst_sharpe": -0.55
+    },
+    {
+      "avg_sharpe": -0.34,
+      "best_sharpe": -0.34,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsinnovate_increase_fy1",
+      "worst_sharpe": -0.34
+    },
+    {
+      "avg_sharpe": -0.34,
+      "best_sharpe": -0.34,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl14_actvalue_div_fy0",
+      "worst_sharpe": -0.34
+    },
+    {
+      "avg_sharpe": -0.38,
+      "best_sharpe": -0.38,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_cpsnormal_increase_fq2",
+      "worst_sharpe": -0.38
+    },
+    {
+      "avg_sharpe": -0.425,
+      "best_sharpe": -0.42,
+      "count": 2,
+      "negative_count": 2,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "anl10_cpsfy2_pred_surps_v0_2356",
+      "worst_sharpe": -0.43
+    },
+    {
+      "avg_sharpe": -0.54,
+      "best_sharpe": -0.54,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_bpsfy1_pred_surps_v0_4328",
+      "worst_sharpe": -0.54
+    },
+    {
+      "avg_sharpe": -0.85,
+      "best_sharpe": -0.85,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "credit_risk_growth_score_main",
+      "worst_sharpe": -0.85
+    },
+    {
+      "avg_sharpe": -1.53,
+      "best_sharpe": -1.53,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_bpsfy1_consensus_4306",
+      "worst_sharpe": -1.53
+    },
+    {
+      "avg_sharpe": -1.65,
+      "best_sharpe": -1.65,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "credit_risk_coverage_score_main",
+      "worst_sharpe": -1.65
+    },
+    {
+      "avg_sharpe": -2.42,
+      "best_sharpe": -2.42,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "anl10_bpsff_4316",
+      "worst_sharpe": -2.42
+    }
+  ],
+  "limit": 100,
+  "lookback_performance": [
+    {
+      "avg_sharpe": 0.21625000000000003,
+      "best_sharpe": 0.61,
+      "count": 8,
+      "negative_count": 0,
+      "positive_count": 5,
+      "rows_with_sharpe": 8,
+      "value": "5",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.08444444444444445,
+      "best_sharpe": 0.45,
+      "count": 9,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 9,
+      "value": "50",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "1",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 7,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 7,
+      "value": "100",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": -0.024285714285714275,
+      "best_sharpe": 0.6,
+      "count": 14,
+      "negative_count": 5,
+      "positive_count": 5,
+      "rows_with_sharpe": 14,
+      "value": "10",
+      "worst_sharpe": -1.53
+    },
+    {
+      "avg_sharpe": -0.09481481481481481,
+      "best_sharpe": 0.58,
+      "count": 54,
+      "negative_count": 29,
+      "positive_count": 25,
+      "rows_with_sharpe": 54,
+      "value": "20",
+      "worst_sharpe": -2.42
+    },
+    {
+      "avg_sharpe": -0.16999999999999998,
+      "best_sharpe": 0.0,
+      "count": 5,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 5,
+      "value": "30",
+      "worst_sharpe": -0.85
+    },
+    {
+      "avg_sharpe": -0.39000000000000007,
+      "best_sharpe": -0.29,
+      "count": 3,
+      "negative_count": 3,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "60",
+      "worst_sharpe": -0.54
+    }
+  ],
+  "min_count": 2,
+  "missing_db": false,
+  "missing_table": false,
+  "negative_count": 39,
+  "operator_performance": [
+    {
+      "avg_sharpe": 0.61,
+      "best_sharpe": 0.61,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "abs",
+      "worst_sharpe": 0.61
+    },
+    {
+      "avg_sharpe": 0.155,
+      "best_sharpe": 0.31,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "subtract",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.15,
+      "best_sharpe": 0.45,
+      "count": 3,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 3,
+      "value": "zscore",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.105,
+      "best_sharpe": 0.32,
+      "count": 6,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 6,
+      "value": "to_nan",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.08083333333333333,
+      "best_sharpe": 0.6,
+      "count": 12,
+      "negative_count": 5,
+      "positive_count": 5,
+      "rows_with_sharpe": 12,
+      "value": "ts_zscore",
+      "worst_sharpe": -0.42
+    },
+    {
+      "avg_sharpe": 0.07875,
+      "best_sharpe": 0.32,
+      "count": 8,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 8,
+      "value": "add",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.07875,
+      "best_sharpe": 0.32,
+      "count": 8,
+      "negative_count": 0,
+      "positive_count": 2,
+      "rows_with_sharpe": 8,
+      "value": "sqrt",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.041176470588235294,
+      "best_sharpe": 0.61,
+      "count": 17,
+      "negative_count": 7,
+      "positive_count": 8,
+      "rows_with_sharpe": 17,
+      "value": "ts_rank",
+      "worst_sharpe": -1.53
+    },
+    {
+      "avg_sharpe": 0.03875,
+      "best_sharpe": 0.31,
+      "count": 8,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 8,
+      "value": "log",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.023333333333333345,
+      "best_sharpe": 0.27,
+      "count": 3,
+      "negative_count": 1,
+      "positive_count": 2,
+      "rows_with_sharpe": 3,
+      "value": "ts_covariance",
+      "worst_sharpe": -0.24
+    },
+    {
+      "avg_sharpe": 0.006666666666666664,
+      "best_sharpe": 0.45,
+      "count": 15,
+      "negative_count": 6,
+      "positive_count": 9,
+      "rows_with_sharpe": 15,
+      "value": "ts_min",
+      "worst_sharpe": -0.52
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "days_from_last_change",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "inverse",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "is_nan",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "jump_decay",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "kth_element",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "max",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "min",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "normalize",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "not",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "not_equal",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "power",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "reverse",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "scale",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "scale_down",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "sign",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "vector_neut",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "winsorize",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": -0.065,
+      "best_sharpe": 0.17,
+      "count": 6,
+      "negative_count": 3,
+      "positive_count": 3,
+      "rows_with_sharpe": 6,
+      "value": "ts_max",
+      "worst_sharpe": -0.43
+    },
+    {
+      "avg_sharpe": -0.10333333333333333,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "rank",
+      "worst_sharpe": -0.31
+    },
+    {
+      "avg_sharpe": -0.1675,
+      "best_sharpe": 0.18,
+      "count": 8,
+      "negative_count": 4,
+      "positive_count": 3,
+      "rows_with_sharpe": 8,
+      "value": "ts_mean",
+      "worst_sharpe": -0.55
+    },
+    {
+      "avg_sharpe": -0.2611111111111111,
+      "best_sharpe": 0.61,
+      "count": 9,
+      "negative_count": 5,
+      "positive_count": 3,
+      "rows_with_sharpe": 9,
+      "value": "ts_delta",
+      "worst_sharpe": -2.42
+    },
+    {
+      "avg_sharpe": -0.33714285714285713,
+      "best_sharpe": 0.03,
+      "count": 7,
+      "negative_count": 5,
+      "positive_count": 2,
+      "rows_with_sharpe": 7,
+      "value": "ts_std_dev",
+      "worst_sharpe": -1.65
+    },
+    {
+      "avg_sharpe": -0.34,
+      "best_sharpe": -0.34,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "ts_regression",
+      "worst_sharpe": -0.34
+    },
+    {
+      "avg_sharpe": -0.38,
+      "best_sharpe": -0.38,
+      "count": 1,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "ts_corr",
+      "worst_sharpe": -0.38
+    }
+  ],
+  "positive_count": 36,
+  "recommendations": [
+    "Increase tested share of operators: subtract, zscore, to_nan, ts_zscore, add.",
+    "Reduce or review operators: ts_max, rank, ts_mean, ts_delta, ts_std_dev.",
+    "Increase tested share of lookbacks: 5, 50.",
+    "Reduce or review lookbacks: 10, 20, 30, 60.",
+    "Increase tested share of field families: model/qes score, analyst quarterly forecast, annual fundamental, unknown.",
+    "Reduce or review field families: innovation score, actual/value/fundamental actual, analyst yearly forecast, analyst yearly balance-sheet forecast, risk/credit score.",
+    "Heavy operator warning: keep ts_corr, ts_regression rare until stronger historical evidence appears.",
+    "ts_min/ts_max warning: reduce ts_max if recent runs continue to underperform."
+  ],
+  "rows_with_sharpe": 100,
+  "since_id": null,
+  "source_table": "backtest_results",
+  "template_family_performance": [
+    {
+      "avg_sharpe": 0.32,
+      "best_sharpe": 0.32,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 1,
+      "value": "sqrt",
+      "worst_sharpe": 0.32
+    },
+    {
+      "avg_sharpe": 0.155,
+      "best_sharpe": 0.31,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 1,
+      "rows_with_sharpe": 2,
+      "value": "subtract",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.06928571428571428,
+      "best_sharpe": 0.6,
+      "count": 14,
+      "negative_count": 5,
+      "positive_count": 5,
+      "rows_with_sharpe": 14,
+      "value": "normalization",
+      "worst_sharpe": -0.42
+    },
+    {
+      "avg_sharpe": 0.005624999999999998,
+      "best_sharpe": 0.55,
+      "count": 16,
+      "negative_count": 7,
+      "positive_count": 7,
+      "rows_with_sharpe": 16,
+      "value": "time_series_rank",
+      "worst_sharpe": -1.53
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 6,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 6,
+      "value": "log",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "max",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "min",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 2,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 2,
+      "value": "not",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "scale",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "unknown",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": 0.0,
+      "best_sharpe": 0.0,
+      "count": 1,
+      "negative_count": 0,
+      "positive_count": 0,
+      "rows_with_sharpe": 1,
+      "value": "vector_neut",
+      "worst_sharpe": 0.0
+    },
+    {
+      "avg_sharpe": -0.05620689655172413,
+      "best_sharpe": 0.45,
+      "count": 29,
+      "negative_count": 13,
+      "positive_count": 15,
+      "rows_with_sharpe": 29,
+      "value": "level_smoothing",
+      "worst_sharpe": -0.55
+    },
+    {
+      "avg_sharpe": -0.10333333333333333,
+      "best_sharpe": 0.0,
+      "count": 3,
+      "negative_count": 1,
+      "positive_count": 0,
+      "rows_with_sharpe": 3,
+      "value": "cross_sectional_rank",
+      "worst_sharpe": -0.31
+    },
+    {
+      "avg_sharpe": -0.12999999999999998,
+      "best_sharpe": 0.27,
+      "count": 5,
+      "negative_count": 3,
+      "positive_count": 2,
+      "rows_with_sharpe": 5,
+      "value": "pairwise_relationship",
+      "worst_sharpe": -0.38
+    },
+    {
+      "avg_sharpe": -0.2611111111111111,
+      "best_sharpe": 0.61,
+      "count": 9,
+      "negative_count": 5,
+      "positive_count": 3,
+      "rows_with_sharpe": 9,
+      "value": "momentum_delta",
+      "worst_sharpe": -2.42
+    },
+    {
+      "avg_sharpe": -0.33714285714285713,
+      "best_sharpe": 0.03,
+      "count": 7,
+      "negative_count": 5,
+      "positive_count": 2,
+      "rows_with_sharpe": 7,
+      "value": "volatility",
+      "worst_sharpe": -1.65
+    }
+  ],
+  "top_alpha_records": [
+    {
+      "alpha_id": "78xkVgv2",
+      "expression": "abs(ts_delta(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 5), 5))",
+      "features": {
+        "field_families": [
+          "analyst quarterly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfq1_pred_surps_v2_2364"
+        ],
+        "lookbacks": [
+          5,
+          5
+        ],
+        "operators": [
+          "abs",
+          "ts_delta",
+          "ts_rank"
+        ],
+        "template_family": "momentum_delta"
+      },
+      "id": 120,
+      "metrics": {
+        "drawdown": 0.0948,
+        "fitness": 0.11,
+        "margin": 6.4e-05,
+        "returns": 0.0216,
+        "sharpe": 0.61,
+        "turnover": 0.671
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 10)",
+      "features": {
+        "field_families": [
+          "analyst quarterly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfq1_smart_ests_v0_2372"
+        ],
+        "lookbacks": [
+          10
+        ],
+        "operators": [
+          "ts_zscore"
+        ],
+        "template_family": "normalization"
+      },
+      "id": 137,
+      "metrics": {
+        "drawdown": 0.0961,
+        "fitness": 0.12,
+        "margin": 8.2e-05,
+        "returns": 0.0252,
+        "sharpe": 0.6,
+        "turnover": 0.6142
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+      "features": {
+        "field_families": [
+          "analyst quarterly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfq1_smart_ests_v1_2357"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_zscore"
+        ],
+        "template_family": "normalization"
+      },
+      "id": 170,
+      "metrics": {
+        "drawdown": 0.0831,
+        "fitness": 0.13,
+        "margin": 0.000101,
+        "returns": 0.0207,
+        "sharpe": 0.58,
+        "turnover": 0.4118
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "ZYjY8Zn3",
+      "expression": "ts_rank(mdl140_qes_sinc_comp, 10)",
+      "features": {
+        "field_families": [
+          "model/qes score"
+        ],
+        "fields": [
+          "mdl140_qes_sinc_comp"
+        ],
+        "lookbacks": [
+          10
+        ],
+        "operators": [
+          "ts_rank"
+        ],
+        "template_family": "time_series_rank"
+      },
+      "id": 157,
+      "metrics": {
+        "drawdown": 0.1465,
+        "fitness": 0.11,
+        "margin": 7.9e-05,
+        "returns": 0.0318,
+        "sharpe": 0.55,
+        "turnover": 0.806
+      },
+      "region": "IND",
+      "status": null
+    },
+    {
+      "alpha_id": "3qEQrO3N",
+      "expression": "ts_rank(anti_pollution_policy_industry_percentile, 10)",
+      "features": {
+        "field_families": [
+          "unknown"
+        ],
+        "fields": [
+          "anti_pollution_policy_industry_percentile"
+        ],
+        "lookbacks": [
+          10
+        ],
+        "operators": [
+          "ts_rank"
+        ],
+        "template_family": "time_series_rank"
+      },
+      "id": 156,
+      "metrics": {
+        "drawdown": 0.0026,
+        "fitness": 0.07,
+        "margin": 0.000259,
+        "returns": 0.0027,
+        "sharpe": 0.51,
+        "turnover": 0.0212
+      },
+      "region": "ASI",
+      "status": null
+    },
+    {
+      "alpha_id": "1Yob19gz",
+      "expression": "ts_min(mdl140_qes_sinc_neut, 20)",
+      "features": {
+        "field_families": [
+          "model/qes score"
+        ],
+        "fields": [
+          "mdl140_qes_sinc_neut"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_min"
+        ],
+        "template_family": "level_smoothing"
+      },
+      "id": 159,
+      "metrics": {
+        "drawdown": 0.1618,
+        "fitness": 0.21,
+        "margin": 0.002349,
+        "returns": 0.0278,
+        "sharpe": 0.45,
+        "turnover": 0.0237
+      },
+      "region": "IND",
+      "status": null
+    },
+    {
+      "alpha_id": "Grn1P8J3",
+      "expression": "ts_rank(zscore(anl10_cpsnormal_increase_fy1), 50)",
+      "features": {
+        "field_families": [
+          "analyst normal forecast"
+        ],
+        "fields": [
+          "anl10_cpsnormal_increase_fy1"
+        ],
+        "lookbacks": [
+          50
+        ],
+        "operators": [
+          "ts_rank",
+          "zscore"
+        ],
+        "template_family": "time_series_rank"
+      },
+      "id": 141,
+      "metrics": {
+        "drawdown": 0.173,
+        "fitness": 0.07,
+        "margin": 4.7e-05,
+        "returns": 0.0424,
+        "sharpe": 0.45,
+        "turnover": 1.824
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "expression": "ts_zscore(anl14_actvalue_cfps_fy0, 20)",
+      "features": {
+        "field_families": [
+          "actual/value/fundamental actual"
+        ],
+        "fields": [
+          "anl14_actvalue_cfps_fy0"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_zscore"
+        ],
+        "template_family": "normalization"
+      },
+      "id": 184,
+      "metrics": {
+        "drawdown": 0.468,
+        "fitness": 0.19,
+        "margin": 0.000364,
+        "returns": 0.0736,
+        "sharpe": 0.44,
+        "turnover": 0.4041
+      },
+      "region": "USA",
+      "status": null
+    },
+    {
+      "alpha_id": "blNZ7WEZ",
+      "expression": "ts_rank(mdl140_qes_sinc_comp, 20)",
+      "features": {
+        "field_families": [
+          "model/qes score"
+        ],
+        "fields": [
+          "mdl140_qes_sinc_comp"
+        ],
+        "lookbacks": [
+          20
+        ],
+        "operators": [
+          "ts_rank"
+        ],
+        "template_family": "time_series_rank"
+      },
+      "id": 153,
+      "metrics": {
+        "drawdown": 0.2107,
+        "fitness": 0.08,
+        "margin": 7.8e-05,
+        "returns": 0.0245,
+        "sharpe": 0.43,
+        "turnover": 0.6282
+      },
+      "region": "IND",
+      "status": null
+    },
+    {
+      "alpha_id": "WjNQmjPd",
+      "expression": "ts_delta(anl10_cpsfq1_smart_ests_v0_2372, 5)",
+      "features": {
+        "field_families": [
+          "analyst quarterly forecast"
+        ],
+        "fields": [
+          "anl10_cpsfq1_smart_ests_v0_2372"
+        ],
+        "lookbacks": [
+          5
+        ],
+        "operators": [
+          "ts_delta"
+        ],
+        "template_family": "momentum_delta"
+      },
+      "id": 149,
+      "metrics": {
+        "drawdown": 0.1204,
+        "fitness": 0.09,
+        "margin": 0.000105,
+        "returns": 0.0288,
+        "sharpe": 0.4,
+        "turnover": 0.5477
+      },
+      "region": "USA",
+      "status": null
+    }
+  ],
+  "total_rows": 100,
+  "worst_sharpe": -2.42
+}

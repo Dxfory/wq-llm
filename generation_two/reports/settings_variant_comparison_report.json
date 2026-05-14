@@ -1,0 +1,748 @@
+{
+  "best_variants": [
+    {
+      "alpha_id": "WjNQmjPd",
+      "classification": "improved",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0011",
+      "source_run_plan_id": "settings_variant_run_0013",
+      "variant_fitness": 0.15,
+      "variant_sharpe": 0.51
+    }
+  ],
+  "comparisons": [
+    {
+      "alpha_id": "3qEQrO3N",
+      "baseline": {
+        "fitness": 0.07,
+        "returns": 0.0027,
+        "sharpe": 0.51,
+        "turnover": 0.0212
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; low activity / weak result; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0001",
+      "source_run_plan_id": "settings_variant_run_0007",
+      "variant": {
+        "drawdown": 0.0097,
+        "fitness": -0.17,
+        "long_count": null,
+        "margin": -3.71,
+        "returns": -0.0036,
+        "sharpe": -0.99,
+        "short_count": null,
+        "turnover": 0.0196
+      }
+    },
+    {
+      "alpha_id": "3qEQrO3N",
+      "baseline": {
+        "fitness": 0.07,
+        "returns": 0.0027,
+        "sharpe": 0.51,
+        "turnover": 0.0212
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; low activity / weak result; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0002",
+      "source_run_plan_id": "settings_variant_run_0008",
+      "variant": {
+        "drawdown": 0.004,
+        "fitness": -0.04,
+        "long_count": null,
+        "margin": -0.9,
+        "returns": -0.0009,
+        "sharpe": -0.49,
+        "short_count": null,
+        "turnover": 0.0196
+      }
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "baseline": {
+        "fitness": 0.11,
+        "returns": 0.0216,
+        "sharpe": 0.61,
+        "turnover": 0.671
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0003",
+      "source_run_plan_id": "settings_variant_run_0017",
+      "variant": {
+        "drawdown": 0.069,
+        "fitness": 0.11,
+        "long_count": null,
+        "margin": 1.09,
+        "returns": 0.0098,
+        "sharpe": 0.49,
+        "short_count": null,
+        "turnover": 0.1803
+      }
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "baseline": {
+        "fitness": 0.11,
+        "returns": 0.0216,
+        "sharpe": 0.61,
+        "turnover": 0.671
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": false,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0004",
+      "source_run_plan_id": "settings_variant_run_0018",
+      "variant": {
+        "drawdown": 0.4519,
+        "fitness": 0.01,
+        "long_count": null,
+        "margin": 0.52,
+        "returns": 0.0044,
+        "sharpe": 0.05,
+        "short_count": null,
+        "turnover": 0.1668
+      }
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "baseline": {
+        "fitness": 0.13,
+        "returns": 0.0207,
+        "sharpe": 0.58,
+        "turnover": 0.4118
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0005",
+      "source_run_plan_id": "settings_variant_run_0003",
+      "variant": {
+        "drawdown": 0.1547,
+        "fitness": 0.05,
+        "long_count": null,
+        "margin": 0.96,
+        "returns": 0.013,
+        "sharpe": 0.25,
+        "short_count": null,
+        "turnover": 0.2721
+      }
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "baseline": {
+        "fitness": 0.13,
+        "returns": 0.0207,
+        "sharpe": 0.58,
+        "turnover": 0.4118
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0006",
+      "source_run_plan_id": "settings_variant_run_0004",
+      "variant": {
+        "drawdown": 0.1579,
+        "fitness": 0.05,
+        "long_count": null,
+        "margin": 0.95,
+        "returns": 0.0117,
+        "sharpe": 0.23,
+        "short_count": null,
+        "turnover": 0.248
+      }
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "baseline": {
+        "fitness": 0.19,
+        "returns": 0.0736,
+        "sharpe": 0.44,
+        "turnover": 0.4041
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": false,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0007",
+      "source_run_plan_id": "settings_variant_run_0015",
+      "variant": {
+        "drawdown": 0.3835,
+        "fitness": -0.01,
+        "long_count": null,
+        "margin": -0.34,
+        "returns": -0.0056,
+        "sharpe": -0.04,
+        "short_count": null,
+        "turnover": 0.3312
+      }
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "baseline": {
+        "fitness": 0.19,
+        "returns": 0.0736,
+        "sharpe": 0.44,
+        "turnover": 0.4041
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": false,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0008",
+      "source_run_plan_id": "settings_variant_run_0016",
+      "variant": {
+        "drawdown": 0.4278,
+        "fitness": -0.01,
+        "long_count": null,
+        "margin": -0.48,
+        "returns": -0.0079,
+        "sharpe": -0.06,
+        "short_count": null,
+        "turnover": 0.325
+      }
+    },
+    {
+      "alpha_id": "Vk2rEXAA",
+      "baseline": {
+        "fitness": 0.25,
+        "returns": 0.0144,
+        "sharpe": 0.75,
+        "turnover": 0.0501
+      },
+      "classification": "insufficient_data",
+      "classification_reasons": [
+        "pending_manual_entry"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": null,
+        "fitness_improved": null,
+        "returns_improved": null,
+        "sharpe_improved": null,
+        "turnover_reasonable": null
+      },
+      "is_completed": false,
+      "manual_notes": "known invalid field in current WQ environment: fnd44_cashflow_accruals",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0009",
+      "source_run_plan_id": "settings_variant_run_0001",
+      "variant": {
+        "drawdown": null,
+        "fitness": null,
+        "long_count": null,
+        "margin": null,
+        "returns": null,
+        "sharpe": null,
+        "short_count": null,
+        "turnover": null
+      }
+    },
+    {
+      "alpha_id": "Vk2rEXAA",
+      "baseline": {
+        "fitness": 0.25,
+        "returns": 0.0144,
+        "sharpe": 0.75,
+        "turnover": 0.0501
+      },
+      "classification": "insufficient_data",
+      "classification_reasons": [
+        "pending_manual_entry"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": null,
+        "fitness_improved": null,
+        "returns_improved": null,
+        "sharpe_improved": null,
+        "turnover_reasonable": null
+      },
+      "is_completed": false,
+      "manual_notes": "known invalid field in current WQ environment: fnd44_cashflow_accruals",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0010",
+      "source_run_plan_id": "settings_variant_run_0002",
+      "variant": {
+        "drawdown": null,
+        "fitness": null,
+        "long_count": null,
+        "margin": null,
+        "returns": null,
+        "sharpe": null,
+        "short_count": null,
+        "turnover": null
+      }
+    },
+    {
+      "alpha_id": "WjNQmjPd",
+      "baseline": {
+        "fitness": 0.09,
+        "returns": 0.0288,
+        "sharpe": 0.4,
+        "turnover": 0.5477
+      },
+      "classification": "improved",
+      "classification_reasons": [
+        "sharpe_and_fitness_improved"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": true,
+        "returns_improved": true,
+        "sharpe_improved": true,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0011",
+      "source_run_plan_id": "settings_variant_run_0013",
+      "variant": {
+        "drawdown": 0.1466,
+        "fitness": 0.15,
+        "long_count": null,
+        "margin": 1.77,
+        "returns": 0.032,
+        "sharpe": 0.51,
+        "short_count": null,
+        "turnover": 0.3623
+      }
+    },
+    {
+      "alpha_id": "WjNQmjPd",
+      "baseline": {
+        "fitness": 0.09,
+        "returns": 0.0288,
+        "sharpe": 0.4,
+        "turnover": 0.5477
+      },
+      "classification": "mixed",
+      "classification_reasons": [
+        "mixed_metric_changes"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": true,
+        "returns_improved": false,
+        "sharpe_improved": true,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0012",
+      "source_run_plan_id": "settings_variant_run_0014",
+      "variant": {
+        "drawdown": 0.1032,
+        "fitness": 0.13,
+        "long_count": null,
+        "margin": 2.03,
+        "returns": 0.0261,
+        "sharpe": 0.41,
+        "short_count": null,
+        "turnover": 0.2574
+      }
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "baseline": {
+        "fitness": 0.12,
+        "returns": 0.0252,
+        "sharpe": 0.6,
+        "turnover": 0.6142
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0013",
+      "source_run_plan_id": "settings_variant_run_0005",
+      "variant": {
+        "drawdown": 0.1855,
+        "fitness": 0.04,
+        "long_count": null,
+        "margin": 0.6,
+        "returns": 0.013,
+        "sharpe": 0.23,
+        "short_count": null,
+        "turnover": 0.4362
+      }
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "baseline": {
+        "fitness": 0.12,
+        "returns": 0.0252,
+        "sharpe": 0.6,
+        "turnover": 0.6142
+      },
+      "classification": "worse",
+      "classification_reasons": [
+        "sharpe_and_fitness_worse"
+      ],
+      "improvement_flags": {
+        "drawdown_reasonable": true,
+        "fitness_improved": false,
+        "returns_improved": false,
+        "sharpe_improved": false,
+        "turnover_reasonable": true
+      },
+      "is_completed": true,
+      "manual_notes": "manual WQ simulation completed; long/short aggregate not visible",
+      "proposed_settings": {
+        "decay": 4,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0014",
+      "source_run_plan_id": "settings_variant_run_0006",
+      "variant": {
+        "drawdown": 0.1885,
+        "fitness": 0.04,
+        "long_count": null,
+        "margin": 0.58,
+        "returns": 0.0122,
+        "sharpe": 0.22,
+        "short_count": null,
+        "turnover": 0.4179
+      }
+    }
+  ],
+  "completed_rows": 12,
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "improved_count": 1,
+  "input_file_status": {
+    "results": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\settings_variant_results_filled.jsonl",
+      "record_count": 14,
+      "skipped_lines": 0,
+      "status": "ok"
+    }
+  },
+  "insufficient_count": 2,
+  "mixed_count": 1,
+  "risk_warnings": [
+    "Manual result intake only; no API, submission, simulation, database, or runtime generation action was performed.",
+    "Pending rows are not treated as improved evidence."
+  ],
+  "settings_patterns_that_helped": [
+    {
+      "improved_count": 1,
+      "settings_pattern": "decay=5; neutralization=SECTOR; pasteurization=Off; truncation=0.01"
+    }
+  ],
+  "total_rows": 14,
+  "variants_to_reject": [
+    {
+      "alpha_id": "3qEQrO3N",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0001",
+      "source_run_plan_id": "settings_variant_run_0007",
+      "variant_fitness": -0.17,
+      "variant_sharpe": -0.99
+    },
+    {
+      "alpha_id": "3qEQrO3N",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0002",
+      "source_run_plan_id": "settings_variant_run_0008",
+      "variant_fitness": -0.04,
+      "variant_sharpe": -0.49
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0003",
+      "source_run_plan_id": "settings_variant_run_0017",
+      "variant_fitness": 0.11,
+      "variant_sharpe": 0.49
+    },
+    {
+      "alpha_id": "78xkVgv2",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0004",
+      "source_run_plan_id": "settings_variant_run_0018",
+      "variant_fitness": 0.01,
+      "variant_sharpe": 0.05
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0005",
+      "source_run_plan_id": "settings_variant_run_0003",
+      "variant_fitness": 0.05,
+      "variant_sharpe": 0.25
+    },
+    {
+      "alpha_id": "GrnAwppQ",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0006",
+      "source_run_plan_id": "settings_variant_run_0004",
+      "variant_fitness": 0.05,
+      "variant_sharpe": 0.23
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 8,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.01
+      },
+      "queue_id": "settings_variant_manual_queue_0007",
+      "source_run_plan_id": "settings_variant_run_0015",
+      "variant_fitness": -0.01,
+      "variant_sharpe": -0.04
+    },
+    {
+      "alpha_id": "P0namAqL",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 10,
+        "neutralization": "SECTOR",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0008",
+      "source_run_plan_id": "settings_variant_run_0016",
+      "variant_fitness": -0.01,
+      "variant_sharpe": -0.06
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 5,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.05
+      },
+      "queue_id": "settings_variant_manual_queue_0013",
+      "source_run_plan_id": "settings_variant_run_0005",
+      "variant_fitness": 0.04,
+      "variant_sharpe": 0.23
+    },
+    {
+      "alpha_id": "xAeAjYkg",
+      "classification": "worse",
+      "proposed_settings": {
+        "decay": 4,
+        "neutralization": "MARKET",
+        "pasteurization": "Off",
+        "truncation": 0.03
+      },
+      "queue_id": "settings_variant_manual_queue_0014",
+      "source_run_plan_id": "settings_variant_run_0006",
+      "variant_fitness": 0.04,
+      "variant_sharpe": 0.22
+    }
+  ],
+  "worse_count": 10
+}

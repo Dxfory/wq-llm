@@ -1,0 +1,784 @@
+{
+  "audit_version": "field_family_classifier_audit_v1",
+  "candidate_field_summary": {
+    "field_family_distribution": {
+      "actual_value_fundamental": 13,
+      "analyst_balance_sheet_forecast": 2,
+      "analyst_normal_forecast": 10,
+      "analyst_quarterly_forecast": 8,
+      "analyst_yearly_forecast": 7,
+      "annual_fundamental": 32,
+      "earnings_surprise": 10,
+      "esg_policy": 1,
+      "financial_strength": 3,
+      "innovation_score": 7,
+      "model_qes_score": 25,
+      "quality_profitability": 4,
+      "risk_credit_score": 2,
+      "unknown": 3
+    },
+    "top_candidate_fields": {
+      "anl10_cpsff_2371": 4,
+      "anl10_cpsfq1_consensus_2351": 6,
+      "anl10_cpsfq1_pred_surps_v2_2364": 5,
+      "anl10_cpsfq1_smart_ests_v0_2372": 9,
+      "anl10_cpsfq1_smart_ests_v1_2357": 7,
+      "anl10_cpsfy2_pred_surps_v2_2360": 4,
+      "anl10_cpsfy2_smart_ests_v2_2359": 6,
+      "anl10_cpsnormal_increase_fy1": 5,
+      "anl11_1g": 20,
+      "anl11_1pme": 6,
+      "anl11_1tic": 20,
+      "anti_pollution_policy_industry_percentile": 5,
+      "fnd44_cashflow_accruals": 5,
+      "mdl140_qes_sinc_comp": 14,
+      "mdl140_qes_sinc_neut": 8,
+      "mdl140_qes_sinc_sensitivity": 5,
+      "mdl144_predict": 17,
+      "mdl144_score": 6,
+      "mdl219_1_actrtn36m": 5,
+      "mdl219_1_chgollev": 5
+    },
+    "unique_candidate_fields": 127,
+    "unknown_field_examples": [
+      "broken_expression",
+      "community_corr_weighted_score",
+      "earning_assets_to_total_assets_ratio"
+    ]
+  },
+  "changed_known_family_examples": [
+    {
+      "fields": [
+        "anl10_cpsfq1_smart_ests_v1_2357"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "GrnAwppQ",
+      "record_index": 1,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_smart_ests_v0_2372"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "xAeAjYkg",
+      "record_index": 2,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "fnd44_cashflow_accruals"
+      ],
+      "new_family": "annual_fundamental",
+      "old_family": "quality/profitability",
+      "record_id": "Vk2rEXAA",
+      "record_index": 3,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_neut"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "model/qes score",
+      "record_id": "1Yob19gz",
+      "record_index": 5,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy2_pred_surps_v2_2360"
+      ],
+      "new_family": "earnings_surprise",
+      "old_family": "analyst forecast",
+      "record_id": "E5g96lE0",
+      "record_index": 7,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_smart_ests_v0_2372"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "WjNQmjPd",
+      "record_index": 8,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_pred_surps_v2_2364"
+      ],
+      "new_family": "earnings_surprise",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "78xkVgv2",
+      "record_index": 9,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy2_smart_ests_v2_2359"
+      ],
+      "new_family": "analyst_yearly_forecast",
+      "old_family": "analyst yearly forecast",
+      "record_id": "A1go6jEd",
+      "record_index": 10,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl14_actvalue_cfps_fy0"
+      ],
+      "new_family": "actual_value_fundamental",
+      "old_family": "actual/value/fundamental actual",
+      "record_id": "P0namAqL",
+      "record_index": 11,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_comp"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "model/qes score",
+      "record_id": "blNZ7WEZ",
+      "record_index": 14,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy2_smart_ests_v1_2377"
+      ],
+      "new_family": "analyst_yearly_forecast",
+      "old_family": "analyst forecast",
+      "record_id": "omn5M5Y6",
+      "record_index": 15,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy2_smart_ests_v2_2359"
+      ],
+      "new_family": "analyst_yearly_forecast",
+      "old_family": "analyst yearly forecast",
+      "record_id": "A1go6jEd",
+      "record_index": 1,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "fnd44_cashflow_accruals"
+      ],
+      "new_family": "annual_fundamental",
+      "old_family": "quality/profitability",
+      "record_id": "Vk2rEXAA",
+      "record_index": 2,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_pred_surps_v2_2364"
+      ],
+      "new_family": "earnings_surprise",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "78xkVgv2",
+      "record_index": 3,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_smart_ests_v0_2372"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "xAeAjYkg",
+      "record_index": 4,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_smart_ests_v1_2357"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "analyst quarterly forecast",
+      "record_id": "GrnAwppQ",
+      "record_index": 5,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_comp"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "model/qes score",
+      "record_id": "ZYjY8Zn3",
+      "record_index": 6,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_neut"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "model/qes score",
+      "record_id": "1Yob19gz",
+      "record_index": 9,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anl10_cpsnormal_increase_fy1"
+      ],
+      "new_family": "analyst_normal_forecast",
+      "old_family": "analyst normal forecast",
+      "record_id": "Grn1P8J3",
+      "record_index": 10,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anl14_actvalue_cfps_fy0"
+      ],
+      "new_family": "actual_value_fundamental",
+      "old_family": "actual/value/fundamental actual",
+      "record_id": "P0namAqL",
+      "record_index": 11,
+      "source": "elite_pool"
+    }
+  ],
+  "classifier": {
+    "canonical_families": [
+      "analyst_quarterly_forecast",
+      "analyst_yearly_forecast",
+      "analyst_balance_sheet_forecast",
+      "analyst_normal_forecast",
+      "earnings_surprise",
+      "quality_profitability",
+      "value_valuation",
+      "growth",
+      "financial_strength",
+      "risk_credit_score",
+      "innovation_score",
+      "annual_fundamental",
+      "actual_value_fundamental",
+      "price_volume",
+      "model_qes_score",
+      "esg_policy",
+      "environmental_social",
+      "unknown"
+    ],
+    "function": "classify_field_family",
+    "module": "generation_two.core.field_family_classifier"
+  },
+  "counts": {
+    "known_candidate_fields": 124,
+    "records_reclassified_from_unknown_to_known": 212,
+    "records_with_after_unknown_family": 43,
+    "records_with_extractable_fields": 252,
+    "records_with_old_unknown_family": 221,
+    "remaining_unknown": 9,
+    "total_records_scanned": 293,
+    "unique_candidate_fields": 127,
+    "unknown_candidate_fields": 3
+  },
+  "family_distribution_after": {
+    "actual_value_fundamental": 21,
+    "analyst_balance_sheet_forecast": 2,
+    "analyst_normal_forecast": 34,
+    "analyst_quarterly_forecast": 31,
+    "analyst_yearly_forecast": 18,
+    "annual_fundamental": 37,
+    "earnings_surprise": 24,
+    "esg_policy": 5,
+    "financial_strength": 3,
+    "innovation_score": 12,
+    "model_qes_score": 58,
+    "quality_profitability": 3,
+    "risk_credit_score": 2,
+    "unknown": 43
+  },
+  "family_distribution_before": {
+    "actual/value/fundamental actual": 5,
+    "analyst forecast": 3,
+    "analyst normal forecast": 7,
+    "analyst quarterly forecast": 25,
+    "analyst yearly forecast": 7,
+    "model/qes score": 18,
+    "quality/profitability": 7,
+    "unknown": 221
+  },
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "input_file_counts": {
+    "empty_inputs": 0,
+    "malformed_inputs": 0,
+    "malformed_lines": 0,
+    "missing_inputs": 0,
+    "ok_inputs": 5,
+    "read_inputs": 5,
+    "skipped_lines": 0,
+    "total_inputs": 5
+  },
+  "input_file_status": {
+    "combo_candidates": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\combo_candidates.jsonl",
+      "record_count": 17,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "elite_pool": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\elite_seed_pool.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "family_memory": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\family_memory.jsonl",
+      "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "quality": {
+      "malformed_lines": 0,
+      "path": "generation_two\\memory\\ra_quality_scores.jsonl",
+      "record_count": 202,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "research_report": {
+      "malformed_lines": 0,
+      "path": "generation_two\\reports\\research_state_report.json",
+      "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    }
+  },
+  "reclassified_examples": [
+    {
+      "fields": [
+        "mdl219_1_actrtn36m",
+        "mdl219_1_chgollev"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "unknown",
+      "record_id": "58aPm9en",
+      "record_index": 4,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "anti_pollution_policy_industry_percentile"
+      ],
+      "new_family": "esg_policy",
+      "old_family": "unknown",
+      "record_id": "3qEQrO3N",
+      "record_index": 6,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_sensitivity"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "unknown",
+      "record_id": "3qaKEpp6",
+      "record_index": 12,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_comp"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "unknown",
+      "record_id": "WjaZGlzQ",
+      "record_index": 13,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "fnd44_factor_benford",
+        "fnd44_probability_restatement"
+      ],
+      "new_family": "annual_fundamental",
+      "old_family": "unknown",
+      "record_id": "gJRnYQnJ",
+      "record_index": 16,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "mdl140_qes_sinc_comp"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "unknown",
+      "record_id": "A1gpl9JW",
+      "record_index": 17,
+      "source": "combo_candidates"
+    },
+    {
+      "fields": [
+        "mdl219_1_actrtn36m",
+        "mdl219_1_chgollev"
+      ],
+      "new_family": "model_qes_score",
+      "old_family": "unknown",
+      "record_id": "58aPm9en",
+      "record_index": 7,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anti_pollution_policy_industry_percentile"
+      ],
+      "new_family": "esg_policy",
+      "old_family": "unknown",
+      "record_id": "3qEQrO3N",
+      "record_index": 8,
+      "source": "elite_pool"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq2_pred_surps_v1_2352"
+      ],
+      "new_family": "earnings_surprise",
+      "old_family": "unknown",
+      "record_id": "A1nMWgOe",
+      "record_index": 1,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy2_smart_ests_v2_2359"
+      ],
+      "new_family": "analyst_yearly_forecast",
+      "old_family": "unknown",
+      "record_id": "ZYje5PeY",
+      "record_index": 2,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_pred_surps_v1_2381",
+        "anl10_cpsfq2_smart_ests_v0_2354"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "unknown",
+      "record_id": "KPnj3OnE",
+      "record_index": 3,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsinnovation_score_fy2"
+      ],
+      "new_family": "innovation_score",
+      "old_family": "unknown",
+      "record_id": "78xEWXn1",
+      "record_index": 4,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl14_actvalue_bvps_fy0"
+      ],
+      "new_family": "actual_value_fundamental",
+      "old_family": "unknown",
+      "record_id": "N1nv0Wd8",
+      "record_index": 5,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy1_consensus_2368"
+      ],
+      "new_family": "analyst_yearly_forecast",
+      "old_family": "unknown",
+      "record_id": "2rvb8Vkx",
+      "record_index": 6,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsfy2_pred_surps_v2_2360"
+      ],
+      "new_family": "earnings_surprise",
+      "old_family": "unknown",
+      "record_id": "YPNGLo2w",
+      "record_index": 7,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl14_actvalue_ebit_fy0"
+      ],
+      "new_family": "actual_value_fundamental",
+      "old_family": "unknown",
+      "record_id": "pwnAYkeb",
+      "record_index": 8,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsnormal_decrease_fq2"
+      ],
+      "new_family": "analyst_normal_forecast",
+      "old_family": "unknown",
+      "record_id": "qMno9jXO",
+      "record_index": 9,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_smart_ests_v2_2370"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "unknown",
+      "record_id": "O0nEQpp1",
+      "record_index": 10,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsfq1_consensus_2351"
+      ],
+      "new_family": "analyst_quarterly_forecast",
+      "old_family": "unknown",
+      "record_id": "YPNGP6ww",
+      "record_index": 11,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "anl10_cpsinnovation_score_fq2"
+      ],
+      "new_family": "innovation_score",
+      "old_family": "unknown",
+      "record_id": "YPNGjo1q",
+      "record_index": 12,
+      "source": "quality"
+    }
+  ],
+  "recommended_actions": [
+    "Refresh upstream sidecar labels in a separate explicit task before using them for policy decisions.",
+    "Review remaining_unknown_examples and add only evidence-backed classifier patterns if needed.",
+    "Improve upstream sidecar records to keep expression, template, or fields when possible.",
+    "Keep this audit sidecar-only; do not connect it to generation behavior."
+  ],
+  "remaining_unknown_examples": [
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "58aPm9en",
+      "record_index": 7,
+      "source": "family_memory"
+    },
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "3qEQrO3N",
+      "record_index": 8,
+      "source": "family_memory"
+    },
+    {
+      "fields": [
+        "community_corr_weighted_score"
+      ],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "xAeAL6Jw",
+      "record_index": 68,
+      "source": "quality"
+    },
+    {
+      "fields": [
+        "broken_expression"
+      ],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "103",
+      "record_index": 100,
+      "source": "quality"
+    },
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))",
+      "record_index": 27,
+      "source": "research_report"
+    },
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "ts_rank(UNKNOWN_FIELD,LB_10)",
+      "record_index": 28,
+      "source": "research_report"
+    },
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "ts_rank(UNKNOWN_FIELD,LB_10)",
+      "record_index": 36,
+      "source": "research_report"
+    },
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": "zscore(quantile(UNKNOWN_FIELD-UNKNOWN_FIELD))",
+      "record_index": 37,
+      "source": "research_report"
+    },
+    {
+      "fields": [],
+      "new_family": "unknown",
+      "old_family": "unknown",
+      "record_id": null,
+      "record_index": 48,
+      "source": "research_report"
+    }
+  ],
+  "risk_warnings": [
+    "Some old unknown field-family records remain unknown after classifier audit",
+    "Some records still classify to unknown because no known field was extracted"
+  ],
+  "source_summaries": {
+    "combo_candidates": {
+      "family_distribution_after": {
+        "actual_value_fundamental": 1,
+        "analyst_quarterly_forecast": 3,
+        "analyst_yearly_forecast": 2,
+        "annual_fundamental": 2,
+        "earnings_surprise": 2,
+        "esg_policy": 1,
+        "model_qes_score": 6
+      },
+      "family_distribution_before": {
+        "actual/value/fundamental actual": 1,
+        "analyst forecast": 2,
+        "analyst quarterly forecast": 4,
+        "analyst yearly forecast": 1,
+        "model/qes score": 2,
+        "quality/profitability": 1,
+        "unknown": 6
+      },
+      "records_reclassified_from_unknown_to_known": 6,
+      "records_with_after_unknown_family": 0,
+      "records_with_extractable_fields": 17,
+      "records_with_old_unknown_family": 6,
+      "remaining_unknown": 0,
+      "total_records_scanned": 17
+    },
+    "elite_pool": {
+      "family_distribution_after": {
+        "actual_value_fundamental": 1,
+        "analyst_normal_forecast": 1,
+        "analyst_quarterly_forecast": 3,
+        "analyst_yearly_forecast": 1,
+        "annual_fundamental": 1,
+        "earnings_surprise": 1,
+        "esg_policy": 1,
+        "model_qes_score": 4
+      },
+      "family_distribution_before": {
+        "actual/value/fundamental actual": 1,
+        "analyst normal forecast": 1,
+        "analyst quarterly forecast": 4,
+        "analyst yearly forecast": 1,
+        "model/qes score": 3,
+        "quality/profitability": 1,
+        "unknown": 2
+      },
+      "records_reclassified_from_unknown_to_known": 2,
+      "records_with_after_unknown_family": 0,
+      "records_with_extractable_fields": 13,
+      "records_with_old_unknown_family": 2,
+      "remaining_unknown": 0,
+      "total_records_scanned": 13
+    },
+    "family_memory": {
+      "family_distribution_after": {
+        "unknown": 13
+      },
+      "family_distribution_before": {
+        "actual/value/fundamental actual": 1,
+        "analyst normal forecast": 1,
+        "analyst quarterly forecast": 4,
+        "analyst yearly forecast": 1,
+        "model/qes score": 3,
+        "quality/profitability": 1,
+        "unknown": 2
+      },
+      "records_reclassified_from_unknown_to_known": 0,
+      "records_with_after_unknown_family": 13,
+      "records_with_extractable_fields": 0,
+      "records_with_old_unknown_family": 2,
+      "remaining_unknown": 2,
+      "total_records_scanned": 13
+    },
+    "quality": {
+      "family_distribution_after": {
+        "actual_value_fundamental": 19,
+        "analyst_balance_sheet_forecast": 2,
+        "analyst_normal_forecast": 31,
+        "analyst_quarterly_forecast": 21,
+        "analyst_yearly_forecast": 13,
+        "annual_fundamental": 32,
+        "earnings_surprise": 19,
+        "esg_policy": 1,
+        "financial_strength": 3,
+        "innovation_score": 12,
+        "model_qes_score": 42,
+        "quality_profitability": 3,
+        "risk_credit_score": 2,
+        "unknown": 2
+      },
+      "family_distribution_before": {
+        "unknown": 202
+      },
+      "records_reclassified_from_unknown_to_known": 200,
+      "records_with_after_unknown_family": 2,
+      "records_with_extractable_fields": 202,
+      "records_with_old_unknown_family": 202,
+      "remaining_unknown": 2,
+      "total_records_scanned": 202
+    },
+    "research_report": {
+      "family_distribution_after": {
+        "analyst_normal_forecast": 2,
+        "analyst_quarterly_forecast": 4,
+        "analyst_yearly_forecast": 2,
+        "annual_fundamental": 2,
+        "earnings_surprise": 2,
+        "esg_policy": 2,
+        "model_qes_score": 6,
+        "unknown": 28
+      },
+      "family_distribution_before": {
+        "actual/value/fundamental actual": 2,
+        "analyst forecast": 1,
+        "analyst normal forecast": 5,
+        "analyst quarterly forecast": 13,
+        "analyst yearly forecast": 4,
+        "model/qes score": 10,
+        "quality/profitability": 4,
+        "unknown": 9
+      },
+      "records_reclassified_from_unknown_to_known": 4,
+      "records_with_after_unknown_family": 28,
+      "records_with_extractable_fields": 20,
+      "records_with_old_unknown_family": 9,
+      "remaining_unknown": 5,
+      "total_records_scanned": 48
+    }
+  }
+}

@@ -1,0 +1,3148 @@
+[
+  {
+    "id": "fnd22_a0_value",
+    "description": "Value of the field",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6132,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd22_a5_value",
+    "description": "Value of the field",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6135,
+    "userCount": 9,
+    "alphaCount": 43,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd22_a7_value",
+    "description": "Value of the field",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6135,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd22_as_value",
+    "description": "Value of the field",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6135,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd22_s1_value",
+    "description": "Numerical value for the ESG metric/KPI represented in this record",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6134,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd22_s2_value",
+    "description": "Value of the field",
+    "dataset": {
+      "id": "fundamental22",
+      "name": "Environmental and Social Governance Data"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6135,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "mws87_actinvoratioceopres",
+    "description": "Number of words of CEO/number of words of executives in presentation",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3416,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_actinvoratioceoqa",
+    "description": "Number of words spoken by CEO divided by number of words spoken by executives in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3369,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_actinvoratiocfopres",
+    "description": "Number of words of CFO/number of words of executives in presentation",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.316,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_actinvoratiocfoqa",
+    "description": "Number of words of CFO/number of words of executives in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3242,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_ari_qa",
+    "description": "The ARI score of Sell Side Analysts in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_cli_qa",
+    "description": "The CLI score of Sell Side Analysts in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_dcs_qa",
+    "description": "The DCS score of Sell Side Analysts in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 5,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_fkgl_qa",
+    "description": "The FKGL score of sell side analysts in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_forw_sent_qa",
+    "description": "The Forward Sentiment Score of Sell Side Analysts in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3522,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_fre_qa",
+    "description": "The Flesch Reading Ease score of the sell-side analysts in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_gfi_qa",
+    "description": "The GFI score of sell side analysts in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_neg_logit_qa",
+    "description": "The Negative Logit of Sell Side Analysts in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_neu_logit_qa",
+    "description": "The Neutral Logit of Sell Side Analysts in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_pos_logit_qa",
+    "description": "The Positive Logit of sell side analysts in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 5,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_sent_score_qa",
+    "description": "The sentiment score of sell side analysts in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 2,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analyst_smog_qa",
+    "description": "The SMOG score of sell side analysts in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4109,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_analystattendence",
+    "description": "number of Sell Side Analysts that attend the conference",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4059,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_erf",
+    "description": "The FRE score in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4228,
+    "userCount": 1,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_erf_oec",
+    "description": "The FRE score of CEO in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_erf_ofc",
+    "description": "The FRE score of CFO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3564,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ifg",
+    "description": "The GFI score in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4228,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ifg_oec",
+    "description": "The GFI score of CEO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ifg_ofc",
+    "description": "The GFI score of CFO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3564,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ilc",
+    "description": "The CLI score in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4228,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ilc_oec",
+    "description": "The CLI score of CEO in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ilc_ofc",
+    "description": "The Coleman-Liau Index score of the CFO in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3564,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ira",
+    "description": "The ARI score in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4228,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ira_oec",
+    "description": "The ARI score of CEO in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_ira_ofc",
+    "description": "The ARI score of CFO in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3564,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_lgkf",
+    "description": "The FKGL score in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4228,
+    "userCount": 1,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_lgkf_oec",
+    "description": "The FKGL score of CEO in Q_A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_lgkf_ofc",
+    "description": "The FKGL score of CFO in Q_A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3564,
+    "userCount": 1,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_scd",
+    "description": "The DCS score in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4228,
+    "userCount": 1,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_scd_oec",
+    "description": "The DCS score of CEO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_aq_scd_ofc",
+    "description": "The DCS score of CFO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3564,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ari_all",
+    "description": "The ARI score in the whole conference call",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.4431,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_forw_sent_pres",
+    "description": "The Forward Sentiment Score of CEO in Presentation",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3417,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_forw_sent_qa",
+    "description": "The forward sentiment score of CEO in Q_A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3095,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_neg_logit_pres",
+    "description": "The negative logit of CEO in presentation.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3778,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_neg_logit_qa",
+    "description": "The Negative Logit of CEO in Q&A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_neu_logit_pres",
+    "description": "The neutral logit of CEO in presentation.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3778,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_neu_logit_qa",
+    "description": "The Neutral Logit of CEO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_pos_logit_pres",
+    "description": "The positive logit of CEO in presentation.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3778,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_pos_logit_qa",
+    "description": "The Positive Logit of CEO in Q_A",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_sent_score_pres",
+    "description": "The Sentiment Score of CEO in Presentation",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3778,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_sent_score_qa",
+    "description": "The sentiment score of CEO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_smog_pres",
+    "description": "The SMOG score of the CEO in the presentation",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3779,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceo_smog_qa",
+    "description": "The SMOG score of CEO in Q&A.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3717,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_ceoattendence",
+    "description": "If the company's CEO attends the conference, it equals 1; otherwise, it equals 0.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3492,
+    "userCount": 1,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "mws87_cfo_forw_sent_pres",
+    "description": "The forward sentiment score of CFO in presentation.",
+    "dataset": {
+      "id": "news87",
+      "name": "Smart Conference call transcript data"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-analyst-estimates",
+      "name": "Analyst Estimates"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.3059,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_analytics_category",
+    "description": "Integer code representing the analytics type or classification for the story/event, which must be dynamically label-mapped per module and date via NIO_IX overlays",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6923,
+    "userCount": 0,
+    "alphaCount": 0,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_analytics_metric_value",
+    "description": "Numeric value of the analytics metric for the news story.",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.7105,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "story_analytics_relevance_score",
+    "description": "Composite or rolling analytics score (e.g., sentiment, attention, or relevance) for the news story at the given time point",
+    "dataset": {
+      "id": "news38",
+      "name": "News Analytic Model Data"
+    },
+    "category": {
+      "id": "news",
+      "name": "News"
+    },
+    "subcategory": {
+      "id": "news-news",
+      "name": "News"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "VECTOR",
+    "dateCoverage": 1.0,
+    "coverage": 0.6923,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_1e",
+    "description": "Aggregate score for Pollution Prevention & Environmental Remediation for the company",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7735,
+    "userCount": 48,
+    "alphaCount": 69,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_1g",
+    "description": "Aggregate key performance indicator for board independence, diversity, and effectiveness",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7699,
+    "userCount": 24,
+    "alphaCount": 67,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_1pme",
+    "description": "Aggregate key performance indicator measuring company’s Compensation and Employee Satisfaction",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7654,
+    "userCount": 33,
+    "alphaCount": 74,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_1tic",
+    "description": "Aggregate key performance indicator for Community Engagement and Charitable Activities",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7726,
+    "userCount": 14,
+    "alphaCount": 19,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_1e",
+    "description": "Aggregate KPI for Pollution Prevention & Environmental Remediation",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8216,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_1g",
+    "description": "Aggregate KPI for Board Independence, Diversity, & Effectiveness",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8301,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_1pme",
+    "description": "Aggregate KPI for Compensation & Employee Satisfaction",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8252,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_1tic",
+    "description": "Aggregate KPI for Community Engagement & Charitable Activities",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8345,
+    "userCount": 13,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_2e",
+    "description": "Aggregate KPI for Anti-Pollution Policies & Environmental Transparency",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8154,
+    "userCount": 15,
+    "alphaCount": 62,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_2g",
+    "description": "Aggregate KPI for Management Standards & Ethics",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8404,
+    "userCount": 10,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_2pme",
+    "description": "Aggregate KPI for employee diversity treatment & labor rights",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8345,
+    "userCount": 7,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_2tic",
+    "description": "Aggregate KPI for Human Rights Activism, Supply Chain, Labor & Human Rights Policies",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8318,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_3e",
+    "description": "Aggregate KPI for Energy & Resource Efficiency",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8368,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_3g",
+    "description": "Aggregate KPI for Disclosure, Transparency, & Stakeholder Accountability",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8364,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_3pme",
+    "description": "Aggregate KPI for Employee Continuing Education, Training, Work Conditions, Safety & Health",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8297,
+    "userCount": 7,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_3tic",
+    "description": "Aggregate KPI for Business Model & Products",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8039,
+    "userCount": 6,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_e",
+    "description": "The E Score averages the E1, E2, and E3 scores.",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8385,
+    "userCount": 6,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_g",
+    "description": "The G Score averages the G1, G2, and G3 scores.",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8422,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_gse",
+    "description": "The ESG Score averages the E, S, and G scores.",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8436,
+    "userCount": 7,
+    "alphaCount": 7,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_pme",
+    "description": "The EMP score averages the three EMP scores.",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8393,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_region",
+    "description": "Region of the world in which the company is headquartered",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.8436,
+    "userCount": 25,
+    "alphaCount": 36,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2_tic",
+    "description": "The CIT Score averages the CIT1, CIT2, and CIT3 scores.",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 1.0,
+    "coverage": 0.841,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2e",
+    "description": "Aggregate score for Anti-Pollution Policies & Environmental Transparency for the company",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7717,
+    "userCount": 16,
+    "alphaCount": 63,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2g",
+    "description": "Aggregate key performance indicator for management standards and ethics",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.774,
+    "userCount": 10,
+    "alphaCount": 20,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2pme",
+    "description": "Aggregate key performance indicator for Employee Diversity Treatment and Labor Rights",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7693,
+    "userCount": 7,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_2tic",
+    "description": "Aggregate KPI for Human Rights Activism, Supply Chain, Labor & Human Rights Policies",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7735,
+    "userCount": 11,
+    "alphaCount": 14,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_3e",
+    "description": "Aggregate score for Energy & Resource Efficiency for the company",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.774,
+    "userCount": 9,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_3g",
+    "description": "Aggregate key performance indicator for disclosure, transparency, and stakeholder accountability",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7721,
+    "userCount": 12,
+    "alphaCount": 28,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_3pme",
+    "description": "Aggregate key performance indicator for Employee Continuing Education, Training, Work Conditions, Safety & Health",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7667,
+    "userCount": 7,
+    "alphaCount": 16,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_3tic",
+    "description": "Aggregate key performance indicator measuring Business Model & Products under the Citizenship pillar",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7659,
+    "userCount": 6,
+    "alphaCount": 12,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit1reg_industryperc",
+    "description": "Percentile within industry for CIT1 (Community Engagement & Charitable Activities), 100% as best",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7618,
+    "userCount": 12,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit1reg_industryrnk",
+    "description": "Rank within industry for CIT1 (Community Engagement & Charitable Activities), 1 being highest",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7726,
+    "userCount": 3,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit1regsubsecperc",
+    "description": "Percentile within subsector for CIT1 (Community Engagement & Charitable Activities), 100% as best",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7618,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit1regsubsecrnk",
+    "description": "Rank within subsector for CIT1 (Community Engagement & Charitable Activities), 1 being highest",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7726,
+    "userCount": 5,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit2reg_industryperc",
+    "description": "Percentile position of a company within its industry peer group for the CIT2 KPI, with 100% being the best",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7625,
+    "userCount": 9,
+    "alphaCount": 24,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit2reg_industryrnk",
+    "description": "Rank of a company within its industry peer group for the CIT2 KPI, with 1 being the highest rank",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7735,
+    "userCount": 4,
+    "alphaCount": 6,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit2regsubsecperc",
+    "description": "Percentile of CIT2 KPI within the region-subsector peer group, with 100% being the highest (best)",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7625,
+    "userCount": 2,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit2regsubsecrnk",
+    "description": "Rank of CIT2 KPI within the region-subsector peer group, with 1 being the highest (best)",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7735,
+    "userCount": 3,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit3reg_industryperc",
+    "description": "Percentile of a company's CIT3 score within its region-industry peer group, with 100% being the best",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7557,
+    "userCount": 3,
+    "alphaCount": 3,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit3reg_industryrnk",
+    "description": "Rank of a company's CIT3 score within its region-industry peer group, with 1 being the highest",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7659,
+    "userCount": 3,
+    "alphaCount": 18,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit3regsubsecperc",
+    "description": "Percentile of CIT3 KPI within the region-subsector peer group, with 100% being the highest (best)",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7557,
+    "userCount": 2,
+    "alphaCount": 2,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit3regsubsecrnk",
+    "description": "Rank of a company's CIT3 score within its region-subsector peer group, with 1 being the highest",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.7659,
+    "userCount": 5,
+    "alphaCount": 10,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_totalcor",
+    "description": "Hybrid score for Capital Investment pillar, weighting CIT1, CIT2, and CIT3 based on strong positive rank correlations to financial metrics related to total returns for the company’s peer group",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.681,
+    "userCount": 8,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_totalcorregsectperc",
+    "description": "The percentile of the company within its sector on the Citizenship (CIT) Hybrid Score, with 100% being best among sector peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6787,
+    "userCount": 4,
+    "alphaCount": 8,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_totalcorregsectrnk",
+    "description": "The rank of the company within its sector based on the Citizenship (CIT) Hybrid Score, where 1 is the highest rank among sector peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.681,
+    "userCount": 2,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_totalcorregsubsecperc",
+    "description": "The percentile of the company within its subsector on the Citizenship (CIT) Hybrid Score, with 100% being best among subsector peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6787,
+    "userCount": 1,
+    "alphaCount": 1,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_totalcorregsubsecrnk",
+    "description": "The rank of the company within its subsector based on the Citizenship (CIT) Hybrid Score, where 1 is the highest rank among subsector peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.681,
+    "userCount": 4,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_ttcrg_industryperc",
+    "description": "The percentile of the company within its industry on the Citizenship (CIT) Hybrid Score, with 100% indicating top performance among peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6787,
+    "userCount": 3,
+    "alphaCount": 4,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_cit_ttcrg_industryrnk",
+    "description": "The rank of the company within its industry on the Citizenship (CIT) Hybrid Score, where 1 is the highest rank among industry peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.681,
+    "userCount": 4,
+    "alphaCount": 5,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "anl11_citposcorreg_industryperc",
+    "description": "The percentile of the company within its industry on the Citizenship (CIT) Max Correlation Score, with 100% being best among peers",
+    "dataset": {
+      "id": "analyst11",
+      "name": "ESG scores"
+    },
+    "category": {
+      "id": "analyst",
+      "name": "Analyst"
+    },
+    "subcategory": {
+      "id": "analyst-esg",
+      "name": "ESG"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.6665,
+    "userCount": 3,
+    "alphaCount": 9,
+    "pyramidMultiplier": 1.5,
+    "themes": []
+  },
+  {
+    "id": "fnd44_cashflow_accruals",
+    "description": "Accruals computed based on the difference between accounting earnings and cash flow from operations, scaled by total assets, to reflect non-cash adjustments to earnings",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 76,
+    "alphaCount": 114,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_factor_benford",
+    "description": "Benford forensic score measuring deviations from expected digit frequency distributions (per Benford’s Law) in financial statement data, indicating possible data manipulation if the deviation is high",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 29,
+    "alphaCount": 84,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_fscore",
+    "description": "A composite model-derived score predicting the likelihood of accounting misstatements by aggregating signals from accruals, performance, and other metrics, tailored to detect probable misconduct",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 16,
+    "alphaCount": 24,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_jones_cf_accruals",
+    "description": "Accruals calculated using the (original) Jones Model, a standard approach to estimate discretionary and non-discretionary accruals, helping flag earnings management risk",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 21,
+    "alphaCount": 39,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_modified_jones_cf_accruals",
+    "description": "Accruals calculated using the Modified Jones Model, which isolates discretionary accruals by assuming only credit sales are discretionary, refining the measurement compared to the standard Jones Model",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 28,
+    "alphaCount": 42,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_mscore",
+    "description": "Beneish M-Score: a statistical score derived to assess the likelihood of earnings manipulation by analyzing key financial ratios and accounting indices",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 9,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_perc_accruals",
+    "description": "Net Accruals / Percentage Accruals",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 41,
+    "alphaCount": 74,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_probability_restatement",
+    "description": "A machine learning-based metric indicating the probability that a company will issue a financial statement restatement, trained mainly on U.S. data to detect restatement risk, which is often associated with subsequent negative stock performance",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 16,
+    "alphaCount": 26,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_probability_restatement_global",
+    "description": "Proprietary model-based probability, region-adjusted, estimating the likelihood that the company will restate its financials due to accounting quality issues",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.5057,
+    "userCount": 9,
+    "alphaCount": 13,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_score",
+    "description": "An overall, equally weighted composite score assessing a company's accounting quality, aggregating metrics from various accounting models in the wolfe_csi framework",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 20,
+    "alphaCount": 39,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_working_capital_accruals",
+    "description": "Working capital accruals, typically calculated as the accrual component of working capital, scaled by total assets as an indicator of potential earnings manipulation",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 18,
+    "alphaCount": 36,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  },
+  {
+    "id": "fnd44_yoon_wc_accruals",
+    "description": "Working capital accruals estimated via the Yoon model, which incorporates more comprehensive factors (e.g., cash sales, cash/noncash expenses) for improved detection of discretionary accruals",
+    "dataset": {
+      "id": "fundamental44",
+      "name": "Accounting Quality Models"
+    },
+    "category": {
+      "id": "fundamental",
+      "name": "Fundamental"
+    },
+    "subcategory": {
+      "id": "fundamental-fundamental-models",
+      "name": "Fundamental Models"
+    },
+    "region": "GLB",
+    "delay": 1,
+    "universe": "TOP3000",
+    "type": "MATRIX",
+    "dateCoverage": 0.9507,
+    "coverage": 0.8476,
+    "userCount": 11,
+    "alphaCount": 15,
+    "pyramidMultiplier": 1.6,
+    "themes": []
+  }
+]

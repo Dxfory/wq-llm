@@ -1,0 +1,1 @@
+{"pair_id":"P0001","a_seed_id":"row_202","b_seed_id":"row_184","a_family":"analyst_revision","b_family":"risk_stability","tag_pair":"analyst_revision+risk_stability","purpose":"correlation_breaker","allowed_modes":["weak_gate","mild_modifier"],"reason":"A has positive Sharpe; B belongs to a different family and may reduce correlation."}

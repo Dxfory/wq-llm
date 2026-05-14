@@ -1,0 +1,2 @@
+{"structure_family_key":"ts_rank(ANALYST_REVISION_FIELD,LB_20)","count":12,"avg_sharpe":0.08,"positive_ratio":0.58,"best_sharpe":0.55,"worst_sharpe":-0.31,"recommendation":"increase"}
+{"structure_family_key":"ts_min(ANALYST_REVISION_FIELD,LB_20)","count":9,"avg_sharpe":-0.08,"positive_ratio":0.33,"best_sharpe":0.22,"worst_sharpe":-0.52,"recommendation":"reduce"}
