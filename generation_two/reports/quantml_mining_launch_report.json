@@ -1,0 +1,47 @@
+{
+  "auto_simulate_allowed": true,
+  "auto_submit_allowed": false,
+  "eligible_candidate_count": 60,
+  "first_execute_batch_size": 10,
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "input_file_status": {
+    "malformed_lines": 0,
+    "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\quantml_adapted_template_candidates.jsonl",
+    "record_count": 60,
+    "skipped_lines": 0,
+    "status": "ok"
+  },
+  "launch_pack_version": "quantml_mining_launch_pack_v1",
+  "max_items": 20,
+  "max_per_template": 4,
+  "next_actions": [
+    "Review generation_two/reports/quantml_controlled_run_sheet.md.",
+    "Run controlled runner dry-run against generation_two/memory/quantml_controlled_simulation_queue.jsonl.",
+    "Execute at most the first 10 simulations after account auth and safety checks are ready.",
+    "Import results into quality and policy memory before enabling generation consumption."
+  ],
+  "queue_count": 20,
+  "risk_warnings": [
+    "No external API call was made by this launch-pack builder.",
+    "No database was read or modified.",
+    "Submit Alpha is disabled in policy and queue records.",
+    "Step4, Step5, Step6, GUI, storage schema, and real database files are not modified.",
+    "QuantML candidates still need local simulation evidence before Step4 integration."
+  ],
+  "selected_count": 20,
+  "selected_template_distribution": {
+    "quantml_high_win_A": 4,
+    "quantml_high_win_B": 3,
+    "quantml_high_win_C": 3,
+    "quantml_high_win_D": 3,
+    "quantml_high_win_E": 4,
+    "quantml_high_win_F": 3
+  },
+  "sidecar_only": true,
+  "skipped_reasons": {
+    "not_selected_due_to_limits": 40
+  },
+  "source_project": "QuantML-Research/wq-alpha-research",
+  "submit_alpha_allowed": false,
+  "total_candidates_read": 60
+}

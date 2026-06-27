@@ -1,0 +1,17 @@
+operators:
+  - self_corr
+  - ts_backfill
+  - bucket
+  - trade_when
+  - power
+  - signed_power
+  - quantile
+operator_prefixes:
+  - reduce_
+  - group_
+  - vec_
+unsafe_event_field_markers:
+  - event
+  - news
+  - halted
+  - split

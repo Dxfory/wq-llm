@@ -7,6 +7,7 @@ __pycache__/
 venv/
 env/
 .env
+generation_two/wqg2/
 
 *.log
 logs/
@@ -25,3 +26,42 @@ generation_two_backtests.db
 *.7z
 
 generation_two_backup_before_codex/
+
+# Local credentials and platform/session material
+credentials
+credentials.*
+*credential*
+*credentials*
+*token*
+*cookie*
+*session*
+kaggle.json
+
+# Local one-off command artifacts
+/1
+/alternative
+/do_not_retry_now
+/notepad
+/reject
+/smoothing
+/type
+
+# Runtime experiment outputs; keep source code and curated fixtures instead.
+generation_two/memory/*results*.jsonl
+generation_two/memory/*run120*
+generation_two/memory/*poll_only*
+generation_two/memory/*submit_only*
+generation_two/memory/*stateful*
+generation_two/memory/*timeout*
+generation_two/memory/*leaderboard*
+generation_two/memory/batch_simulation_chunks/
+generation_two/memory/batch_simulation_results/
+generation_two/memory/template_lab_simulation_chunks/
+generation_two/memory/template_lab_simulation_results/
+generation_two/memory/template_lab_smoke_chunks/
+generation_two/memory/template_lab_next_batch_chunks/
+generation_two/reports/*run120*
+generation_two/reports/*poll_only*
+generation_two/reports/*submit_only*
+generation_two/reports/*stateful*
+generation_two/reports/*chunk*

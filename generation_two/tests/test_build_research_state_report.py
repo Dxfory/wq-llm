@@ -198,6 +198,92 @@ def _seed_diversity_records():
     ]
 
 
+def _semantic_validation_records():
+    return [
+        {
+            "candidate_id": "sem_1",
+            "status": "pass",
+            "field_family": "analyst_normal_forecast",
+            "auto_submit_allowed": False,
+            "auto_simulate_allowed": False,
+            "warnings": [],
+            "reasons": [],
+        },
+        {
+            "candidate_id": "sem_2",
+            "status": "review",
+            "field_family": "model_qes_score",
+            "auto_submit_allowed": False,
+            "auto_simulate_allowed": False,
+            "warnings": ["model_qes_pure_signal_review_required"],
+            "reasons": [],
+        },
+        {
+            "candidate_id": "sem_3",
+            "status": "blocked",
+            "field_family": "analyst_yearly_forecast",
+            "auto_submit_allowed": False,
+            "auto_simulate_allowed": False,
+            "warnings": [],
+            "reasons": ["boolean_operator_used_as_numeric_signal:and"],
+        },
+    ]
+
+
+def _new_candidate_pool_records():
+    return [
+        {
+            "new_candidate_id": "new_candidate_0001",
+            "expression": "ts_zscore(anl10_cpsnormal_increase_fy1, 50)",
+            "field_family": "analyst_normal_forecast",
+            "semantic_status": "pass",
+            "candidate_pool_status": "planned_only",
+            "simulation_mode": "not_queued",
+            "variant_type": "ts_zscore_rank_alternative",
+            "manual_review_required": True,
+            "auto_submit_allowed": False,
+            "auto_simulate_allowed": False,
+        }
+    ]
+
+
+def _field_family_label_refresh_records():
+    return [
+        {
+            "record_id": "new_candidate_0001",
+            "canonical_field_family": "analyst_normal_forecast",
+            "field_family_changed": False,
+            "review_reasons": [],
+            "unknown_fields": [],
+            "auto_submit_allowed": False,
+            "auto_simulate_allowed": False,
+        }
+    ]
+
+
+def _headless_result_records():
+    return [
+        {
+            "result_id": "res_timeout",
+            "normalized_status": "timeout",
+            "simulation_status": "simulation_failed",
+            "raw_payload": {"field_family": "analyst_normal_forecast"},
+        },
+        {
+            "result_id": "res_rejected",
+            "normalized_status": "rejected",
+            "simulation_status": "simulation_failed",
+            "raw_payload": {"field_family": "analyst_normal_forecast"},
+        },
+        {
+            "result_id": "res_unknown",
+            "normalized_status": "unknown",
+            "simulation_status": "skipped_after_stop",
+            "raw_payload": {"field_family": "analyst_normal_forecast"},
+        },
+    ]
+
+
 def _write_complete_fixture(paths):
     paths["pattern"].write_text(
         json.dumps(
@@ -316,6 +402,10 @@ def _write_complete_fixture(paths):
         ],
     )
     paths["field_family_audit"].write_text(json.dumps(_field_family_audit()), encoding="utf-8")
+    _write_jsonl(paths["semantic_validation"], _semantic_validation_records())
+    _write_jsonl(paths["new_candidate_pool"], _new_candidate_pool_records())
+    _write_jsonl(paths["field_family_label_refresh"], _field_family_label_refresh_records())
+    _write_jsonl(paths["headless_results"], _headless_result_records())
 
 
 def _write_settings_evidence(paths):
@@ -334,7 +424,8 @@ def test_missing_all_input_files_handled_safely(tmp_path):
     report = build_research_state_report(paths=_paths(tmp_path), seed=42)
 
     assert report["generated_at"] == "1970-01-01T00:00:00+00:00"
-    assert all(status["status"] == "missing" for status in report["input_file_status"].values())
+    assert all(status["status"] in {"missing", "optional_missing"} for status in report["input_file_status"].values())
+    assert report["input_file_status"]["quantml_adapter"]["status"] == "optional_missing"
     assert report["risk_warnings"]
 
 
@@ -809,11 +900,24 @@ def test_key_summary_metrics_are_exposed(tmp_path):
         "correlation_near_duplicate_count": 0,
         "correlation_diversity_verdict": None,
         "correlation_recommended_next_action": None,
+        "quantml_adapter_status": "missing",
+        "quantml_prototype_count": 0,
+        "quantml_external_field_count": 0,
+        "quantml_adapted_candidate_count": 0,
+        "quantml_high_priority_candidate_count": 0,
         "seed_diversity_total_recommendations": 0,
         "seed_diversity_keep_core_seed_count": 0,
         "seed_diversity_mutate_light_count": 0,
         "seed_diversity_avoid_settings_scale_count": 0,
         "seed_diversity_reject_invalid_field_count": 0,
+        "phase1_semantic_pass_count": 1,
+        "phase1_semantic_review_count": 1,
+        "phase1_semantic_blocked_count": 1,
+        "phase1_new_candidate_count": 1,
+        "phase1_headless_successful_count": 0,
+        "phase1_headless_rejected_count": 2,
+        "phase1_headless_timeout_count": 1,
+        "phase1_headless_unknown_count": 1,
     }
 
 
@@ -876,6 +980,91 @@ def test_generation_policy_hints_are_produced(tmp_path):
     assert hints["suggested_heavy_operator_cap"] <= 0.05
     assert isinstance(hints["delay_generation_integration"], bool)
     assert hints["reasons"]
+
+
+def test_phase1_sidecar_evidence_is_summarized(tmp_path):
+    paths = _paths(tmp_path)
+    _write_complete_fixture(paths)
+
+    report = build_research_state_report(paths=paths, seed=42)
+
+    phase1 = report["phase1_sidecar_summary"]
+    assert phase1["evidence_status"] == "ok"
+    assert phase1["ready_for_generation_integration"] is False
+    assert phase1["semantic_validation"]["total_candidates"] == 3
+    assert phase1["semantic_validation"]["pass_count"] == 1
+    assert phase1["semantic_validation"]["review_count"] == 1
+    assert phase1["semantic_validation"]["blocked_count"] == 1
+    assert phase1["semantic_validation"]["top_block_reasons"] == {"boolean_operator_used_as_numeric_signal:and": 1}
+    assert phase1["new_candidate_pool"]["candidate_count"] == 1
+    assert phase1["new_candidate_pool"]["field_family_distribution"] == {"analyst_normal_forecast": 1}
+    assert phase1["new_candidate_pool"]["unsafe_auto_flag_count"] == 0
+    assert phase1["field_family_label_refresh"]["changed_count"] == 0
+    assert phase1["field_family_label_refresh"]["unknown_field_count"] == 0
+    assert phase1["headless_import"]["total_results"] == 3
+    assert phase1["headless_import"]["successful_count"] == 0
+    assert phase1["headless_import"]["rejected_count"] == 2
+    assert phase1["headless_import"]["timeout_count"] == 1
+    assert phase1["headless_import"]["unknown_count"] == 1
+    assert report["key_summary_metrics"]["phase1_new_candidate_count"] == 1
+
+
+def test_phase1_sidecar_blockers_delay_generation_integration(tmp_path):
+    paths = _paths(tmp_path)
+    _write_complete_fixture(paths)
+
+    report = build_research_state_report(paths=paths, seed=42)
+
+    assert report["generation_policy_hints"]["delay_generation_integration"] is True
+    assert "Phase 1 sidecar evidence is not ready for generation integration" in report["blocking_issues"]
+    assert any("new candidate pool is below" in reason for reason in report["phase1_sidecar_summary"]["blocking_reasons"])
+    assert any("Phase 1 sidecar evidence is not ready" in reason for reason in report["generation_policy_hints"]["reasons"])
+    assert any("Keep Phase 1 outputs sidecar-only" in action for action in report["next_actions"])
+
+
+def test_quantml_template_adapter_report_is_summarized(tmp_path):
+    paths = _paths(tmp_path)
+    _write_complete_fixture(paths)
+    paths["quantml_adapter"].write_text(
+        json.dumps(
+            {
+                "adapter_version": "quantml_template_adapter_v1",
+                "source_project": "QuantML-Research/wq-alpha-research",
+                "prototype_count": 6,
+                "external_field_count": 4367,
+                "field_mapping_candidate_count": 80,
+                "adapted_candidate_count": 42,
+                "high_priority_candidate_count": 12,
+                "sidecar_only": True,
+                "auto_submit_allowed": False,
+                "auto_simulate_allowed": False,
+                "slot_candidate_distribution": {"PROFIT_FIELD": 20},
+                "candidate_template_distribution": {"quantml_high_win_A": 10},
+                "top_candidates": [
+                    {
+                        "candidate_id": "quantml_high_win_A_adapted_0001",
+                        "source_template_id": "quantml_high_win_A",
+                        "priority_score": 82.0,
+                        "adapted_expression": "rank(ts_rank(operating_income / equity, 126))",
+                    }
+                ],
+                "next_step": "controlled_small_batch",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    report = build_research_state_report(paths=paths, seed=42)
+    markdown = render_markdown_summary(report)
+
+    quantml = report["quantml_adapter_summary"]
+    assert quantml["adapter_status"] == "ok"
+    assert quantml["prototype_count"] == 6
+    assert quantml["external_field_count"] == 4367
+    assert quantml["adapted_candidate_count"] == 42
+    assert report["key_summary_metrics"]["quantml_high_priority_candidate_count"] == 12
+    assert "## QuantML Template Adapter" in markdown
+    assert "quantml_high_win_A_adapted_0001" in markdown
 
 
 def test_weak_settings_evidence_adds_no_scale_warning(tmp_path):
@@ -966,6 +1155,7 @@ def test_markdown_contains_all_major_required_sections(tmp_path):
         "## Settings Variant Evidence",
         "## Correlation Proxy",
         "## Seed Diversity Recommendations",
+        "## Phase 1 Sidecar Evidence",
         "## Immediate next recommended steps",
         "## Do not-do warnings",
     ]:
@@ -973,6 +1163,8 @@ def test_markdown_contains_all_major_required_sections(tmp_path):
     assert "old_unknown_count: 221" in summary
     assert "reclassified_count: 212" in summary
     assert "remaining_unknown_count: 9" in summary
+    assert "semantic_blocked: 1" in summary
+    assert "new_candidate_count: 1" in summary
     assert "Do not create generation_policy.json in Step 9" in summary
 
 

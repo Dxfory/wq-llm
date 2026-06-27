@@ -1,5 +1,5 @@
 {
-  "ab_hybrid_share_recommendation": 0.02,
+  "ab_hybrid_share_recommendation": 0.01,
   "blocked_seed_families": [
     "unknown",
     "innovation score",
@@ -12,6 +12,7 @@
     "analyst balance-sheet forecast"
   ],
   "blocking_issues": [
+    "Phase 1 sidecar evidence is not ready for generation integration",
     "generation integration should remain delayed"
   ],
   "delay_generation_integration": true,
@@ -41,6 +42,7 @@
     "Do not scale settings variants; retain only observe_or_light_mutation evidence from the best variant.",
     "Do not turn on feature flags from the policy builder.",
     "Keep A-B hybrids as planned-only records until a safe resolver is explicitly implemented.",
+    "Keep Phase 1 outputs sidecar-only; improve semantic pass rate, candidate volume, and headless outcomes before generation integration.",
     "Keep SuperAlpha preparation analysis-only until correlation and robustness evidence improves.",
     "Keep generation integration delayed; address blocking quality and safety issues first.",
     "Prioritize correlation proxy / seed quality improvement before another settings-variant scale-up.",
@@ -111,6 +113,10 @@
     "Field family audit has remaining unknowns; keep as a mild warning and rerun Step 11 policy.",
     "Invalid fields found in settings evidence: fnd44_cashflow_accruals",
     "Only one settings variant should be retained, and only as observe_or_light_mutation evidence",
+    "Phase 1 sidecar caution: headless import contains no successful normalized results",
+    "Phase 1 sidecar caution: new candidate pool is below the first controlled-integration minimum of 10",
+    "Phase 1 sidecar caution: semantic validation has more review candidates than pass candidates",
+    "Phase 1 sidecar caution: semantic validator blocked 4 candidate(s)",
     "Reduce unknown field family until classifier coverage improves",
     "Seed diversity recommendations include avoid_settings_scale; do not expand settings variants",
     "Seed diversity recommendations point to seed quality improvement before broader integration",
@@ -126,7 +132,7 @@
   "source_report_status": {
     "blocking_issues": [],
     "malformed_lines": 0,
-    "path": "generation_two\\reports\\research_state_report.json",
+    "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\research_state_report.json",
     "reasons": [],
     "record_count": 1,
     "skipped_lines": 0,

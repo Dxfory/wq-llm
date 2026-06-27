@@ -1,0 +1,8 @@
+# Alpha Factory is manual-review only. No script in this subsystem may submit.
+auto_submit_allowed: false
+manual_review_only: true
+worldquant_api_allowed: false
+submit_alpha_allowed: false
+notes:
+  - Submit shortlist rows are inspection candidates only.
+  - Adjust thresholds against current Brain checks before manual action.

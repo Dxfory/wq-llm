@@ -1,0 +1,10 @@
+{
+  "schema_version": "p11_v1",
+  "mode": "development_no_simulation",
+  "allow_worldquant_api": false,
+  "allow_simulation_submit": false,
+  "allow_simulation_poll": false,
+  "allow_submit_alpha": false,
+  "requires_explicit_live_unlock": true,
+  "notes": "Default mode blocks real simulation while system is under construction."
+}

@@ -26,12 +26,17 @@ DEFAULTS = {
     "field_family_audit": ROOT / "generation_two" / "memory" / "field_family_classifier_audit.json",
     "settings_evidence": ROOT / "generation_two" / "memory" / "settings_variant_evidence.json",
     "correlation_proxy": ROOT / "generation_two" / "reports" / "correlation_proxy_report.json",
+    "quantml_adapter": ROOT / "generation_two" / "reports" / "quantml_template_adapter_report.json",
     "seed_diversity": ROOT / "generation_two" / "memory" / "seed_diversity_recommendations.jsonl",
+    "semantic_validation": ROOT / "generation_two" / "memory" / "semantic_alpha_validation_results.jsonl",
+    "new_candidate_pool": ROOT / "generation_two" / "memory" / "new_candidate_pool.jsonl",
+    "field_family_label_refresh": ROOT / "generation_two" / "memory" / "field_family_label_refresh.jsonl",
+    "headless_results": ROOT / "generation_two" / "memory" / "headless_simulation_results_normalized.jsonl",
     "report_out": ROOT / "generation_two" / "reports" / "research_state_report.json",
     "summary_out": ROOT / "generation_two" / "reports" / "research_state_summary.md",
 }
 
-JSON_INPUTS = {"pattern", "sa_report", "field_family_audit", "settings_evidence", "correlation_proxy"}
+JSON_INPUTS = {"pattern", "sa_report", "field_family_audit", "settings_evidence", "correlation_proxy", "quantml_adapter"}
 JSONL_INPUTS = {
     "elite_pool",
     "family_memory",
@@ -42,6 +47,10 @@ JSONL_INPUTS = {
     "settings_plan",
     "combo_candidates",
     "seed_diversity",
+    "semantic_validation",
+    "new_candidate_pool",
+    "field_family_label_refresh",
+    "headless_results",
 }
 
 
@@ -110,6 +119,8 @@ def build_research_state_report(
     jsonl_records: Dict[str, List[Dict[str, Any]]] = {}
     for name in sorted(JSON_INPUTS):
         payload, status = safe_read_json(paths[name])
+        if name == "quantml_adapter" and status.get("status") == "missing":
+            status = {**status, "status": "optional_missing", "optional": True}
         json_payloads[name] = payload
         input_status[name] = status
     for name in sorted(JSONL_INPUTS):
@@ -140,10 +151,15 @@ def build_research_state_report(
             json_payloads.get("correlation_proxy"),
             input_status.get("correlation_proxy", {}),
         ),
+        "quantml_adapter_summary": summarize_quantml_adapter(
+            json_payloads.get("quantml_adapter"),
+            input_status.get("quantml_adapter", {}),
+        ),
         "seed_diversity_recommendation_summary": summarize_seed_diversity_recommendations(
             jsonl_records.get("seed_diversity", []),
             input_status.get("seed_diversity", {}),
         ),
+        "phase1_sidecar_summary": summarize_phase1_sidecars(jsonl_records, input_status),
     }
     recommendations = build_recommendations(summaries=summaries, input_status=input_status)
     input_file_counts = summarize_input_file_counts(input_status)
@@ -291,6 +307,42 @@ def render_markdown_summary(report: Dict[str, Any]) -> str:
         lines.extend(f"- {field}" for field in seed_invalid_fields)
     else:
         lines.append("- None.")
+    phase1 = report.get("phase1_sidecar_summary") or {}
+    semantic = phase1.get("semantic_validation") or {}
+    candidate_pool = phase1.get("new_candidate_pool") or {}
+    label_refresh = phase1.get("field_family_label_refresh") or {}
+    headless = phase1.get("headless_import") or {}
+    lines.extend(["", "## Phase 1 Sidecar Evidence", ""])
+    lines.append(f"- evidence_status: {phase1.get('evidence_status') or 'unknown'}")
+    lines.append(f"- ready_for_generation_integration: {'yes' if phase1.get('ready_for_generation_integration') else 'no'}")
+    lines.append(f"- semantic_total: {semantic.get('total_candidates', 0)}")
+    lines.append(f"- semantic_pass: {semantic.get('pass_count', 0)}")
+    lines.append(f"- semantic_review: {semantic.get('review_count', 0)}")
+    lines.append(f"- semantic_blocked: {semantic.get('blocked_count', 0)}")
+    lines.append(f"- new_candidate_count: {candidate_pool.get('candidate_count', 0)}")
+    lines.append(f"- new_candidate_auto_flags: {candidate_pool.get('unsafe_auto_flag_count', 0)}")
+    lines.append(f"- field_refresh_changed: {label_refresh.get('changed_count', 0)}")
+    lines.append(f"- field_refresh_unknown_fields: {label_refresh.get('unknown_field_count', 0)}")
+    lines.append(f"- headless_total: {headless.get('total_results', 0)}")
+    lines.append(f"- headless_successful: {headless.get('successful_count', 0)}")
+    lines.append(f"- headless_rejected: {headless.get('rejected_count', 0)}")
+    lines.append(f"- headless_timeout: {headless.get('timeout_count', 0)}")
+    lines.append(f"- headless_unknown: {headless.get('unknown_count', 0)}")
+    lines.extend(["", "### Phase 1 Blocking Reasons", ""])
+    lines.extend(_markdown_bullets(phase1.get("blocking_reasons") or ["No Phase 1 sidecar blocker recorded."]))
+    quantml = report.get("quantml_adapter_summary") or {}
+    lines.extend(["", "## QuantML Template Adapter", ""])
+    lines.append(f"- adapter_status: {quantml.get('adapter_status') or 'unknown'}")
+    lines.append(f"- prototype_count: {quantml.get('prototype_count', 0)}")
+    lines.append(f"- external_field_count: {quantml.get('external_field_count', 0)}")
+    lines.append(f"- adapted_candidate_count: {quantml.get('adapted_candidate_count', 0)}")
+    lines.append(f"- high_priority_candidate_count: {quantml.get('high_priority_candidate_count', 0)}")
+    lines.append(f"- sidecar_only: {'yes' if quantml.get('sidecar_only') else 'no'}")
+    lines.append(f"- recommended_next_action: {quantml.get('recommended_next_action') or 'build_quantml_template_adapter'}")
+    lines.extend(["", "### QuantML Slot Candidate Distribution", ""])
+    lines.extend(_markdown_counter(quantml.get("slot_candidate_distribution")))
+    lines.extend(["", "### QuantML Top Candidates", ""])
+    lines.extend(_markdown_quantml_candidate_bullets(quantml.get("top_candidates")))
     lines.extend(["", "## What is working", ""])
     lines.extend(_markdown_bullets(_what_is_working(report)))
     lines.extend(["", "## What is weak", ""])
@@ -673,11 +725,168 @@ def summarize_seed_diversity_recommendations(
     }
 
 
+def summarize_quantml_adapter(payload: Any, status: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(payload, dict):
+        adapter_status = "missing" if status.get("status") in {"missing", "optional_missing"} else "empty"
+        return {
+            "adapter_status": adapter_status,
+            "prototype_count": 0,
+            "external_field_count": 0,
+            "field_mapping_candidate_count": 0,
+            "adapted_candidate_count": 0,
+            "high_priority_candidate_count": 0,
+            "sidecar_only": True,
+            "slot_candidate_distribution": {},
+            "candidate_template_distribution": {},
+            "top_candidates": [],
+            "recommended_next_action": "build_quantml_template_adapter",
+        }
+    return {
+        "adapter_status": status.get("status") or "unknown",
+        "adapter_version": payload.get("adapter_version"),
+        "source_project": payload.get("source_project"),
+        "prototype_count": int(_safe_float(payload.get("prototype_count")) or 0),
+        "external_field_count": int(_safe_float(payload.get("external_field_count")) or 0),
+        "field_mapping_candidate_count": int(_safe_float(payload.get("field_mapping_candidate_count")) or 0),
+        "adapted_candidate_count": int(_safe_float(payload.get("adapted_candidate_count")) or 0),
+        "high_priority_candidate_count": int(_safe_float(payload.get("high_priority_candidate_count")) or 0),
+        "sidecar_only": bool(payload.get("sidecar_only")),
+        "auto_submit_allowed": bool(payload.get("auto_submit_allowed")),
+        "auto_simulate_allowed": bool(payload.get("auto_simulate_allowed")),
+        "slot_candidate_distribution": _safe_mapping(payload.get("slot_candidate_distribution")),
+        "candidate_template_distribution": _safe_mapping(payload.get("candidate_template_distribution")),
+        "missing_slot_distribution": _safe_mapping(payload.get("missing_slot_distribution")),
+        "top_candidates": _safe_list(payload.get("top_candidates"))[:10],
+        "recommended_next_action": payload.get("next_step") or "manual_or_controlled_small_batch",
+        "risk_warnings": _string_list(payload.get("risk_warnings")),
+    }
+
+
+def summarize_phase1_sidecars(
+    records: Dict[str, List[Dict[str, Any]]],
+    input_status: Dict[str, Dict[str, Any]],
+) -> Dict[str, Any]:
+    semantic_records = records.get("semantic_validation", [])
+    candidate_records = records.get("new_candidate_pool", [])
+    refresh_records = records.get("field_family_label_refresh", [])
+    headless_records = records.get("headless_results", [])
+
+    semantic_statuses = _counter(record.get("status") for record in semantic_records)
+    semantic = {
+        "input_status": input_status.get("semantic_validation", {}).get("status") or "missing",
+        "total_candidates": len(semantic_records),
+        "pass_count": semantic_statuses.get("pass", 0),
+        "review_count": semantic_statuses.get("review", 0),
+        "blocked_count": semantic_statuses.get("blocked", 0),
+        "status_distribution": semantic_statuses,
+        "top_block_reasons": _top_counter(
+            reason
+            for record in semantic_records
+            if record.get("status") == "blocked"
+            for reason in _string_list(record.get("reasons"))
+        ),
+        "top_review_warnings": _top_counter(
+            warning
+            for record in semantic_records
+            if record.get("status") == "review"
+            for warning in _string_list(record.get("warnings"))
+        ),
+        "unsafe_auto_flag_count": _unsafe_auto_flag_count(semantic_records),
+    }
+
+    candidate_pool = {
+        "input_status": input_status.get("new_candidate_pool", {}).get("status") or "missing",
+        "candidate_count": len(candidate_records),
+        "field_family_distribution": _counter(record.get("field_family") for record in candidate_records),
+        "variant_type_distribution": _counter(record.get("variant_type") for record in candidate_records),
+        "semantic_status_distribution": _counter(record.get("semantic_status") for record in candidate_records),
+        "candidate_pool_status_distribution": _counter(record.get("candidate_pool_status") for record in candidate_records),
+        "simulation_mode_distribution": _counter(record.get("simulation_mode") for record in candidate_records),
+        "manual_review_required_count": sum(1 for record in candidate_records if bool(record.get("manual_review_required"))),
+        "unsafe_auto_flag_count": _unsafe_auto_flag_count(candidate_records),
+    }
+
+    unknown_fields = _dedupe_sorted(
+        field
+        for record in refresh_records
+        for field in _string_list(record.get("unknown_fields"))
+    )
+    label_refresh = {
+        "input_status": input_status.get("field_family_label_refresh", {}).get("status") or "missing",
+        "record_count": len(refresh_records),
+        "changed_count": sum(1 for record in refresh_records if bool(record.get("field_family_changed"))),
+        "review_count": sum(1 for record in refresh_records if _safe_list(record.get("review_reasons"))),
+        "unknown_field_count": len(unknown_fields),
+        "unknown_fields": unknown_fields,
+        "canonical_field_family_distribution": _counter(record.get("canonical_field_family") for record in refresh_records),
+        "unsafe_auto_flag_count": _unsafe_auto_flag_count(refresh_records),
+    }
+
+    normalized_statuses = _counter(record.get("normalized_status") for record in headless_records)
+    simulation_statuses = _counter(record.get("simulation_status") for record in headless_records)
+    success_statuses = {"success", "successful", "warning_only", "pending_correlation"}
+    rejected_statuses = {
+        "rejected",
+        "failed",
+        "fastexpr_error",
+        "syntax_error",
+        "is_period_mismatch",
+        "metric_fail",
+        "critical_check_fail",
+        "api_error",
+        "unknown",
+    }
+    headless = {
+        "input_status": input_status.get("headless_results", {}).get("status") or "missing",
+        "total_results": len(headless_records),
+        "successful_count": sum(normalized_statuses.get(status, 0) for status in success_statuses),
+        "rejected_count": sum(normalized_statuses.get(status, 0) for status in rejected_statuses),
+        "timeout_count": normalized_statuses.get("timeout", 0),
+        "unknown_count": normalized_statuses.get("unknown", 0),
+        "normalized_status_distribution": normalized_statuses,
+        "simulation_status_distribution": simulation_statuses,
+        "field_family_distribution": _counter(_field_family_from_headless_record(record) for record in headless_records),
+    }
+
+    blocking_reasons: List[str] = []
+    if semantic["blocked_count"]:
+        blocking_reasons.append(f"semantic validator blocked {semantic['blocked_count']} candidate(s)")
+    if semantic["review_count"] > semantic["pass_count"]:
+        blocking_reasons.append("semantic validation has more review candidates than pass candidates")
+    if candidate_pool["candidate_count"] < 10:
+        blocking_reasons.append("new candidate pool is below the first controlled-integration minimum of 10")
+    if candidate_pool["unsafe_auto_flag_count"] or semantic["unsafe_auto_flag_count"] or label_refresh["unsafe_auto_flag_count"]:
+        blocking_reasons.append("one or more Phase 1 sidecar records has unsafe auto submission/simulation flags")
+    if label_refresh["unknown_field_count"]:
+        blocking_reasons.append("field family label refresh still has unknown fields")
+    if headless["total_results"] and not headless["successful_count"]:
+        blocking_reasons.append("headless import contains no successful normalized results")
+
+    required_names = {"semantic_validation", "new_candidate_pool", "field_family_label_refresh", "headless_results"}
+    missing_required = [
+        name
+        for name in sorted(required_names)
+        if input_status.get(name, {}).get("status") in {"missing", "empty", "malformed"}
+    ]
+    if missing_required:
+        blocking_reasons.append(f"missing or unusable Phase 1 sidecar input(s): {', '.join(missing_required)}")
+
+    return {
+        "evidence_status": "ok" if not missing_required else "partial",
+        "semantic_validation": semantic,
+        "new_candidate_pool": candidate_pool,
+        "field_family_label_refresh": label_refresh,
+        "headless_import": headless,
+        "ready_for_generation_integration": not blocking_reasons,
+        "blocking_reasons": _dedupe_sorted(blocking_reasons),
+    }
+
+
 def summarize_input_files_read(input_status: Dict[str, Dict[str, Any]]) -> List[str]:
     return [
         str(status["path"])
         for _, status in sorted(input_status.items())
-        if status.get("status") in {"ok", "empty"}
+        if status.get("status") in {"ok", "empty", "optional_missing"}
     ]
 
 
@@ -685,9 +894,10 @@ def summarize_input_file_counts(input_status: Dict[str, Dict[str, Any]]) -> Dict
     status_counts = _counter(status.get("status") for status in input_status.values())
     return {
         "total_inputs": len(input_status),
-        "read_inputs": status_counts.get("ok", 0) + status_counts.get("empty", 0),
+        "read_inputs": status_counts.get("ok", 0) + status_counts.get("empty", 0) + status_counts.get("optional_missing", 0),
         "ok_inputs": status_counts.get("ok", 0),
         "missing_inputs": status_counts.get("missing", 0),
+        "optional_missing_inputs": status_counts.get("optional_missing", 0),
         "empty_inputs": status_counts.get("empty", 0),
         "malformed_inputs": status_counts.get("malformed", 0),
         "malformed_lines": sum(int(status.get("malformed_lines") or 0) for status in input_status.values()),
@@ -708,7 +918,12 @@ def summarize_key_metrics(summaries: Dict[str, Dict[str, Any]]) -> Dict[str, Any
     audit = summaries.get("field_family_audit_summary") or {}
     settings_evidence = summaries.get("settings_variant_evidence_summary") or {}
     correlation = summaries.get("correlation_proxy_summary") or {}
+    quantml = summaries.get("quantml_adapter_summary") or {}
     seed_diversity = summaries.get("seed_diversity_recommendation_summary") or {}
+    phase1 = summaries.get("phase1_sidecar_summary") or {}
+    semantic = phase1.get("semantic_validation") or {}
+    candidate_pool = phase1.get("new_candidate_pool") or {}
+    headless = phase1.get("headless_import") or {}
     return {
         "elite_seed_count": int(elite.get("seed_count") or 0),
         "family_count": int(family.get("family_count") or 0),
@@ -735,11 +950,24 @@ def summarize_key_metrics(summaries: Dict[str, Dict[str, Any]]) -> Dict[str, Any
         "correlation_near_duplicate_count": int(correlation.get("near_duplicate_count") or 0),
         "correlation_diversity_verdict": correlation.get("diversity_verdict"),
         "correlation_recommended_next_action": correlation.get("recommended_next_action"),
+        "quantml_adapter_status": quantml.get("adapter_status"),
+        "quantml_prototype_count": int(quantml.get("prototype_count") or 0),
+        "quantml_external_field_count": int(quantml.get("external_field_count") or 0),
+        "quantml_adapted_candidate_count": int(quantml.get("adapted_candidate_count") or 0),
+        "quantml_high_priority_candidate_count": int(quantml.get("high_priority_candidate_count") or 0),
         "seed_diversity_total_recommendations": int(seed_diversity.get("total_recommendations") or 0),
         "seed_diversity_keep_core_seed_count": int(seed_diversity.get("keep_core_seed_count") or 0),
         "seed_diversity_mutate_light_count": int(seed_diversity.get("mutate_light_count") or 0),
         "seed_diversity_avoid_settings_scale_count": int(seed_diversity.get("avoid_settings_scale_count") or 0),
         "seed_diversity_reject_invalid_field_count": int(seed_diversity.get("reject_invalid_field_count") or 0),
+        "phase1_semantic_pass_count": int(semantic.get("pass_count") or 0),
+        "phase1_semantic_review_count": int(semantic.get("review_count") or 0),
+        "phase1_semantic_blocked_count": int(semantic.get("blocked_count") or 0),
+        "phase1_new_candidate_count": int(candidate_pool.get("candidate_count") or 0),
+        "phase1_headless_successful_count": int(headless.get("successful_count") or 0),
+        "phase1_headless_rejected_count": int(headless.get("rejected_count") or 0),
+        "phase1_headless_timeout_count": int(headless.get("timeout_count") or 0),
+        "phase1_headless_unknown_count": int(headless.get("unknown_count") or 0),
     }
 
 
@@ -900,6 +1128,7 @@ def _generation_policy_hints(
     settings_evidence = summaries.get("settings_variant_evidence_summary") or {}
     correlation = summaries.get("correlation_proxy_summary") or {}
     seed_diversity = summaries.get("seed_diversity_recommendation_summary") or {}
+    phase1 = summaries.get("phase1_sidecar_summary") or {}
     reasons: List[str] = []
 
     avg_quality = _safe_float(quality.get("average_quality_score"))
@@ -929,6 +1158,7 @@ def _generation_policy_hints(
     keep_core_seed_count = int(_safe_float(seed_diversity.get("keep_core_seed_count")) or 0)
     mutate_light_count = int(_safe_float(seed_diversity.get("mutate_light_count")) or 0)
     avoid_settings_scale_count = int(_safe_float(seed_diversity.get("avoid_settings_scale_count")) or 0)
+    phase1_blocking_reasons = _string_list(phase1.get("blocking_reasons"))
 
     delay = False
     mutation_share = 0.08
@@ -994,6 +1224,12 @@ def _generation_policy_hints(
             reasons.append("field family audit still has remaining unknowns; keep a mild warning and rerun Step 11")
         else:
             reasons.append("field family audit found no remaining unknown-family records; rerun Step 11")
+    if phase1_blocking_reasons:
+        delay = True
+        mutation_share = min(mutation_share, 0.03)
+        ab_hybrid_share = min(ab_hybrid_share, 0.01)
+        for reason in phase1_blocking_reasons:
+            reasons.append(f"Phase 1 sidecar evidence is not ready for integration: {reason}")
     if not delay and elite_count >= 10 and avg_quality is not None and avg_quality >= 0.45 and severe_ratio < 0.2:
         reasons.append("major sidecars are present and risk appears manageable; prepare Memory-Aware Generation Policy v1")
 
@@ -1019,6 +1255,7 @@ def _recommendation_blocking_issues(
     feedback = summaries["failure_feedback_summary"]
     quality = summaries["ra_quality_summary"]
     sa = summaries["sa_readiness_summary"]
+    phase1 = summaries.get("phase1_sidecar_summary") or {}
     feedback_count = _safe_float(feedback.get("feedback_count")) or 0.0
     severe_count = _safe_float(feedback.get("severe_labels_count")) or 0.0
     total_scored = _safe_float(quality.get("total_scored")) or 0.0
@@ -1029,6 +1266,8 @@ def _recommendation_blocking_issues(
         issues.append("reject ratio is high; refine safety and quality gates before integration")
     if sa.get("readiness_status") == "not_ready":
         issues.append("SA readiness is not_ready; do not construct SuperAlpha")
+    if phase1.get("blocking_reasons"):
+        issues.append("Phase 1 sidecar evidence is not ready for generation integration")
     if generation_policy_hints.get("delay_generation_integration"):
         issues.append("generation integration should remain delayed")
     return issues
@@ -1047,6 +1286,7 @@ def _recommendation_risk_warnings(
     settings_evidence = summaries.get("settings_variant_evidence_summary") or {}
     correlation = summaries.get("correlation_proxy_summary") or {}
     seed_diversity = summaries.get("seed_diversity_recommendation_summary") or {}
+    phase1 = summaries.get("phase1_sidecar_summary") or {}
     invalid_fields = _dedupe_sorted(
         _invalid_field_names(settings_evidence)
         + _string_list(correlation.get("invalid_fields"))
@@ -1079,6 +1319,8 @@ def _recommendation_risk_warnings(
         warnings.append("Seed diversity recommendations point to seed quality improvement before broader integration")
     if correlation.get("diversity_verdict") == "diverse_enough_for_analysis":
         warnings.append("Structural duplication is not the primary blocker in the current seed pool")
+    for reason in _string_list(phase1.get("blocking_reasons")):
+        warnings.append(f"Phase 1 sidecar caution: {reason}")
     warnings.extend(_string_list(correlation.get("risk_warnings")))
     if invalid_fields:
         warnings.append(f"Exclude invalid fields from future candidate generation and settings variants: {', '.join(invalid_fields)}")
@@ -1133,6 +1375,9 @@ def _recommended_next_actions(
         actions.append("Run Seed Quality Improvement Planner before Step 12 or broader generation integration.")
     if correlation.get("diversity_verdict") == "diverse_enough_for_analysis":
         actions.append("Treat structural duplication as secondary; focus on seed quality improvement.")
+    phase1 = summaries.get("phase1_sidecar_summary") or {}
+    if phase1.get("blocking_reasons"):
+        actions.append("Keep Phase 1 outputs sidecar-only; improve semantic pass rate, candidate volume, and headless outcomes before generation integration.")
     if not actions:
         actions.append("Continue collecting sidecar evidence before generation integration.")
     return _dedupe_sorted(actions)
@@ -1142,8 +1387,12 @@ def write_json(path: str | Path, payload: Dict[str, Any]) -> Path:
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_name(out_path.name + ".tmp")
-    tmp_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    os.replace(tmp_path, out_path)
+    text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    try:
+        tmp_path.write_text(text, encoding="utf-8")
+        os.replace(tmp_path, out_path)
+    except PermissionError:
+        out_path.write_text(text, encoding="utf-8")
     return out_path
 
 
@@ -1151,8 +1400,11 @@ def write_text(path: str | Path, text: str) -> Path:
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_name(out_path.name + ".tmp")
-    tmp_path.write_text(text, encoding="utf-8", newline="\n")
-    os.replace(tmp_path, out_path)
+    try:
+        tmp_path.write_text(text, encoding="utf-8", newline="\n")
+        os.replace(tmp_path, out_path)
+    except PermissionError:
+        out_path.write_text(text, encoding="utf-8", newline="\n")
     return out_path
 
 
@@ -1171,7 +1423,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--field-family-audit", default=str(DEFAULTS["field_family_audit"]))
     parser.add_argument("--settings-evidence", default=str(DEFAULTS["settings_evidence"]))
     parser.add_argument("--correlation-proxy", default=str(DEFAULTS["correlation_proxy"]))
+    parser.add_argument("--quantml-adapter", default=str(DEFAULTS["quantml_adapter"]))
     parser.add_argument("--seed-diversity", default=str(DEFAULTS["seed_diversity"]))
+    parser.add_argument("--semantic-validation", default=str(DEFAULTS["semantic_validation"]))
+    parser.add_argument("--new-candidate-pool", default=str(DEFAULTS["new_candidate_pool"]))
+    parser.add_argument("--field-family-label-refresh", default=str(DEFAULTS["field_family_label_refresh"]))
+    parser.add_argument("--headless-results", default=str(DEFAULTS["headless_results"]))
     parser.add_argument("--report-out", default=str(DEFAULTS["report_out"]))
     parser.add_argument("--summary-out", default=str(DEFAULTS["summary_out"]))
     parser.add_argument("--seed", type=int, default=None)
@@ -1191,7 +1448,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "field_family_audit": args.field_family_audit,
         "settings_evidence": args.settings_evidence,
         "correlation_proxy": args.correlation_proxy,
+        "quantml_adapter": args.quantml_adapter,
         "seed_diversity": args.seed_diversity,
+        "semantic_validation": args.semantic_validation,
+        "new_candidate_pool": args.new_candidate_pool,
+        "field_family_label_refresh": args.field_family_label_refresh,
+        "headless_results": args.headless_results,
     }
     report = build_research_state_report(paths=paths, seed=args.seed)
     write_json(args.report_out, report)
@@ -1342,6 +1604,20 @@ def _family_record(record: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _unsafe_auto_flag_count(records: Sequence[Dict[str, Any]]) -> int:
+    return sum(1 for record in records if bool(record.get("auto_submit_allowed")) or bool(record.get("auto_simulate_allowed")))
+
+
+def _field_family_from_headless_record(record: Dict[str, Any]) -> Optional[str]:
+    family = record.get("field_family")
+    if family:
+        return str(family)
+    raw_payload = record.get("raw_payload")
+    if isinstance(raw_payload, dict) and raw_payload.get("field_family"):
+        return str(raw_payload["field_family"])
+    return None
+
+
 def _markdown_bullets(items: Sequence[str]) -> List[str]:
     if not items:
         return ["- None identified."]
@@ -1470,6 +1746,22 @@ def _markdown_seed_candidate_bullets(items: Any) -> List[str]:
         quality = item.get("quality_score")
         sharpe = item.get("sharpe")
         lines.append(f"- {alpha_id}: {recommendation}, quality_score={quality}, sharpe={sharpe}")
+    return lines or ["- None."]
+
+
+def _markdown_quantml_candidate_bullets(items: Any) -> List[str]:
+    candidates = _safe_list(items)
+    if not candidates:
+        return ["- None."]
+    lines = []
+    for item in candidates:
+        if not isinstance(item, dict):
+            continue
+        candidate_id = item.get("candidate_id") or "unknown"
+        score = item.get("priority_score")
+        template = item.get("source_template_id") or "unknown"
+        expression = item.get("adapted_expression") or ""
+        lines.append(f"- {candidate_id}: template={template}, priority_score={score}, expression={expression}")
     return lines or ["- None."]
 
 

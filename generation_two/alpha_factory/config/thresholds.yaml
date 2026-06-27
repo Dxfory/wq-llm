@@ -1,0 +1,15 @@
+validated_pool:
+  min_promising_sharpe: 0.4
+  strong_sharpe: 1.0
+  max_promising_turnover: 2.0
+  high_turnover: 0.7
+  weak_fitness: 0.4
+submit_shortlist:
+  min_sharpe: 1.58
+  min_fitness: 1.0
+  min_returns: 0.05
+  max_turnover: 0.7
+  max_drawdown: 0.2
+  manual_review_only: true
+  auto_submit_allowed: false
+  note: User should adjust min_sharpe and other limits based on current Brain checks.

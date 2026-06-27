@@ -26,7 +26,7 @@ class FakeSession:
         }
         self.alpha_get_count = 0
 
-    def get(self, url):
+    def get(self, url, **kwargs):
         if "/alphas/" in url:
             self.alpha_get_count += 1
             return FakeResponse(200, self.alpha_payload)
@@ -57,6 +57,21 @@ class RecordingValidator:
 class FakeTemplateGenerator:
     def __init__(self, validator):
         self.template_validator = validator
+
+
+class ReauthTemplateGenerator(FakeTemplateGenerator):
+    def __init__(self, validator):
+        super().__init__(validator)
+        self.auth_count = 0
+        self.responses = []
+
+    def setup_auth(self):
+        self.auth_count += 1
+
+    def make_api_request(self, method, url, **kwargs):
+        if self.responses:
+            return self.responses.pop(0)
+        return FakeResponse(200, {"progress": 0.2})
 
 
 @pytest.fixture(autouse=True)
@@ -147,10 +162,11 @@ def test_stale_progress_timeout_releases_without_refeed(monkeypatch):
         max_wait_time=1000,
     )
 
-    assert result.error_message == "simulation_stale_timeout"
-    assert result.error_classification == "simulation_stale_timeout"
+    assert result.error_classification == "simulation_runtime_timeout"
+    assert "simulation_runtime_timeout" in result.error_message
+    assert result.simulation_url == "https://example.test/sim/3"
     assert validator.learned == []
-    assert get_runtime_generation_stats().snapshot()["simulation_stale_timeout"] == 1
+    assert get_runtime_generation_stats().snapshot()["simulation_stale_timeout"] == 0
 
 
 def test_simulation_timeout_does_not_call_template_validator(monkeypatch):
@@ -170,9 +186,63 @@ def test_simulation_timeout_does_not_call_template_validator(monkeypatch):
         max_wait_time=2,
     )
 
-    assert result.error_message == "simulation_runtime_timeout"
+    assert "simulation_runtime_timeout" in result.error_message
     assert result.error_classification == "simulation_runtime_timeout"
+    assert result.simulation_url == "https://example.test/sim/4"
     assert validator.learned == []
+
+
+def test_progress_only_stale_does_not_hard_fail_before_max_runtime(monkeypatch):
+    clock = FakeClock()
+    monkeypatch.setattr(simulator_module.time, "time", clock.time)
+    monkeypatch.setattr(simulator_module.time, "sleep", clock.sleep)
+
+    session = FakeSession([{"progress": 0.2}, {"progress": 0.2}, {"status": "COMPLETE", "alpha": "alpha_ok"}])
+    tester = make_tester(session)
+    tester.poll_interval = 400
+    tester.sim_stale_progress_seconds = 300
+
+    result = tester.monitor_simulation(
+        "https://example.test/sim/stale-warning",
+        "ts_rank(close, 20)",
+        "USA",
+        SimulationSettings(),
+        max_wait_time=1200,
+    )
+
+    assert result.success is True
+    assert result.alpha_id == "alpha_ok"
+    assert result.simulation_url == "https://example.test/sim/stale-warning"
+    assert get_runtime_generation_stats().snapshot()["simulation_stale_timeout"] == 0
+
+
+def test_401_reauth_with_template_generator_retries(monkeypatch):
+    clock = FakeClock()
+    monkeypatch.setattr(simulator_module.time, "time", clock.time)
+    monkeypatch.setattr(simulator_module.time, "sleep", clock.sleep)
+
+    validator = RecordingValidator()
+    generator = ReauthTemplateGenerator(validator)
+    generator.responses = [
+        FakeResponse(401, {"message": "expired"}),
+        FakeResponse(200, {"status": "COMPLETE", "alpha": "alpha_after_auth"}),
+        FakeResponse(200, {"is": {"sharpe": 1.0, "fitness": 0.8, "turnover": 0.3}, "correlations": {}}),
+    ]
+    tester = SimulatorTester(session=FakeSession([]), region_configs={}, template_generator=generator)
+    tester.poll_interval = 0
+
+    result = tester.monitor_simulation(
+        "https://example.test/sim/auth",
+        "ts_rank(close, 20)",
+        "USA",
+        SimulationSettings(),
+        max_wait_time=30,
+    )
+
+    assert generator.auth_count == 1
+    assert result.success is True
+    assert result.alpha_id == "alpha_after_auth"
+    assert result.simulation_url == "https://example.test/sim/auth"
 
 
 def test_no_alpha_id_response_is_missing_alpha_not_syntax_error(monkeypatch):
@@ -219,7 +289,8 @@ def test_real_fastexpr_compile_error_may_call_refeed(monkeypatch):
     )
 
     assert result.error_classification == "simulation_compile_error"
-    assert validator.learned == [("bad_expr(", "FASTEXPR syntax error: unexpected character ','")]
+    assert validator.learned[0][0] == "bad_expr("
+    assert validator.learned[0][1].startswith("FASTEXPR syntax error: unexpected character ','")
     assert get_runtime_generation_stats().snapshot()["simulation_compile_error_refeed"] == 1
 
 

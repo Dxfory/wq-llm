@@ -1,0 +1,17 @@
+allowed_fields:
+  - anl10_cpsnormal_increase_fy1
+  - mdl140_qes_sinc_comp
+  - mdl140_qes_sinc_neut
+field_families:
+  analyst_normal_forecast:
+    - anl10_cpsnormal_increase_fy1
+  model_qes_score:
+    - mdl140_qes_sinc_comp
+    - mdl140_qes_sinc_neut
+black_box_markers:
+  - model
+  - mdl
+  - qes
+  - sinc
+  - score
+  - predict

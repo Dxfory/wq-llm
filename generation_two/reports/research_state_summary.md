@@ -14,17 +14,22 @@
 - family_memory: ok, records=13
 - feedback: ok, records=615
 - field_family_audit: ok, records=1
+- field_family_label_refresh: ok, records=4
+- headless_results: ok, records=10
+- new_candidate_pool: ok, records=4
 - pattern: ok, records=1
 - quality: ok, records=202
+- quantml_adapter: ok, records=1
 - sa_report: ok, records=1
 - seed_diversity: ok, records=13
+- semantic_validation: ok, records=20
 - settings_evidence: ok, records=1
 - settings_plan: ok, records=148
 
 ## Input file counts
 
-- total_inputs: 14
-- read_inputs: 14
+- total_inputs: 19
+- read_inputs: 19
 - missing_inputs: 0
 - empty_inputs: 0
 - malformed_inputs: 0
@@ -129,6 +134,65 @@
 
 - fnd44_cashflow_accruals
 
+## Phase 1 Sidecar Evidence
+
+- evidence_status: ok
+- ready_for_generation_integration: no
+- semantic_total: 20
+- semantic_pass: 4
+- semantic_review: 12
+- semantic_blocked: 4
+- new_candidate_count: 4
+- new_candidate_auto_flags: 0
+- field_refresh_changed: 0
+- field_refresh_unknown_fields: 0
+- headless_total: 10
+- headless_successful: 0
+- headless_rejected: 6
+- headless_timeout: 4
+- headless_unknown: 6
+
+### Phase 1 Blocking Reasons
+
+- headless import contains no successful normalized results
+- new candidate pool is below the first controlled-integration minimum of 10
+- semantic validation has more review candidates than pass candidates
+- semantic validator blocked 4 candidate(s)
+
+## QuantML Template Adapter
+
+- adapter_status: ok
+- prototype_count: 6
+- external_field_count: 4367
+- adapted_candidate_count: 60
+- high_priority_candidate_count: 50
+- sidecar_only: yes
+- recommended_next_action: Manually or controlled-run a small 20-50 candidate batch, then feed results back into quality, policy, and field promotion memory.
+
+### QuantML Slot Candidate Distribution
+
+- ANALYST_EPS_FIELD: 20
+- ASSETS_FIELD: 20
+- EQUITY_FIELD: 20
+- FCF_FIELD: 20
+- PRICE_CLOSE_FIELD: 1
+- PRICE_OPEN_FIELD: 1
+- PROFIT_FIELD: 20
+- SALES_FIELD: 20
+
+### QuantML Top Candidates
+
+- quantml_high_win_A_adapted_0001: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(operating_income / equity, 126))
+- quantml_high_win_A_adapted_0002: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(earnings_per_share_estimate_count / book_value_per_share_min_guidance_qtr, 126))
+- quantml_high_win_A_adapted_0003: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(earnings_certainty_rank_derivative / book_value_per_share_2, 126))
+- quantml_high_win_A_adapted_0004: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(cashflow_efficiency_rank_derivative / book_value_per_share_reported_value, 126))
+- quantml_high_win_A_adapted_0005: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(earnings_per_share_average / max_shareholders_equity_guidance, 126))
+- quantml_high_win_A_adapted_0006: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(earnings_per_share_median_value / tangible_book_value_per_share_max_guidance, 126))
+- quantml_high_win_A_adapted_0007: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(earnings_per_share_maximum / max_tangible_book_value_per_share_guidance, 126))
+- quantml_high_win_A_adapted_0008: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(cashflow_per_share_max_guidance_quarterly / min_tangible_book_value_per_share_guidance_2, 126))
+- quantml_high_win_A_adapted_0009: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(earnings_per_share_minimum / shareholders_equity_max_guidance, 126))
+- quantml_high_win_A_adapted_0010: template=quantml_high_win_A, priority_score=84.0, expression=rank(ts_rank(cashflow_per_share_min_guidance_quarterly / min_shareholders_equity_guidance, 126))
+
 ## What is working
 
 - Elite seed pool has 13 sidecar seed records.
@@ -198,6 +262,7 @@
 - Do not proceed to Step 12; no keep_core_seed candidates were confirmed by seed diversity recommendations.
 - Do not scale settings variants; retain only observe_or_light_mutation evidence from the best variant.
 - Keep A-B hybrids as planned-only records until a safe resolver is explicitly implemented.
+- Keep Phase 1 outputs sidecar-only; improve semantic pass rate, candidate volume, and headless outcomes before generation integration.
 - Keep SuperAlpha preparation analysis-only until correlation and robustness evidence improves.
 - Keep generation integration delayed; address blocking quality and safety issues first.
 - Prioritize correlation proxy / seed quality improvement before another settings-variant scale-up.
@@ -211,6 +276,7 @@
 - Do not proceed to Step 12; no keep_core_seed candidates were confirmed by seed diversity recommendations.
 - Do not scale settings variants; retain only observe_or_light_mutation evidence from the best variant.
 - Keep A-B hybrids as planned-only records until a safe resolver is explicitly implemented.
+- Keep Phase 1 outputs sidecar-only; improve semantic pass rate, candidate volume, and headless outcomes before generation integration.
 - Keep SuperAlpha preparation analysis-only until correlation and robustness evidence improves.
 - Keep generation integration delayed; address blocking quality and safety issues first.
 - Prioritize correlation proxy / seed quality improvement before another settings-variant scale-up.

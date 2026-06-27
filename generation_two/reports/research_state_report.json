@@ -64,6 +64,7 @@
     }
   },
   "blocking_issues": [
+    "Phase 1 sidecar evidence is not ready for generation integration",
     "generation integration should remain delayed"
   ],
   "combo_candidate_summary": {
@@ -707,6 +708,10 @@
     "increase_operators": [],
     "reasons": [
       "A-B hybrids are planned_only with null resolved expressions; keep them as planning only",
+      "Phase 1 sidecar evidence is not ready for integration: headless import contains no successful normalized results",
+      "Phase 1 sidecar evidence is not ready for integration: new candidate pool is below the first controlled-integration minimum of 10",
+      "Phase 1 sidecar evidence is not ready for integration: semantic validation has more review candidates than pass candidates",
+      "Phase 1 sidecar evidence is not ready for integration: semantic validator blocked 4 candidate(s)",
       "average risk score is high",
       "correlation proxy found zero keep_core_seed recommendations; do not recommend Step 12",
       "correlation proxy says structural duplication is not the primary blocker",
@@ -725,7 +730,7 @@
       "unknown"
     ],
     "reduce_operators": [],
-    "suggested_ab_hybrid_share": 0.02,
+    "suggested_ab_hybrid_share": 0.01,
     "suggested_heavy_operator_cap": 0.05,
     "suggested_mutation_share": 0.03,
     "unknown_family_blocking_severity": "mild_warning"
@@ -735,126 +740,167 @@
     "malformed_inputs": 0,
     "malformed_lines": 0,
     "missing_inputs": 0,
-    "ok_inputs": 14,
-    "read_inputs": 14,
+    "ok_inputs": 19,
+    "optional_missing_inputs": 0,
+    "read_inputs": 19,
     "skipped_lines": 0,
-    "total_inputs": 14
+    "total_inputs": 19
   },
   "input_file_status": {
     "ab_hybrids": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\ab_hybrid_candidates.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\ab_hybrid_candidates.jsonl",
       "record_count": 76,
       "skipped_lines": 0,
       "status": "ok"
     },
     "ab_pairs": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\ab_pair_plan.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\ab_pair_plan.jsonl",
       "record_count": 19,
       "skipped_lines": 0,
       "status": "ok"
     },
     "combo_candidates": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\combo_candidates.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\combo_candidates.jsonl",
       "record_count": 17,
       "skipped_lines": 0,
       "status": "ok"
     },
     "correlation_proxy": {
       "malformed_lines": 0,
-      "path": "generation_two\\reports\\correlation_proxy_report.json",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\correlation_proxy_report.json",
       "record_count": 1,
       "skipped_lines": 0,
       "status": "ok"
     },
     "elite_pool": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\elite_seed_pool.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\elite_seed_pool.jsonl",
       "record_count": 13,
       "skipped_lines": 0,
       "status": "ok"
     },
     "family_memory": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\family_memory.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\family_memory.jsonl",
       "record_count": 13,
       "skipped_lines": 0,
       "status": "ok"
     },
     "feedback": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\failure_feedback.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\failure_feedback.jsonl",
       "record_count": 615,
       "skipped_lines": 0,
       "status": "ok"
     },
     "field_family_audit": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\field_family_classifier_audit.json",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\field_family_classifier_audit.json",
       "record_count": 1,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "field_family_label_refresh": {
+      "malformed_lines": 0,
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\field_family_label_refresh.jsonl",
+      "record_count": 4,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "headless_results": {
+      "malformed_lines": 0,
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\headless_simulation_results_normalized.jsonl",
+      "record_count": 10,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "new_candidate_pool": {
+      "malformed_lines": 0,
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\new_candidate_pool.jsonl",
+      "record_count": 4,
       "skipped_lines": 0,
       "status": "ok"
     },
     "pattern": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\pattern_diagnosis_latest.json",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\pattern_diagnosis_latest.json",
       "record_count": 1,
       "skipped_lines": 0,
       "status": "ok"
     },
     "quality": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\ra_quality_scores.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\ra_quality_scores.jsonl",
       "record_count": 202,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "quantml_adapter": {
+      "malformed_lines": 0,
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\quantml_template_adapter_report.json",
+      "record_count": 1,
       "skipped_lines": 0,
       "status": "ok"
     },
     "sa_report": {
       "malformed_lines": 0,
-      "path": "generation_two\\reports\\sa_readiness_report.json",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\sa_readiness_report.json",
       "record_count": 1,
       "skipped_lines": 0,
       "status": "ok"
     },
     "seed_diversity": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\seed_diversity_recommendations.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\seed_diversity_recommendations.jsonl",
       "record_count": 13,
+      "skipped_lines": 0,
+      "status": "ok"
+    },
+    "semantic_validation": {
+      "malformed_lines": 0,
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\semantic_alpha_validation_results.jsonl",
+      "record_count": 20,
       "skipped_lines": 0,
       "status": "ok"
     },
     "settings_evidence": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\settings_variant_evidence.json",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\settings_variant_evidence.json",
       "record_count": 1,
       "skipped_lines": 0,
       "status": "ok"
     },
     "settings_plan": {
       "malformed_lines": 0,
-      "path": "generation_two\\memory\\settings_evolution_plan.jsonl",
+      "path": "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\settings_evolution_plan.jsonl",
       "record_count": 148,
       "skipped_lines": 0,
       "status": "ok"
     }
   },
   "input_files_read": [
-    "generation_two\\memory\\ab_hybrid_candidates.jsonl",
-    "generation_two\\memory\\ab_pair_plan.jsonl",
-    "generation_two\\memory\\combo_candidates.jsonl",
-    "generation_two\\reports\\correlation_proxy_report.json",
-    "generation_two\\memory\\elite_seed_pool.jsonl",
-    "generation_two\\memory\\family_memory.jsonl",
-    "generation_two\\memory\\failure_feedback.jsonl",
-    "generation_two\\memory\\field_family_classifier_audit.json",
-    "generation_two\\memory\\pattern_diagnosis_latest.json",
-    "generation_two\\memory\\ra_quality_scores.jsonl",
-    "generation_two\\reports\\sa_readiness_report.json",
-    "generation_two\\memory\\seed_diversity_recommendations.jsonl",
-    "generation_two\\memory\\settings_variant_evidence.json",
-    "generation_two\\memory\\settings_evolution_plan.jsonl"
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\ab_hybrid_candidates.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\ab_pair_plan.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\combo_candidates.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\correlation_proxy_report.json",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\elite_seed_pool.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\family_memory.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\failure_feedback.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\field_family_classifier_audit.json",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\field_family_label_refresh.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\headless_simulation_results_normalized.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\new_candidate_pool.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\pattern_diagnosis_latest.json",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\ra_quality_scores.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\quantml_template_adapter_report.json",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\reports\\sa_readiness_report.json",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\seed_diversity_recommendations.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\semantic_alpha_validation_results.jsonl",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\settings_variant_evidence.json",
+    "C:\\Users\\acer\\Desktop\\WQ\\worldquant-miner-master\\generation_two\\memory\\settings_evolution_plan.jsonl"
   ],
   "key_summary_metrics": {
     "ab_hybrid_candidate_count": 76,
@@ -873,6 +919,19 @@
     "field_family_reclassified_count": 212,
     "field_family_remaining_unknown_count": 9,
     "field_family_unknown_risk_improved": true,
+    "phase1_headless_rejected_count": 6,
+    "phase1_headless_successful_count": 0,
+    "phase1_headless_timeout_count": 4,
+    "phase1_headless_unknown_count": 6,
+    "phase1_new_candidate_count": 4,
+    "phase1_semantic_blocked_count": 4,
+    "phase1_semantic_pass_count": 4,
+    "phase1_semantic_review_count": 12,
+    "quantml_adapted_candidate_count": 60,
+    "quantml_adapter_status": "ok",
+    "quantml_external_field_count": 4367,
+    "quantml_high_priority_candidate_count": 50,
+    "quantml_prototype_count": 6,
     "ra_quality_count": 202,
     "sa_readiness_status": "ready",
     "seed_diversity_avoid_settings_scale_count": 6,
@@ -892,6 +951,7 @@
     "Do not proceed to Step 12; no keep_core_seed candidates were confirmed by seed diversity recommendations.",
     "Do not scale settings variants; retain only observe_or_light_mutation evidence from the best variant.",
     "Keep A-B hybrids as planned-only records until a safe resolver is explicitly implemented.",
+    "Keep Phase 1 outputs sidecar-only; improve semantic pass rate, candidate volume, and headless outcomes before generation integration.",
     "Keep SuperAlpha preparation analysis-only until correlation and robustness evidence improves.",
     "Keep generation integration delayed; address blocking quality and safety issues first.",
     "Prioritize correlation proxy / seed quality improvement before another settings-variant scale-up.",
@@ -1487,6 +1547,216 @@
     ],
     "worst_sharpe": -2.42
   },
+  "phase1_sidecar_summary": {
+    "blocking_reasons": [
+      "headless import contains no successful normalized results",
+      "new candidate pool is below the first controlled-integration minimum of 10",
+      "semantic validation has more review candidates than pass candidates",
+      "semantic validator blocked 4 candidate(s)"
+    ],
+    "evidence_status": "ok",
+    "field_family_label_refresh": {
+      "canonical_field_family_distribution": {
+        "analyst_normal_forecast": 4
+      },
+      "changed_count": 0,
+      "input_status": "ok",
+      "record_count": 4,
+      "review_count": 0,
+      "unknown_field_count": 0,
+      "unknown_fields": [],
+      "unsafe_auto_flag_count": 0
+    },
+    "headless_import": {
+      "field_family_distribution": {
+        "analyst_normal_forecast": 10
+      },
+      "input_status": "ok",
+      "normalized_status_distribution": {
+        "timeout": 4,
+        "unknown": 6
+      },
+      "rejected_count": 6,
+      "simulation_status_distribution": {
+        "simulation_failed": 4,
+        "skipped_after_stop": 2,
+        "skipped_max_batch_size": 4
+      },
+      "successful_count": 0,
+      "timeout_count": 4,
+      "total_results": 10,
+      "unknown_count": 6
+    },
+    "new_candidate_pool": {
+      "candidate_count": 4,
+      "candidate_pool_status_distribution": {
+        "planned_only": 4
+      },
+      "field_family_distribution": {
+        "analyst_normal_forecast": 4
+      },
+      "input_status": "ok",
+      "manual_review_required_count": 4,
+      "semantic_status_distribution": {
+        "pass": 4
+      },
+      "simulation_mode_distribution": {
+        "not_queued": 4
+      },
+      "unsafe_auto_flag_count": 0,
+      "variant_type_distribution": {
+        "rank_wrapper": 1,
+        "short_smoothing": 1,
+        "ts_zscore_rank_alternative": 1,
+        "zscore_wrapper": 1
+      }
+    },
+    "ready_for_generation_integration": false,
+    "semantic_validation": {
+      "blocked_count": 4,
+      "input_status": "ok",
+      "pass_count": 4,
+      "review_count": 12,
+      "status_distribution": {
+        "blocked": 4,
+        "pass": 4,
+        "review": 12
+      },
+      "top_block_reasons": {
+        "boolean_gate_with_numeric_literal:and": 4,
+        "boolean_operator_used_as_numeric_signal:and": 4,
+        "numeric_wrapper_around_boolean_signal:rank": 1,
+        "numeric_wrapper_around_boolean_signal:ts_mean": 1,
+        "numeric_wrapper_around_boolean_signal:zscore": 1
+      },
+      "top_review_warnings": {
+        "model_qes_pure_signal_review_required": 12
+      },
+      "total_candidates": 20,
+      "unsafe_auto_flag_count": 0
+    }
+  },
+  "quantml_adapter_summary": {
+    "adapted_candidate_count": 60,
+    "adapter_status": "ok",
+    "adapter_version": "quantml_template_adapter_v1",
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "candidate_template_distribution": {
+      "quantml_high_win_A": 10,
+      "quantml_high_win_B": 10,
+      "quantml_high_win_C": 10,
+      "quantml_high_win_D": 10,
+      "quantml_high_win_E": 10,
+      "quantml_high_win_F": 10
+    },
+    "external_field_count": 4367,
+    "field_mapping_candidate_count": 122,
+    "high_priority_candidate_count": 50,
+    "missing_slot_distribution": {},
+    "prototype_count": 6,
+    "recommended_next_action": "Manually or controlled-run a small 20-50 candidate batch, then feed results back into quality, policy, and field promotion memory.",
+    "risk_warnings": [
+      "No automatic simulation or submission was performed.",
+      "External templates remain reference-derived and must be validated by local results before generation integration.",
+      "Full 4367-field expansion should be filtered by slot, family, coverage, alpha_count, and observed result evidence.",
+      "Do not enable Step4 generation consumption until explicit feature flags and flags-off tests exist."
+    ],
+    "sidecar_only": true,
+    "slot_candidate_distribution": {
+      "ANALYST_EPS_FIELD": 20,
+      "ASSETS_FIELD": 20,
+      "EQUITY_FIELD": 20,
+      "FCF_FIELD": 20,
+      "PRICE_CLOSE_FIELD": 1,
+      "PRICE_OPEN_FIELD": 1,
+      "PROFIT_FIELD": 20,
+      "SALES_FIELD": 20
+    },
+    "source_project": "QuantML-Research/wq-alpha-research",
+    "top_candidates": [
+      {
+        "adapted_expression": "rank(ts_rank(operating_income / equity, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0001",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(earnings_per_share_estimate_count / book_value_per_share_min_guidance_qtr, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0002",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(earnings_certainty_rank_derivative / book_value_per_share_2, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0003",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(cashflow_efficiency_rank_derivative / book_value_per_share_reported_value, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0004",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(earnings_per_share_average / max_shareholders_equity_guidance, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0005",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(earnings_per_share_median_value / tangible_book_value_per_share_max_guidance, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0006",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(earnings_per_share_maximum / max_tangible_book_value_per_share_guidance, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0007",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(cashflow_per_share_max_guidance_quarterly / min_tangible_book_value_per_share_guidance_2, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0008",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(earnings_per_share_minimum / shareholders_equity_max_guidance, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0009",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      },
+      {
+        "adapted_expression": "rank(ts_rank(cashflow_per_share_min_guidance_quarterly / min_shareholders_equity_guidance, 126))",
+        "candidate_id": "quantml_high_win_A_adapted_0010",
+        "candidate_status": "planned_only",
+        "preferred_neutralization": "SUBINDUSTRY",
+        "priority_score": 84.0,
+        "source_template_id": "quantml_high_win_A"
+      }
+    ]
+  },
   "ra_quality_summary": {
     "action_distribution": {
       "mutate_heavy": 2,
@@ -1515,6 +1785,10 @@
     "Field family audit has remaining unknowns; keep as a mild warning and rerun Step 11 policy.",
     "Invalid fields found in settings evidence: fnd44_cashflow_accruals",
     "Only one settings variant should be retained, and only as observe_or_light_mutation evidence",
+    "Phase 1 sidecar caution: headless import contains no successful normalized results",
+    "Phase 1 sidecar caution: new candidate pool is below the first controlled-integration minimum of 10",
+    "Phase 1 sidecar caution: semantic validation has more review candidates than pass candidates",
+    "Phase 1 sidecar caution: semantic validator blocked 4 candidate(s)",
     "Seed diversity recommendations include avoid_settings_scale; do not expand settings variants",
     "Seed diversity recommendations point to seed quality improvement before broader integration",
     "Settings plans exist; run only a small selected experiment, not the full plan",
