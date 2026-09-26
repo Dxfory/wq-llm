@@ -1,14 +1,21 @@
 # Hypothesis Batch 001
 
-- hypothesis_id: analyst_quarterly_medium_horizon_v1
-- catalog_count: 12
-- wave1_count: 10
-- held_count: 2
+- hypothesis_id: analyst_q1_cps_lookback_v2
+- protocol_version: 2
+- runnable simulations in this file: 1
 - auto_submit_allowed: false
 
 ## Thesis
 
-Quarterly analyst estimate level and surprise persist over a medium horizon after subindustry neutralization. Longer lookbacks are used because short windows on these fields produced turnover too high for fitness.
+A longer window on one Q1 cash-per-share smart estimate lowers turnover and raises fitness relative to the replicated 20-day ts_zscore, with Sharpe staying near the baseline.
+
+## Single variable
+
+- variable: lookback
+- replication: `ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)`
+- primary, held: `ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)`
+- secondary, held: `ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)`
+- field, operator, rank wrapper, and settings stay fixed
 
 ## Locked settings
 
@@ -17,33 +24,66 @@ Quarterly analyst estimate level and surprise persist over a medium horizon afte
 - region: USA
 - universe: TOP3000
 - delay: 1
-- neutralization: SUBINDUSTRY
-- decay: 6
+- neutralization: INDUSTRY
+- decay: 0
 - pasteurization: On
 - truncation: 0.08
 
-## Wave 1
+## Settings the current runner also sends
 
-- hypothesis_batch_001_0001 (smoke): `rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66))`
-- hypothesis_batch_001_0002 (probe): `rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126))`
-- hypothesis_batch_001_0003 (probe): `rank(ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 66))`
-- hypothesis_batch_001_0004 (probe): `rank(ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 126))`
-- hypothesis_batch_001_0005 (probe): `rank(ts_zscore(anl10_cpsfq1_pred_surps_v2_2364, 66))`
-- hypothesis_batch_001_0006 (probe): `rank(ts_zscore(anl10_cpsfq1_pred_surps_v2_2364, 126))`
-- hypothesis_batch_001_0007 (probe): `rank(ts_rank(anl10_cpsfq1_smart_ests_v1_2357, 66))`
-- hypothesis_batch_001_0008 (probe): `rank(ts_rank(anl10_cpsfq1_smart_ests_v1_2357, 126))`
-- hypothesis_batch_001_0009 (probe): `rank(ts_rank(anl10_cpsfq1_smart_ests_v0_2372, 66))`
-- hypothesis_batch_001_0010 (probe): `rank(ts_rank(anl10_cpsfq1_smart_ests_v0_2372, 126))`
+- nanHandling: OFF
+- unitHandling: VERIFY
+- maxTrade: OFF
+- testPeriod: P5Y0M0D
+- visualization: False
 
-## Held until wave 1 passes
+## Step 1 replication gate
 
-- hypothesis_batch_001_0011: `rank(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 66))`
-- hypothesis_batch_001_0012: `rank(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 126))`
+- reference alpha: GrnAwppQ
+- sharpe 0.58 ± 0.1
+- fitness 0.13 ± 0.05
+- returns 0.0207 ± 0.01
+- turnover 0.4118 ± 0.08
+- all four bands are inclusive and frozen against the 2026-05-12 record
+- a miss stops the hypothesis and the bands stay unchanged
+
+## Step 2 primary gate, lookback 66 versus the new baseline
+
+- fitness delta >= 0.05
+- sharpe delta >= -0.05
+- turnover drop >= 0.05
+- sharpe > 0 and returns > 0
+- a miss stops the hypothesis and does not release lookback 126
+
+## Step 3 stability gate, lookback 126 versus the new baseline
+
+- fitness delta >= 0.0
+- sharpe delta >= -0.05
+- turnover drop >= 0.0
+- sharpe > 0 and returns > 0
+
+## Consultant screen, record only
+
+- sharpe > 1.58
+- fitness > 1.0
+- 0.01 < turnover < 0.7
+- self-correlation < 0.7 still requires the platform check
+- ladder, weight, sub-universe, and production correlation stay outside this batch
+- Submit Alpha: disabled
+
+## Runnable row
+
+- hypothesis_batch_001_0001 (replication): `ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)`
+
+## Held
+
+- hypothesis_batch_001_0002 (held_until_replication_passes): `ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)`
+- hypothesis_batch_001_0003 (held_until_primary_lookback_improves): `ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)`
 
 ## Stop rules
 
-- Stop wave 1 if the smoke row reports an invalid or inaccessible field.
-- Stop wave 1 after 3 simulation errors or a rate limit.
-- Do not release held rows unless every wave-1 row finished and at least one passed the promotion bar.
-- A rate limit or any simulation failure keeps wave 2 held, even if another row passed.
-- Do not submit any row from this batch.
+- Simulate only the replication row until its four metrics sit inside the frozen tolerances.
+- A replication miss stops the hypothesis. Do not retune the tolerances after seeing the result.
+- Simulate lookback 66 only after replication_passed, and lookback 126 only after primary_improved.
+- Stop on an invalid field, a rate limit, or 3 simulation errors.
+- Consultant Sharpe, fitness, turnover, ladder, weight, sub-universe, and correlation checks do not authorize Submit Alpha.

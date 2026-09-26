@@ -8,57 +8,108 @@ from generation_two.tools.build_hypothesis_batch import (
     ALLOWED_OPERATORS,
     BATCH_ID,
     CATALOG_LIMIT,
-    FIELDS,
+    CONSULTANT_SCREEN,
+    FIELD,
     LOCKED_SETTINGS,
+    LOOKBACKS,
+    OPERATOR,
+    PRIMARY_IMPROVEMENT,
+    REPLICATION_REFERENCE,
+    REPLICATION_TOLERANCE,
+    RUNNER_EFFECTIVE_SETTINGS,
+    SECONDARY_STABILITY,
     WAVE1_LIMIT,
     build_hypothesis_batch,
     judge_hypothesis_results,
+    judge_primary_lookback,
+    judge_secondary_lookback,
     screen_expression,
     write_bundle,
 )
 from generation_two.tools.run_controlled_simulation_queue import (
+    map_simulation_settings,
     run_controlled_simulation_queue,
     validate_queue_row,
 )
 
 
-def test_catalog_is_frozen_sign_preserving_and_within_runner_caps():
+REPLICATION_EXPRESSION = "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)"
+
+
+def test_protocol_is_one_variable_and_replication_only():
     bundle = build_hypothesis_batch(seed=1)
     wave1 = bundle["wave1"]
     held = bundle["held"]
 
-    assert bundle["card"]["catalog_count"] == CATALOG_LIMIT
-    assert len(wave1) == WAVE1_LIMIT
-    assert len(held) == CATALOG_LIMIT - WAVE1_LIMIT
-    assert wave1[0]["role"] == "smoke"
-    assert wave1[0]["expression"] == "rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66))"
-    assert {row["settings"]["region"] for row in wave1} == {"USA"}
-    assert {row["settings"]["universe"] for row in wave1} == {"TOP3000"}
-    assert {row["settings"]["delay"] for row in wave1} == {1}
-    assert {row["settings"]["neutralization"] for row in wave1} == {"SUBINDUSTRY"}
-    assert {row["settings"]["decay"] for row in wave1} == {6}
-    expressions = [row["expression"] for row in wave1 + held]
-    assert len(expressions) == len(set(expressions))
+    assert bundle["card"]["hypothesis_id"] == "analyst_q1_cps_lookback_v2"
+    assert bundle["card"]["catalog_count"] == CATALOG_LIMIT == 3
+    assert len(wave1) == WAVE1_LIMIT == 1
+    assert len(held) == 2
+    assert wave1[0]["role"] == "replication"
+    assert wave1[0]["expression"] == REPLICATION_EXPRESSION
+    assert wave1[0]["lookback"] == 20
+    assert [row["expression"] for row in held] == [
+        "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)",
+    ]
+    assert [row["status"] for row in held] == [
+        "held_until_replication_passes",
+        "held_until_primary_lookback_improves",
+    ]
+    assert bundle["card"]["replication_reference"]["sharpe"] == 0.58
+    assert bundle["card"]["replication_reference"]["fitness"] == 0.13
+    assert bundle["card"]["replication_reference"]["returns"] == 0.0207
+    assert bundle["card"]["replication_reference"]["turnover"] == 0.4118
+    assert bundle["card"]["replication_tolerance"] == {"sharpe": 0.10, "fitness": 0.05, "returns": 0.01, "turnover": 0.08}
+    assert bundle["card"]["primary_improvement"]["min_fitness_delta"] == 0.05
+    assert bundle["card"]["primary_improvement"]["min_sharpe_delta"] == -0.05
+    assert bundle["card"]["primary_improvement"]["min_turnover_drop"] == 0.05
+    assert bundle["card"]["secondary_stability"]["min_fitness_delta"] == 0.0
+    assert bundle["card"]["consultant_screen"]["sharpe_gt"] == 1.58
+    assert bundle["card"]["consultant_screen"]["turnover_gt"] == 0.01
+    assert bundle["card"]["consultant_screen"]["turnover_lt"] == 0.70
+    assert bundle["policy"]["max_batch_size"] == 1
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
     for row in wave1 + held:
         assert row["auto_submit_allowed"] is False
         assert row["submitted_alpha"] is False
         assert row["settings"] == LOCKED_SETTINGS
+        assert row["settings"]["neutralization"] == "INDUSTRY"
+        assert row["settings"]["decay"] == 0
         assert screen_expression(row["expression"]) == []
         assert set(_operators(row["expression"])) <= ALLOWED_OPERATORS
-        assert any(field in row["expression"] for field in FIELDS)
+        assert FIELD in row["expression"]
+        assert "rank(" not in row["expression"]
 
 
-def test_wave1_rows_pass_existing_runner_safety_gate():
+def test_runner_sends_the_settings_named_on_the_card():
     bundle = build_hypothesis_batch(seed=1)
-    for row in bundle["wave1"]:
-        assert validate_queue_row(row) == []
+    mapped = map_simulation_settings(bundle["wave1"][0]["settings"])
+    assert mapped.region == "USA"
+    assert mapped.universe == "TOP3000"
+    assert mapped.delay == 1
+    assert mapped.neutralization == "INDUSTRY"
+    assert mapped.decay == 0
+    assert mapped.truncation == 0.08
+    assert mapped.pasteurization == "ON"
+    assert mapped.nanHandling == RUNNER_EFFECTIVE_SETTINGS["nanHandling"] == "OFF"
+    assert mapped.unitHandling == "VERIFY"
+    assert mapped.maxTrade == "OFF"
+    assert mapped.testPeriod == "P5Y0M0D"
+    assert bundle["card"]["runner_effective_settings"]["testPeriod"] == "P5Y0M0D"
+    assert bundle["card"]["runner_effective_settings"]["nanHandling"] == "OFF"
 
 
-def test_dry_run_plans_wave1_and_does_not_submit(tmp_path):
+def test_wave1_row_passes_existing_runner_safety_gate():
+    bundle = build_hypothesis_batch(seed=1)
+    assert validate_queue_row(bundle["wave1"][0]) == []
+
+
+def test_dry_run_plans_one_replication_and_does_not_submit(tmp_path):
     bundle = build_hypothesis_batch(seed=1)
     queue_path = tmp_path / "queue.jsonl"
     policy_path = tmp_path / "policy.json"
-    queue_path.write_text("".join(json.dumps(row) + "\n" for row in bundle["wave1"]), encoding="utf-8")
+    queue_path.write_text(json.dumps(bundle["wave1"][0]) + "\n", encoding="utf-8")
     policy_path.write_text(json.dumps(bundle["policy"]), encoding="utf-8")
 
     results, summary = run_controlled_simulation_queue(
@@ -69,41 +120,48 @@ def test_dry_run_plans_wave1_and_does_not_submit(tmp_path):
     )
 
     assert summary["mode"] == "dry_run"
-    assert summary["planned"] == WAVE1_LIMIT
+    assert summary["planned"] == 1
     assert summary["executed"] == 0
     assert summary["safety_refusals"] == {}
-    assert all(row["simulation_status"] == "dry_run_planned" for row in results)
-    assert all(row["submitted_alpha"] is False for row in results)
-    assert all(row["auto_submit_allowed"] is False for row in results)
+    assert results[0]["simulation_status"] == "dry_run_planned"
+    assert results[0]["submitted_alpha"] is False
+    assert results[0]["expression"] == REPLICATION_EXPRESSION
 
 
 def test_held_rows_are_not_in_the_runnable_queue():
     bundle = build_hypothesis_batch(seed=1)
-    runnable_ids = {row["queue_id"] for row in bundle["wave1"]}
-    held_ids = {row["queue_id"] for row in bundle["held"]}
-    assert runnable_ids.isdisjoint(held_ids)
-    assert all(row["wave"] == 2 and row["status"] == "held_until_wave_1_passes" for row in bundle["held"])
+    runnable = {row["expression"] for row in bundle["wave1"]}
+    held = {row["expression"] for row in bundle["held"]}
+    assert runnable == {REPLICATION_EXPRESSION}
+    assert runnable.isdisjoint(held)
+    assert held == {
+        "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)",
+    }
 
 
-def test_screen_rejects_contaminated_and_forbidden_forms():
+def test_screen_rejects_contaminated_rank_and_other_lookbacks():
     rejected = [
         "abs(and(anl10_cpsfq1_smart_ests_v1_2357, 10))",
-        "rank(ts_mean(fnd44_cashflow_accruals, 66))",
-        "rank(ts_backfill(anl10_cpsfq1_smart_ests_v1_2357, 66))",
-        "group_rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66), densify(market))",
-        "vec_sum(anl10_cpsfq1_smart_ests_v1_2357)",
+        "ts_zscore(fnd44_cashflow_accruals, 20)",
+        "ts_backfill(anl10_cpsfq1_smart_ests_v1_2357, 20)",
         "rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20))",
-        "rank(ts_zscore(close, 66))",
-        "rank(ts_min(anl10_cpsfq1_smart_ests_v1_2357, 66))",
-        "winsorize(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66), std=4)",
-        "rank(ts_zscore(<field>, 66))",
-        "rank(ts_zscore(DATA_FIELD1, 66))",
-        "rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "ts_rank(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "ts_zscore(anl10_cpsfq1_smart_ests_v0_2372, 20)",
+        "ts_zscore(anl10_cpsfq1_pred_surps_v2_2364, 66)",
+        "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 10)",
+        "ts_zscore(close, 20)",
+        "winsorize(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20), std=4)",
+        "ts_zscore(<field>, 20)",
+        "ts_zscore(DATA_FIELD1, 20)",
+        "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20",
         "quantile(anl10_cpsfq1_smart_ests_v1_2357)",
         "",
     ]
     for expression in rejected:
         assert screen_expression(expression), expression
+    for lookback in LOOKBACKS:
+        assert screen_expression(f"{OPERATOR}({FIELD}, {lookback})") == []
 
 
 def test_fuzz_does_not_accept_random_operator_soup():
@@ -120,14 +178,16 @@ def test_fuzz_does_not_accept_random_operator_soup():
         "ts_backfill",
         "ts_delta",
         "ts_max",
+        "ts_rank",
         "ts_scale",
+        "ts_zscore",
         "vec_sum",
         "winsorize",
         "anl10_cpsfq1_smart_ests_v1_2357",
         "fnd44_cashflow_accruals",
+        "20",
         "66",
-        "10",
-        "252",
+        "126",
     ]
     rng = random.Random(1)
     accepted = []
@@ -148,101 +208,87 @@ def test_seed_makes_queue_bytes_stable(tmp_path):
         assert (first / name).read_bytes() == (second / name).read_bytes()
 
 
-def test_judge_dry_run_is_not_a_promotion():
+def test_judge_dry_run_is_not_replication():
     bundle = build_hypothesis_batch(seed=1)
-    records = [
-        {
-            "queue_id": row["queue_id"],
-            "role": row["role"],
-            "simulation_status": "dry_run_planned",
-            "sharpe": 2.0,
-            "fitness": 2.0,
-            "turnover": 0.1,
-        }
-        for row in bundle["wave1"]
-    ]
-    verdict = judge_hypothesis_results(records)
+    row = bundle["wave1"][0]
+    verdict = judge_hypothesis_results(
+        [
+            {
+                "queue_id": row["queue_id"],
+                "role": row["role"],
+                "expression": row["expression"],
+                "simulation_status": "dry_run_planned",
+                "sharpe": 0.58,
+                "fitness": 0.13,
+                "returns": 0.0207,
+                "turnover": 0.4118,
+            }
+        ]
+    )
     assert verdict["verdict"] == "not_simulated"
-    assert verdict["submit_allowed"] is False
     assert verdict["wave2_allowed"] is False
-
-
-def test_judge_promotion_requires_full_bar_and_blocks_submit():
-    passing = {
-        "queue_id": f"{BATCH_ID}_0002",
-        "simulation_status": "simulation_succeeded",
-        "sharpe": 1.25,
-        "fitness": 1.0,
-        "turnover": 0.40,
-    }
-    weak = {
-        "queue_id": f"{BATCH_ID}_0003",
-        "simulation_status": "simulation_succeeded",
-        "sharpe": 1.8,
-        "fitness": 1.4,
-        "turnover": 0.01,
-    }
-    verdict = judge_hypothesis_results([passing, weak, {"simulation_status": "simulation_succeeded", "sharpe": "bad"}])
-    assert verdict["verdict"] == "continue_this_hypothesis"
-    assert verdict["promotion_pass_ids"] == [f"{BATCH_ID}_0002"]
     assert verdict["submit_allowed"] is False
-    assert verdict["auto_submit_allowed"] is False
+
+
+def test_exact_reference_opens_only_the_next_lookback():
+    verdict = judge_hypothesis_results([_replication_record()])
+    assert verdict["verdict"] == "replication_passed"
     assert verdict["wave2_allowed"] is True
+    assert verdict["submit_allowed"] is False
+    assert verdict["consultant_screen_pass"] is False
 
 
-def test_judge_invalid_smoke_field_stops_the_hypothesis():
-    records = [
-        {
-            "queue_id": f"{BATCH_ID}_0001",
-            "role": "smoke",
-            "simulation_status": "simulation_failed",
-            "error_message": "Attempted to use unknown variable",
-            "sharpe": 3,
-            "fitness": 3,
-            "turnover": 0.1,
-        },
-        {
-            "queue_id": f"{BATCH_ID}_0002",
-            "simulation_status": "simulation_succeeded",
-            "sharpe": 1.6,
-            "fitness": 1.2,
-            "turnover": 0.2,
-        },
-    ]
-    verdict = judge_hypothesis_results(records)
+def test_tolerance_boundary_is_inclusive_and_frozen():
+    on_boundary = _replication_record(
+        sharpe=0.58 + REPLICATION_TOLERANCE["sharpe"],
+        fitness=0.13 - REPLICATION_TOLERANCE["fitness"],
+        returns=0.0207 + REPLICATION_TOLERANCE["returns"],
+        turnover=0.4118 - REPLICATION_TOLERANCE["turnover"],
+    )
+    outside = _replication_record(sharpe=0.58 + REPLICATION_TOLERANCE["sharpe"] + 0.01)
+    assert judge_hypothesis_results([on_boundary])["verdict"] == "replication_passed"
+    missed = judge_hypothesis_results([outside])
+    assert missed["verdict"] == "replication_failed"
+    assert missed["wave2_allowed"] is False
+    assert missed["submit_allowed"] is False
+
+
+def test_consultant_screen_does_not_release_a_different_alpha():
+    record = _replication_record(sharpe=1.70, fitness=1.20, returns=0.08, turnover=0.12)
+    verdict = judge_hypothesis_results([record])
+    assert verdict["verdict"] == "replication_failed"
+    assert verdict["consultant_screen_pass"] is True
+    assert verdict["wave2_allowed"] is False
+    assert verdict["submit_allowed"] is False
+    assert CONSULTANT_SCREEN["sharpe_gt"] == 1.58
+
+
+def test_invalid_replication_field_stops_before_any_pass():
+    verdict = judge_hypothesis_results(
+        [
+            {
+                "queue_id": f"{BATCH_ID}_0001",
+                "role": "replication",
+                "expression": REPLICATION_EXPRESSION,
+                "simulation_status": "simulation_failed",
+                "error_message": "Attempted to use unknown variable",
+                "sharpe": 0.58,
+                "fitness": 0.13,
+                "returns": 0.0207,
+                "turnover": 0.4118,
+            }
+        ]
+    )
     assert verdict["verdict"] == "field_unavailable"
     assert verdict["wave2_allowed"] is False
-    assert verdict["submit_allowed"] is False
 
 
-def test_rate_limit_blocks_wave2_even_if_another_row_passes():
-    verdict = judge_hypothesis_results(
-        [
-            {
-                "queue_id": f"{BATCH_ID}_0002",
-                "simulation_status": "simulation_succeeded",
-                "sharpe": 1.4,
-                "fitness": 1.1,
-                "turnover": 0.2,
-            },
-            {
-                "queue_id": f"{BATCH_ID}_0003",
-                "simulation_status": "simulation_failed",
-                "error_message": "429 CONCURRENT_SIMULATION_LIMIT_EXCEEDED",
-            },
-        ]
-    )
-    assert verdict["verdict"] == "simulation_incomplete"
-    assert verdict["promotion_pass_ids"] == [f"{BATCH_ID}_0002"]
-    assert verdict["wave2_allowed"] is False
-    assert verdict["submit_allowed"] is False
-
-
-def test_judge_infrastructure_failure_does_not_kill_the_hypothesis():
+def test_rate_limit_does_not_count_as_replication_failure():
     verdict = judge_hypothesis_results(
         [
             {
                 "queue_id": f"{BATCH_ID}_0001",
+                "role": "replication",
                 "simulation_status": "simulation_failed",
                 "error_message": "429 CONCURRENT_SIMULATION_LIMIT_EXCEEDED",
             }
@@ -253,25 +299,81 @@ def test_judge_infrastructure_failure_does_not_kill_the_hypothesis():
     assert verdict["submit_allowed"] is False
 
 
-def test_nested_allowed_operators_stay_outside_the_frozen_catalog():
-    expression = "rank(ts_zscore(rank(ts_rank(anl10_cpsfq1_smart_ests_v1_2357, 66)), 126))"
+def test_missing_metric_is_unreadable():
+    record = _replication_record()
+    record["fitness"] = None
+    verdict = judge_hypothesis_results([record])
+    assert verdict["verdict"] == "replication_unreadable"
+    assert verdict["wave2_allowed"] is False
+
+
+def test_primary_gate_uses_deltas_against_the_new_baseline():
+    baseline = _replication_record()
+    improved = {
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "lookback": 66,
+        "simulation_status": "simulation_succeeded",
+        "sharpe": 0.58 + PRIMARY_IMPROVEMENT["min_sharpe_delta"],
+        "fitness": 0.13 + PRIMARY_IMPROVEMENT["min_fitness_delta"],
+        "returns": 0.02,
+        "turnover": 0.4118 - PRIMARY_IMPROVEMENT["min_turnover_drop"],
+    }
+    short_of_fitness = dict(improved)
+    short_of_fitness["fitness"] = 0.13 + PRIMARY_IMPROVEMENT["min_fitness_delta"] - 0.01
+    improved_verdict = judge_primary_lookback(baseline, improved)
+    assert improved_verdict["verdict"] == "primary_improved"
+    assert improved_verdict["consultant_screen_pass"] is False
+    assert improved_verdict["submit_allowed"] is False
+    consultant_probe = dict(improved)
+    consultant_probe.update({"sharpe": 1.70, "fitness": 1.20, "returns": 0.08, "turnover": 0.20})
+    consultant_verdict = judge_primary_lookback(baseline, consultant_probe)
+    assert consultant_verdict["consultant_screen_pass"] is True
+    assert consultant_verdict["submit_allowed"] is False
+    missed = judge_primary_lookback(baseline, short_of_fitness)
+    assert missed["verdict"] == "primary_no_improvement"
+    assert missed["submit_allowed"] is False
+    assert judge_primary_lookback(baseline, {**improved, "simulation_status": "simulation_failed", "error_message": "429"})[
+        "verdict"
+    ] == "simulation_incomplete"
+
+
+def test_secondary_is_stability_and_does_not_submit():
+    baseline = _replication_record()
+    stable = {
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)",
+        "lookback": 126,
+        "simulation_status": "simulation_succeeded",
+        "sharpe": 0.58 + SECONDARY_STABILITY["min_sharpe_delta"],
+        "fitness": 0.13 + SECONDARY_STABILITY["min_fitness_delta"],
+        "returns": 0.01,
+        "turnover": 0.4118 - SECONDARY_STABILITY["min_turnover_drop"],
+    }
+    reversed_fitness = dict(stable)
+    reversed_fitness["fitness"] = 0.12
+    assert judge_secondary_lookback(baseline, stable, "primary_improved")["verdict"] == "lookback_effect_supported"
+    assert judge_secondary_lookback(baseline, reversed_fitness, "primary_improved")["verdict"] == "primary_improved_secondary_unstable"
+    assert judge_secondary_lookback(baseline, stable, "primary_no_improvement")["verdict"] == "primary_not_improved"
+    assert judge_secondary_lookback(baseline, stable, "primary_improved")["submit_allowed"] is False
+
+
+def test_primary_does_not_run_on_an_unreplicated_baseline():
+    baseline = _replication_record(sharpe=1.7, fitness=1.2, returns=0.08, turnover=0.12)
+    probe = {
+        "lookback": 66,
+        "simulation_status": "simulation_succeeded",
+        "sharpe": 1.7,
+        "fitness": 1.3,
+        "returns": 0.08,
+        "turnover": 0.05,
+    }
+    verdict = judge_primary_lookback(baseline, probe)
+    assert verdict["verdict"] == "baseline_not_replicated"
+    assert verdict["submit_allowed"] is False
+
+
+def test_nested_expression_stays_outside_the_catalog():
+    expression = "ts_zscore(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20), 66)"
     assert "expression_outside_frozen_catalog" in screen_expression(expression)
-
-
-def test_judge_kill_when_simulations_miss_the_bar():
-    verdict = judge_hypothesis_results(
-        [
-            {
-                "queue_id": f"{BATCH_ID}_0001",
-                "simulation_status": "simulation_succeeded",
-                "sharpe": 0.8,
-                "fitness": 0.2,
-                "turnover": 0.2,
-            }
-        ]
-    )
-    assert verdict["verdict"] == "kill_hypothesis"
-    assert verdict["wave2_allowed"] is False
 
 
 def test_judge_skips_non_dicts_and_empty_input():
@@ -279,7 +381,7 @@ def test_judge_skips_non_dicts_and_empty_input():
     assert judge_hypothesis_results(["bad", None, 3])["rows_read"] == 0
 
 
-def test_cli_writes_sidecar_files_without_touching_runner_defaults(tmp_path):
+def test_cli_writes_one_runnable_row(tmp_path):
     card = tmp_path / "card.json"
     queue = tmp_path / "queue.jsonl"
     policy = tmp_path / "policy.json"
@@ -307,13 +409,31 @@ def test_cli_writes_sidecar_files_without_touching_runner_defaults(tmp_path):
     payload = json.loads(card.read_text(encoding="utf-8"))
     rows = [json.loads(line) for line in queue.read_text(encoding="utf-8").splitlines()]
     assert payload["policy"]["auto_submit_allowed"] is False
-    assert payload["policy"]["max_concurrent_simulations"] == 2
-    assert len(rows) == WAVE1_LIMIT
+    assert payload["policy"]["max_batch_size"] == 1
+    assert len(rows) == 1
+    assert rows[0]["expression"] == REPLICATION_EXPRESSION
     assert "Submit Alpha: disabled" in completed.stdout
+    assert "Runnable simulations: 1" in completed.stdout
     source = Path("generation_two/tools/build_hypothesis_batch.py").read_text(encoding="utf-8")
     assert "simulator_tester" not in source
     assert "backtest_storage" not in source
     assert "credential" not in source
+
+
+def _replication_record(**overrides):
+    record = {
+        "queue_id": f"{BATCH_ID}_0001",
+        "role": "replication",
+        "expression": REPLICATION_REFERENCE["expression"],
+        "lookback": 20,
+        "simulation_status": "simulation_succeeded",
+        "sharpe": REPLICATION_REFERENCE["sharpe"],
+        "fitness": REPLICATION_REFERENCE["fitness"],
+        "returns": REPLICATION_REFERENCE["returns"],
+        "turnover": REPLICATION_REFERENCE["turnover"],
+    }
+    record.update(overrides)
+    return record
 
 
 def _operators(expression: str) -> list[str]:
