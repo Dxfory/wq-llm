@@ -150,6 +150,8 @@ class Pipeline:
         s = self.config.base_settings
         path = library_path(s.region, s.delay, s.universe)
         if not path.exists():
+            path = library_path(s.region, s.delay, "TOP3000")
+        if not path.exists():
             return 0
         try:
             library = load_library(path)
