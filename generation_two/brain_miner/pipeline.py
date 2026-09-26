@@ -54,6 +54,13 @@ class Pipeline:
             self.field_types, max_lookback=config.max_lookback, max_operators=config.max_operators
         )
         self.rejected = 0
+        self._loaded_datasets: set[str] = set(getattr(catalog, "cached_dataset_ids", lambda: [])()) if catalog else set()
+
+    def ensure_dataset_fields(self, dataset_id: str | None) -> None:
+        if not dataset_id or self.catalog is None or dataset_id in self._loaded_datasets:
+            return
+        self._loaded_datasets.add(dataset_id)
+        self.register_fields(self.catalog.field_types([dataset_id]))
 
     def register_fields(self, field_types: Mapping[str, str]) -> None:
         with self._lock:
@@ -169,6 +176,7 @@ class Pipeline:
         settings = dict(row.get("settings") or {})
         fields = list(row.get("fields") or [])
         dataset_id = row.get("dataset_id")
+        self.ensure_dataset_fields(dataset_id)
         stage = int(row.get("stage") or 1)
         origin = row.get("origin") or ""
         turnover = row.get("turnover")
