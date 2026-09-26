@@ -9,6 +9,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     REVISION_SCORE_EXPRESSION,
     SURPRISE_EXPRESSION,
     SURPRISE_RANK_EXPRESSION,
+    build_carrier_wave,
     build_decay_probe,
     build_neutralization_probe,
     build_revision_probe,
@@ -27,6 +28,9 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_surprise_rank_probe,
     judge_decay_probe,
     judge_decay_stability,
+    judge_reversal_blend,
+    judge_shareholder_yield,
+    judge_ts_rank_reversal,
     judge_neutralization_probe,
     judge_family_row,
     judge_gap_row,
@@ -755,6 +759,118 @@ def test_price_gap_wave_uses_the_one_input_hump():
     assert missed["verdict"] == "new_thesis_rejected"
     assert missed["submit_allowed"] is False
     assert missed["next_step"] == "price_gap_closed"
+
+
+def test_carrier_wave_keeps_one_weight_and_one_new_family():
+    bundle = build_carrier_wave(seed=1)
+    rows = bundle["wave1"]
+    assert [row["expression"] for row in rows] == [
+        "rank(-ts_mean(returns, 5)) + 0.10 * rank(-diff_current_vs_hist_pe_ratio)",
+        "rank(-ts_rank(returns, 5))",
+        "rank(total_yield_with_buybacks)",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["STATISTICAL", "STATISTICAL", "INDUSTRY"]
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert bundle["card"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["decay"] == 0
+        assert row["settings"]["region"] == "USA"
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    blend = rows[0]["expression"]
+    lost = judge_reversal_blend(
+        _metrics(
+            expression=blend,
+            settings={"neutralization": "STATISTICAL", "decay": 0},
+            sharpe=1.50,
+            fitness=0.90,
+            returns=0.08,
+            turnover=0.40,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert lost["verdict"] == "blend_lost_sharpe_pass"
+    assert lost["submit_allowed"] is False
+    assert lost["next_step"] == "blend_line_closed"
+    screened = judge_reversal_blend(
+        _metrics(
+            expression=blend,
+            settings={"neutralization": "STATISTICAL", "decay": 0},
+            sharpe=1.80,
+            fitness=1.05,
+            returns=0.08,
+            turnover=0.40,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert screened["verdict"] == "blend_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
+    assert (
+        judge_reversal_blend(
+            _metrics(
+                expression="rank(-ts_mean(returns, 5))",
+                settings={"neutralization": "STATISTICAL", "decay": 0},
+                sharpe=1.80,
+                fitness=1.05,
+                returns=0.08,
+                turnover=0.40,
+            )
+        )["verdict"]
+        == "wrong_expression"
+    )
+    quiet = judge_ts_rank_reversal(
+        _metrics(
+            expression=rows[1]["expression"],
+            settings={"neutralization": "STATISTICAL", "decay": 0},
+            sharpe=1.80,
+            fitness=0.70,
+            returns=0.08,
+            turnover=0.40,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert quiet["verdict"] == "ts_rank_underpowered"
+    assert quiet["submit_allowed"] is False
+    assert quiet["next_step"] == "ts_rank_line_closed"
+    missed = judge_shareholder_yield(
+        _metrics(
+            expression=rows[2]["expression"],
+            sharpe=0.30,
+            fitness=0.10,
+            returns=0.02,
+            turnover=0.05,
+            long_count=800,
+            short_count=700,
+            drawdown=0.20,
+        )
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["next_step"] == "shareholder_yield_closed"
+    assert missed["submit_allowed"] is False
+    wrong = judge_shareholder_yield(
+        _metrics(
+            expression="rank(earnings_yield_smartest_fy1)",
+            sharpe=1.2,
+            fitness=0.5,
+            returns=0.05,
+            turnover=0.2,
+            long_count=800,
+            short_count=700,
+            drawdown=0.04,
+        )
+    )
+    assert wrong["verdict"] == "wrong_expression"
+    assert wrong["next_step"] == "simulation_incomplete"
+    assert wrong["submit_allowed"] is False
 
 
 def test_consultant_screen_does_not_submit():

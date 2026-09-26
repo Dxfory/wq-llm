@@ -1366,6 +1366,148 @@ def judge_price_gap_row(record: Dict[str, Any], expression: str) -> Dict[str, An
     return decision
 
 
+REVERSAL_BLEND_EXPRESSION = "rank(-ts_mean(returns, 5)) + 0.10 * rank(-diff_current_vs_hist_pe_ratio)"
+TS_RANK_REVERSAL_EXPRESSION = "rank(-ts_rank(returns, 5))"
+SHAREHOLDER_YIELD_EXPRESSION = "rank(total_yield_with_buybacks)"
+CARRIER_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_018_0001",
+        "role": "reversal_pe_blend",
+        "expression": REVERSAL_BLEND_EXPRESSION,
+        "neutralization": "STATISTICAL",
+        "hypothesis": "The statistical reversal carries Sharpe and cluster. A 0.10 own-history P/E rank adds the 2022-2023 leg without a second weight.",
+    },
+    {
+        "queue_id": "hypothesis_batch_018_0002",
+        "role": "five_day_ts_rank_reversal",
+        "expression": TS_RANK_REVERSAL_EXPRESSION,
+        "neutralization": "STATISTICAL",
+        "hypothesis": "Replacing the five-day mean with a five-day rank keeps the reversal and reduces outlier-driven turnover.",
+    },
+    {
+        "queue_id": "hypothesis_batch_018_0003",
+        "role": "shareholder_yield_level",
+        "expression": SHAREHOLDER_YIELD_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "Dividend yield plus net buyback yield is a slow shareholder-yield level with almost no existing alphas.",
+    },
+)
+
+
+def build_carrier_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One 0.10 blend, one operator swap, and one yield level. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in CARRIER_WAVE
+    ]
+    policy = _policy("usa_d1_carrier_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_018",
+        "hypothesis_id": "usa_d1_carrier_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "The weight stays 0.10. No decay, second operator swap, or submission follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in CARRIER_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_reversal_blend(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The 0.10 blend must keep the Sharpe pass and raise Fitness. Submit stays off."""
+
+    return _judge_against_reversal(record, REVERSAL_BLEND_EXPRESSION, "blend")
+
+
+def judge_ts_rank_reversal(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The ts_rank swap must keep the Sharpe pass and raise Fitness. Submit stays off."""
+
+    return _judge_against_reversal(record, TS_RANK_REVERSAL_EXPRESSION, "ts_rank")
+
+
+def judge_shareholder_yield(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the shareholder-yield rank. Submit stays off."""
+
+    decision = _judge_ranked_level(record, SHAREHOLDER_YIELD_EXPRESSION)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop", "wrong_expression"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "shareholder_yield_closed" if verdict != "wrong_expression" else "simulation_incomplete"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
+def _judge_against_reversal(record: Dict[str, Any], expression: str, label: str) -> Dict[str, Any]:
+    decision = _scoped_probe(record, expression=expression, neutralization="STATISTICAL", decay=0)
+    if decision is not None:
+        return decision
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    turnover = float(record["turnover"])
+    deltas = {
+        "sharpe_delta": sharpe - STATISTICAL_REVERSAL["sharpe"],
+        "fitness_delta": fitness - STATISTICAL_REVERSAL["fitness"],
+        "turnover_drop": STATISTICAL_REVERSAL["turnover"] - turnover,
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_turnover": turnover,
+    }
+    consultant = _consultant(record)
+    decision = _decision(f"{label}_underpowered", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = f"{label}_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if sharpe <= STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = f"{label}_lost_sharpe_pass"
+        decision["next_step"] = f"{label}_line_closed"
+        return decision
+    if deltas["fitness_delta"] + COMPARISON_EPSILON < STATISTICAL_DECAY_GATE["min_fitness_delta"]:
+        decision["verdict"] = f"{label}_underpowered"
+        decision["next_step"] = f"{label}_line_closed"
+        return decision
+    decision["verdict"] = f"{label}_improved"
+    decision["probe_pass"] = True
+    decision["next_step"] = "read_platform_checks"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
