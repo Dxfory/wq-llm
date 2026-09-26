@@ -1,0 +1,19 @@
+{
+  "consultant_screen_pass": false,
+  "expression": "rank(earnings_yield_smartest_fy1)",
+  "metrics": {
+    "alpha_id": "blbz22rq",
+    "drawdown": 0.4168,
+    "fitness": 0.34,
+    "long_count": 1389,
+    "returns": 0.0527,
+    "sharpe": 0.53,
+    "short_count": 1550,
+    "turnover": 0.0342
+  },
+  "needs_user_confirmation": false,
+  "next_step": "roa_estimate_rank",
+  "return_drawdown": 0.1264,
+  "submit_allowed": false,
+  "verdict": "new_thesis_rejected"
+}
