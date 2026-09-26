@@ -1,0 +1,71 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_016",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_rule": "One neutralization, the default hump, and one quality field. No second hump, decay, or submission follows.",
+    "hypothesis_id": "usa_d1_pass_gap_v1",
+    "pe_parent": {
+      "alpha_id": "zq8GrKMV",
+      "cluster_sharpe": 0.92,
+      "drawdown": 0.1005,
+      "expression": "rank(-diff_current_vs_hist_pe_ratio)",
+      "fitness": 1.19,
+      "low_2y_sharpe": 2.03,
+      "returns": 0.0798,
+      "risk_neutralized_sharpe": 1.81,
+      "sharpe": 1.49,
+      "sub_universe_sharpe": 0.6,
+      "turnover": 0.0803
+    },
+    "probes": [
+      {
+        "expression": "rank(-diff_current_vs_hist_pe_ratio)",
+        "hypothesis": "The own-history P/E already passes Fitness and two-year Sharpe. Cluster 0.92 and Sharpe 1.49 are the factor-exposure gap. Statistical neutralization is the one settings change.",
+        "neutralization": "STATISTICAL",
+        "role": "pe_statistical_neutralization"
+      },
+      {
+        "expression": "hump(rank(-ts_mean(returns, 5)), 0.01)",
+        "hypothesis": "The default hump cuts the 65% turnover of the statistical five-day reversal. Large recent reversal moves still pass through, so Fitness can rise without the two-year damage from decay.",
+        "neutralization": "STATISTICAL",
+        "role": "reversal_hump"
+      },
+      {
+        "expression": "rank(gross_profit_margin_ratio)",
+        "hypothesis": "High gross margin is a slow quality signal with almost no existing alphas. A real Sharpe can clear the cluster test.",
+        "neutralization": "INDUSTRY",
+        "role": "gross_margin_level"
+      }
+    ],
+    "reversal_parent": {
+      "alpha_id": "Vkaz6EJb",
+      "cluster_sharpe": 1.43,
+      "decay": 0,
+      "drawdown": 0.0552,
+      "expression": "rank(-ts_mean(returns, 5))",
+      "fitness": 0.67,
+      "low_2y_sharpe": 1.46,
+      "low_fitness": 0.67,
+      "low_sharpe_result": "PASS",
+      "neutralization": "STATISTICAL",
+      "returns": 0.0797,
+      "sharpe": 1.92,
+      "turnover": 0.6496
+    },
+    "seed": 1
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_pass_gap_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 3,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

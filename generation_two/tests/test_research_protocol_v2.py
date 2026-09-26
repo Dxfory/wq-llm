@@ -20,6 +20,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_gap_wave,
     build_family_wave,
     build_statistical_decay,
+    build_pass_wave,
     build_value_wave,
     build_quality_wave,
     build_surprise_rank_probe,
@@ -32,7 +33,10 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_reversal_statistical,
     judge_statistical_decay,
     judge_value_row,
+    judge_gross_margin,
+    judge_pe_statistical,
     judge_quality_row,
+    judge_reversal_hump,
     judge_revision_score,
     judge_surprise_rank,
     judge_yield_rank_wrapper,
@@ -669,6 +673,53 @@ def test_value_wave_uses_two_untouched_fields():
         _metrics(expression="ts_zscore(earnings_yield_smartest_fy1, 60)", sharpe=1.2, fitness=0.5, returns=0.05, turnover=0.2, long_count=800, short_count=700, drawdown=0.04),
         "ts_zscore(earnings_yield_smartest_fy1, 60)",
     )["verdict"] == "wrong_expression"
+
+
+def test_pass_wave_targets_three_different_gaps():
+    bundle = build_pass_wave(seed=1)
+    rows = bundle["wave1"]
+    assert [row["expression"] for row in rows] == [
+        "rank(-diff_current_vs_hist_pe_ratio)",
+        "hump(rank(-ts_mean(returns, 5)), 0.01)",
+        "rank(gross_profit_margin_ratio)",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["STATISTICAL", "STATISTICAL", "INDUSTRY"]
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["decay"] == 0
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    pe = rows[0]["expression"]
+    lost = judge_pe_statistical(
+        _metrics(expression=pe, settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.70, fitness=0.90, returns=0.05, turnover=0.10, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert lost["verdict"] == "pe_lost_fitness_pass"
+    assert lost["submit_allowed"] is False
+    improved = judge_pe_statistical(
+        _metrics(expression=pe, settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.70, fitness=1.10, returns=0.08, turnover=0.10, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert improved["verdict"] == "pe_consultant_screen"
+    assert improved["submit_allowed"] is False
+    assert improved["needs_user_confirmation"] is True
+    hump = rows[1]["expression"]
+    quiet = judge_reversal_hump(
+        _metrics(expression=hump, settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.80, fitness=0.70, returns=0.08, turnover=0.40, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert quiet["verdict"] == "hump_underpowered"
+    assert quiet["submit_allowed"] is False
+    screened = judge_reversal_hump(
+        _metrics(expression=hump, settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.80, fitness=1.05, returns=0.08, turnover=0.20, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert screened["verdict"] == "hump_consultant_screen"
+    assert screened["submit_allowed"] is False
+    missed = judge_gross_margin(
+        _metrics(expression=rows[2]["expression"], sharpe=0.30, fitness=0.10, returns=0.02, turnover=0.05, long_count=800, short_count=700, drawdown=0.20)
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["next_step"] == "gross_margin_closed"
+    assert missed["submit_allowed"] is False
 
 
 def test_consultant_screen_does_not_submit():

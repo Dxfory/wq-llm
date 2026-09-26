@@ -980,6 +980,244 @@ def judge_value_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
     return decision
 
 
+PE_HISTORY = {
+    "alpha_id": "zq8GrKMV",
+    "expression": "rank(-diff_current_vs_hist_pe_ratio)",
+    "sharpe": 1.49,
+    "fitness": 1.19,
+    "returns": 0.0798,
+    "turnover": 0.0803,
+    "drawdown": 0.1005,
+    "low_2y_sharpe": 2.03,
+    "sub_universe_sharpe": 0.60,
+    "cluster_sharpe": 0.92,
+    "risk_neutralized_sharpe": 1.81,
+}
+HUMP_EXPRESSION = "hump(rank(-ts_mean(returns, 5)), 0.01)"
+GROSS_MARGIN_EXPRESSION = "rank(gross_profit_margin_ratio)"
+PASS_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_016_0001",
+        "role": "pe_statistical_neutralization",
+        "expression": PE_HISTORY["expression"],
+        "neutralization": "STATISTICAL",
+        "hypothesis": "The own-history P/E already passes Fitness and two-year Sharpe. Cluster 0.92 and Sharpe 1.49 are the factor-exposure gap. Statistical neutralization is the one settings change.",
+    },
+    {
+        "queue_id": "hypothesis_batch_016_0002",
+        "role": "reversal_hump",
+        "expression": HUMP_EXPRESSION,
+        "neutralization": "STATISTICAL",
+        "hypothesis": "The default hump cuts the 65% turnover of the statistical five-day reversal. Large recent reversal moves still pass through, so Fitness can rise without the two-year damage from decay.",
+    },
+    {
+        "queue_id": "hypothesis_batch_016_0003",
+        "role": "gross_margin_level",
+        "expression": GROSS_MARGIN_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "High gross margin is a slow quality signal with almost no existing alphas. A real Sharpe can clear the cluster test.",
+    },
+)
+
+
+def build_pass_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Three probes aimed at a webpage-visible consultant pass. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in PASS_WAVE
+    ]
+    policy = _policy("usa_d1_pass_gap_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_016",
+        "hypothesis_id": "usa_d1_pass_gap_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "pe_parent": dict(PE_HISTORY),
+        "reversal_parent": dict(STATISTICAL_REVERSAL),
+        "held_rule": "One neutralization, the default hump, and one quality field. No second hump, decay, or submission follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in PASS_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_pe_statistical(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Statistical neutralization must keep Fitness above 1 and raise Sharpe. Submit stays off."""
+
+    expression = PE_HISTORY["expression"]
+    decision = _scoped_probe(
+        record,
+        expression=expression,
+        neutralization="STATISTICAL",
+        decay=0,
+    )
+    if decision is not None:
+        return decision
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    returns = float(record["returns"])
+    deltas = {
+        "sharpe_delta": sharpe - PE_HISTORY["sharpe"],
+        "fitness_delta": fitness - PE_HISTORY["fitness"],
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_returns": returns,
+    }
+    consultant = _consultant(record)
+    decision = _decision("pe_no_improvement", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > CONSULTANT_SCREEN["sharpe_gt"] and fitness > CONSULTANT_SCREEN["fitness_gt"]:
+        decision["verdict"] = "pe_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if fitness <= CONSULTANT_SCREEN["fitness_gt"]:
+        decision["verdict"] = "pe_lost_fitness_pass"
+        decision["next_step"] = "pe_statistical_closed"
+        return decision
+    if deltas["sharpe_delta"] < DECAY_HARM["max_sharpe_delta_before_stop"] - COMPARISON_EPSILON:
+        decision["verdict"] = "pe_harmful_stop"
+        decision["next_step"] = "pe_statistical_closed"
+        return decision
+    if deltas["sharpe_delta"] + COMPARISON_EPSILON >= NEUTRALIZATION_HELPFUL["min_sharpe_delta"] and fitness > 1.0:
+        decision["verdict"] = "pe_improved"
+        decision["probe_pass"] = True
+        decision["next_step"] = "read_platform_checks"
+        return decision
+    decision["next_step"] = "pe_statistical_closed"
+    return decision
+
+
+def judge_reversal_hump(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The default hump must keep the Sharpe pass and raise Fitness. Submit stays off."""
+
+    decision = _scoped_probe(
+        record,
+        expression=HUMP_EXPRESSION,
+        neutralization="STATISTICAL",
+        decay=0,
+    )
+    if decision is not None:
+        return decision
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    turnover = float(record["turnover"])
+    deltas = {
+        "sharpe_delta": sharpe - STATISTICAL_REVERSAL["sharpe"],
+        "fitness_delta": fitness - STATISTICAL_REVERSAL["fitness"],
+        "turnover_drop": STATISTICAL_REVERSAL["turnover"] - turnover,
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_turnover": turnover,
+    }
+    consultant = _consultant(record)
+    decision = _decision("hump_underpowered", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = "hump_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if sharpe <= STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = "hump_lost_sharpe_pass"
+        decision["next_step"] = "hump_line_closed"
+        return decision
+    if deltas["fitness_delta"] + COMPARISON_EPSILON < STATISTICAL_DECAY_GATE["min_fitness_delta"]:
+        decision["verdict"] = "hump_underpowered"
+        decision["next_step"] = "hump_line_closed"
+        return decision
+    decision["verdict"] = "hump_improved"
+    decision["probe_pass"] = True
+    decision["next_step"] = "read_platform_checks"
+    return decision
+
+
+def judge_gross_margin(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the single gross-margin rank. Submit stays off."""
+
+    decision = _judge_ranked_level(record, GROSS_MARGIN_EXPRESSION)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop", "wrong_expression"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "gross_margin_closed" if verdict != "wrong_expression" else "simulation_incomplete"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
+def _scoped_probe(
+    record: Dict[str, Any],
+    *,
+    expression: str,
+    neutralization: str,
+    decay: int,
+) -> Optional[Dict[str, Any]]:
+    """Return an early decision when the row is incomplete or off-template."""
+
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        decision = _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if str(record.get("expression") or "") != expression:
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    seen_neutralization = _settings_value(record, "neutralization")
+    if seen_neutralization is not None and str(seen_neutralization).upper() != neutralization:
+        decision = _decision("wrong_neutralization", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if _int_or_none(_settings_value(record, "decay")) not in (None, decay):
+        decision = _decision("wrong_decay", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if any(_float_or_none(record.get(name)) is None for name in ("sharpe", "fitness", "returns", "turnover")):
+        decision = _decision("metrics_unreadable", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    return None
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
