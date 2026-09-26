@@ -1,0 +1,19 @@
+{
+  "consultant_screen_pass": false,
+  "expression": "rank(anl44_roa_best_eeps_cur_yr)",
+  "metrics": {
+    "alpha_id": "xA3GwNmp",
+    "drawdown": 0.5299,
+    "fitness": 0.21,
+    "long_count": 1372,
+    "returns": 0.0428,
+    "sharpe": 0.36,
+    "short_count": 1525,
+    "turnover": 0.0119
+  },
+  "needs_user_confirmation": true,
+  "next_step": "stop_for_confirmation",
+  "return_drawdown": 0.0808,
+  "submit_allowed": false,
+  "verdict": "new_thesis_rejected"
+}
