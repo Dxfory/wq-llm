@@ -53,9 +53,10 @@ def simulation_payload(expr: str, settings: Mapping[str, Any]) -> dict[str, Any]
 @dataclass
 class Thresholds:
     probe_expand_sharpe: float = 0.7
-    group_stage_sharpe: float = 1.0
-    group_stage_fitness: float = 0.4
+    group_stage_sharpe: float = 0.8
+    group_stage_fitness: float = 0.3
     refine_stage_sharpe: float = 1.25
+    combo_min_sharpe: float = 1.0
     near_pass_sharpe: float = 1.2
     near_pass_fitness: float = 0.8
     max_turnover: float = 0.7

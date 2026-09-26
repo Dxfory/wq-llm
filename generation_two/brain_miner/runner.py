@@ -52,6 +52,7 @@ class MiningRunner:
         sleep: Callable[[float], None] = time.sleep,
         tag_submittable: bool = False,
         combo_every: int = 200,
+        researcher: Any | None = None,
     ):
         self.client = client
         self.store = store
@@ -62,9 +63,11 @@ class MiningRunner:
         self.sleep = sleep
         self.tag_submittable = tag_submittable
         self.combo_every = combo_every
+        self.researcher = researcher if researcher is not None and getattr(researcher, "enabled", False) else None
         self.stats = RunStats()
         self.stop_event = threading.Event()
         self._executor = ThreadPoolExecutor(max_workers=config.max_concurrent + 2, thread_name_prefix="miner")
+        self._llm_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="llm") if self.researcher else None
         self._active: dict[Future, list[int]] = {}
         self._check_future: Future | None = None
         self._backoff_until = 0.0
@@ -188,6 +191,12 @@ class MiningRunner:
         except Exception:
             logger.exception("follow-up generation failed for experiment %d", exp_id)
             added = 0
+        if self.researcher is not None and self._llm_executor is not None:
+            try:
+                if self.researcher.wants_repair(updated):
+                    self._llm_executor.submit(self.researcher.repair, updated)
+            except Exception:
+                logger.exception("LLM repair scheduling failed for experiment %d", exp_id)
         logger.info(
             "done #%d %s S=%.2f F=%.2f TO=%.3f pass=%s +%d | %s",
             exp_id,
@@ -257,6 +266,19 @@ class MiningRunner:
         if rows:
             self._check_future = self._executor.submit(self._run_submit_check, rows[0])
 
+    def _research_dataset(self, dataset_id: str) -> None:
+        if self.researcher is None or self._llm_executor is None:
+            return
+
+        def task() -> None:
+            self.researcher.annotations(dataset_id)
+            probes = self.researcher.normalized_probes(dataset_id)
+            added = self.pipeline.enqueue(probes, base_settings=self.pipeline.base_settings(), dataset_id=dataset_id) if probes else 0
+            added += self.researcher.propose_templates(dataset_id)
+            logger.info("LLM research on %s enqueued %d candidates", dataset_id, added)
+
+        self._llm_executor.submit(task)
+
     def write_report(self) -> Path:
         report = build_report(self.store)
         path = Path(self.config.data_dir) / "report.md"
@@ -276,6 +298,10 @@ class MiningRunner:
         started = self.clock()
         deadline = started + max_hours * 3600.0 if max_hours else None
         self._resume_running()
+        if self.researcher is not None:
+            for dataset_id in self.store.kv_get("seeded_datasets", []) or []:
+                if not self.store.kv_get(f"llm_hypotheses:{dataset_id}"):
+                    self._research_dataset(dataset_id)
         try:
             while not self.stop_event.is_set():
                 self._collect_finished()
@@ -296,6 +322,7 @@ class MiningRunner:
                     if auto_seed and counts.get("pending", 0) < self.config.auto_seed_min_pending:
                         seeded = self.pipeline.auto_seed(categories=seed_categories)
                         if seeded:
+                            self._research_dataset(seeded)
                             continue
                     if idle_exit and not self._active and not counts.get("pending", 0) and self._check_future is None:
                         if not self.store.needs_submit_check(1):
@@ -318,3 +345,5 @@ class MiningRunner:
     def shutdown(self, wait: bool = False) -> None:
         self.stop_event.set()
         self._executor.shutdown(wait=wait, cancel_futures=not wait)
+        if self._llm_executor is not None:
+            self._llm_executor.shutdown(wait=wait, cancel_futures=not wait)

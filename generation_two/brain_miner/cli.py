@@ -81,11 +81,31 @@ def cmd_fields(args: argparse.Namespace, config: MinerConfig) -> int:
     return 0
 
 
+THRESHOLD_FLAGS = {
+    "expand_sharpe": "probe_expand_sharpe",
+    "group_sharpe": "group_stage_sharpe",
+    "refine_sharpe": "refine_stage_sharpe",
+    "combo_sharpe": "combo_min_sharpe",
+}
+
+
 def _pipeline(args: argparse.Namespace, config: MinerConfig, client: BrainClient | None) -> tuple[ExperimentStore, Pipeline, Catalog]:
     store = ExperimentStore(config.db_path)
     catalog = _catalog(args, config, client)
     config.base_settings = config.base_settings.with_overrides(**_settings_overrides(args))
+    for flag, attr in THRESHOLD_FLAGS.items():
+        value = getattr(args, flag, None)
+        if value is not None:
+            setattr(config.thresholds, attr, value)
     return store, Pipeline(store, config, catalog=catalog), catalog
+
+
+def cmd_replay(args: argparse.Namespace, config: MinerConfig) -> int:
+    store, pipeline, _ = _pipeline(args, config, None)
+    added = pipeline.replay(since_id=args.since_id)
+    print(f"enqueued {added} follow-up candidates from finished experiments")
+    store.close()
+    return 0
 
 
 def cmd_seed(args: argparse.Namespace, config: MinerConfig) -> int:
@@ -99,6 +119,18 @@ def cmd_seed(args: argparse.Namespace, config: MinerConfig) -> int:
     return 0
 
 
+def _researcher(config: MinerConfig, store: ExperimentStore, pipeline: Pipeline, catalog: Catalog) -> Any | None:
+    from .llm import LLMClient, LLMConfig
+
+    llm = LLMClient(LLMConfig.from_env())
+    if not llm.is_configured():
+        return None
+    from .llm_research import LLMResearcher
+
+    region = config.base_settings.region
+    return LLMResearcher(llm, store, pipeline, catalog, cache_dir=Path(config.data_dir) / "llm" / region)
+
+
 def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
     from .runner import MiningRunner
 
@@ -107,8 +139,10 @@ def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
     if args.batch_size:
         config.batch_size = max(1, min(10, args.batch_size))
     client = _client(config)
-    store, pipeline, _ = _pipeline(args, config, client)
-    runner = MiningRunner(client, store, pipeline, config, tag_submittable=args.tag_submittable)
+    store, pipeline, catalog = _pipeline(args, config, client)
+    researcher = None if args.no_llm else _researcher(config, store, pipeline, catalog)
+    logger.info("LLM research %s", "enabled" if researcher else "disabled (set WQ_LLM_BASE_URL/WQ_LLM_API_KEY/WQ_LLM_MODEL)")
+    runner = MiningRunner(client, store, pipeline, config, tag_submittable=args.tag_submittable, researcher=researcher)
 
     def _stop(signum: int, _frame: Any) -> None:
         logger.warning("signal %d received; finishing in-flight simulations", signum)
@@ -125,6 +159,24 @@ def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
     )
     runner.shutdown(wait=False)
     print(json.dumps(stats.__dict__, indent=1))
+    store.close()
+    return 0
+
+
+def cmd_research(args: argparse.Namespace, config: MinerConfig) -> int:
+    client = _client(config)
+    store, pipeline, catalog = _pipeline(args, config, client)
+    researcher = _researcher(config, store, pipeline, catalog)
+    if researcher is None:
+        print("LLM is not configured: set WQ_LLM_BASE_URL, WQ_LLM_API_KEY and WQ_LLM_MODEL")
+        return 2
+    pipeline.register_fields({str(f["id"]): str(f["type"]) for f in catalog.usable_fields(args.dataset)})
+    annotations = researcher.annotations(args.dataset)
+    probes = researcher.normalized_probes(args.dataset)
+    added = pipeline.enqueue(probes, base_settings=pipeline.base_settings(), dataset_id=args.dataset) if probes else 0
+    added += researcher.propose_templates(args.dataset)
+    print(f"annotated {len(annotations)} fields; enqueued {added} LLM candidates")
+    print(json.dumps(store.kv_get(f"llm_hypotheses:{args.dataset}"), indent=1, ensure_ascii=False)[:4000])
     store.close()
     return 0
 
@@ -189,11 +241,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--refresh", action="store_true")
     p.add_argument("--top", type=int, default=60)
 
-    for name in ("seed", "run"):
+    for name in ("seed", "run", "replay"):
         p = sub.add_parser(name)
         p.add_argument("--decay", type=int)
         p.add_argument("--neutralization")
         p.add_argument("--truncation", type=float)
+        for flag in THRESHOLD_FLAGS:
+            p.add_argument(f"--{flag.replace('_', '-')}", dest=flag, type=float, default=None)
+        if name == "replay":
+            p.add_argument("--since-id", type=int, default=0)
+            continue
         if name == "seed":
             p.add_argument("datasets", nargs="+")
             p.add_argument("--max-fields", type=int, default=None)
@@ -206,6 +263,10 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--no-idle-exit", action="store_true")
             p.add_argument("--category", action="append", help="restrict auto-seeding to dataset categories")
             p.add_argument("--tag-submittable", action="store_true", help="tag submittable alphas on BRAIN")
+            p.add_argument("--no-llm", action="store_true", help="disable the LLM research layer even if configured")
+
+    p = sub.add_parser("research", help="run LLM field annotation and hypothesis templates for one dataset")
+    p.add_argument("dataset")
 
     p = sub.add_parser("report")
     p.add_argument("--json", action="store_true")
@@ -224,6 +285,8 @@ COMMANDS = {
     "fields": cmd_fields,
     "seed": cmd_seed,
     "run": cmd_run,
+    "research": cmd_research,
+    "replay": cmd_replay,
     "report": cmd_report,
     "status": cmd_status,
     "check": cmd_check,

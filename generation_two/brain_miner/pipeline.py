@@ -215,8 +215,16 @@ class Pipeline:
             )
         return added
 
-    def enqueue_combos(self, *, min_sharpe: float = 1.2, top_k: int = 12, max_new: int = 30) -> int:
+    def replay(self, *, since_id: int = 0) -> int:
+        """Re-derive follow-ups for finished experiments, e.g. after threshold changes."""
+        added = 0
+        for row in self.store.done_rows(since_id=since_id):
+            added += self.on_result(row)
+        return added
+
+    def enqueue_combos(self, *, min_sharpe: float | None = None, top_k: int = 12, max_new: int = 30) -> int:
         """Pair strong signals from different fields: rank(A) + w * rank(B)."""
+        min_sharpe = self.config.thresholds.combo_min_sharpe if min_sharpe is None else min_sharpe
         rows = self.store.query(
             "SELECT * FROM experiments WHERE status = 'done' AND stage IN (1, 2) AND ABS(sharpe) >= ? "
             "ORDER BY ABS(sharpe) DESC LIMIT ?",

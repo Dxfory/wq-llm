@@ -210,3 +210,22 @@ def test_runner_end_to_end_with_fake_client(setup):
     assert client.checked, "passing alphas must get a submission check"
     assert stats.submittable
     assert (config.data_dir / "report.md").exists()
+
+
+def test_replay_is_idempotent_and_honours_new_thresholds(setup):
+    config, store, pipeline = setup
+    pid = store.add_candidate(
+        "rank(winsorize(ts_backfill(fld_alpha, 120), std=4))",
+        pipeline.base_settings(),
+        expr_hash="h-replay",
+        family="probe:rank",
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="expand",
+    )
+    _done(store, pipeline, pid, sharpe=0.75, fitness=0.35)
+    assert pipeline.replay() == 0
+    config.thresholds.group_stage_sharpe = 0.7
+    first = pipeline.replay()
+    assert first > 0
+    assert pipeline.replay() == 0
