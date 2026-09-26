@@ -48,11 +48,50 @@ python generation_two/scripts/brain_miner.py submit <alpha_id> --confirm   # 手
 
 区域和默认设置可以改，例如 `--region EUR --universe TOP2500`，或 `--decay 4 --neutralization INDUSTRY`。
 
-长时间运行建议放在 tmux 里：
+## 长期运行
+
+用守护脚本，进程崩溃或一轮跑完后会自动重启，按一次 Ctrl-C 才停止：
 
 ```bash
-tmux new -s miner 'python generation_two/scripts/brain_miner.py run --hours 12'
+tmux new -s miner 'HOURS=24 CONCURRENCY=5 generation_two/scripts/run_brain_miner_forever.sh'
 ```
+
+- **停止**：按一次 Ctrl-C 会停止发新任务，最多等 2 分钟让进行中的结果入库后退出；再按一次立即退出。没收尾的模拟会记住地址，下次启动自动续上，不会重复提交。
+- **多个进程**：可以同时跑，但要用不同的 `--data-dir`。顾问账号的并发上限实测是 8 个模拟（一组批量模拟算 1 个），多个进程会共享这 8 个名额，超了会自动退避。例如再开一个 USA TOP1000 进程：
+
+```bash
+tmux new -s miner-top1000 'CONCURRENCY=3 generation_two/scripts/run_brain_miner_forever.sh --universe TOP1000 --data-dir generation_two/brain_miner/data/usa_top1000'
+```
+
+- **监控**：`report` 看通过率和候选榜，`status` 看队列，日志在 `data/logs/miner.log`，每 10 分钟也会写一次 `data/report.md`。日志里出现 `SUBMITTABLE` 就表示有可提交的 alpha，确认后用 `submit <alpha_id> --confirm` 提交。
+
+## 调参
+
+阈值可以在 `run`、`seed`、`replay` 上覆盖：`--expand-sharpe`（字段展开，默认 0.7）、`--group-sharpe`（进入分组阶段，默认 0.8）、`--refine-sharpe`（精修，默认 1.25）、`--combo-sharpe`（组合，默认 1.0）。改完阈值后运行 `replay`，会对已完成的结果按新阈值补生成后续候选。它靠哈希去重，重复执行不会产生重复任务。
+
+内置的效率控制：
+- 每个字段第二阶段以后最多 60 个后续候选（`max_followups_per_field`），避免在已经卡住的信号上反复打转；
+- 每个字段第一次出现有效 Sharpe ≥ 1.25 的分组或精修结果时，会先跑一次提交检查，探测生产相关。超过上限就把字段标为拥挤，跳过它剩下的候选；
+- 待跑探针少于 60 个时，每分钟自动补一个新数据集，保证持续探索。
+
+## 离线假设库
+
+`resources/hypotheses/<region>_<delay>_<universe>.json` 里存放 LLM 离线研究产出的字段标注和经济学假设模板。自动选中某个数据集时，库里有它的模板就会一并入队；也可以手动运行：
+
+```bash
+python generation_two/scripts/brain_miner.py library             # 整个库
+python generation_two/scripts/brain_miner.py library finnews_nlp_scores
+```
+
+这些候选的模板族以 `library:` 开头，可以在 `report` 里和系统模板对比近失率。
+
+## 实测得到的平台规则
+
+- 模拟结果里低于门槛的 `LOW_*`、`HIGH_*`、`IS_LADDER_SHARPE` 会显示为 WARNING，提交检查接口则报 FAIL，所以引擎把这类 WARNING 视为不通过。
+- `CLUSTER_TEST` 在新模拟里是 WARNING，老模拟里是 ERROR，不作为阻断条件。
+- 顾问账号 USA D1 的门槛：Sharpe ≥ 1.58、Fitness ≥ 1.0、最近两年 Sharpe ≥ 1.58，另有子宇宙 Sharpe；CHN 的 Sharpe 门槛是 2.07。
+- 单位校验（`unitHandling=VERIFY`）会拒绝"带单位的字段和无单位常数比较"，例如 `abs(returns) > 0.02`。要写成 `ts_rank(abs(returns), 60) > 0.9` 这类无单位形式。
+- 平台会对完全相同的表达式和设置去重，直接返回已有的 alpha。
 
 ## 可选：接入 LLM
 
