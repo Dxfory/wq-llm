@@ -1,0 +1,242 @@
+"""Command line interface: python generation_two/scripts/brain_miner.py <command>."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import logging.handlers
+import signal
+import sys
+from pathlib import Path
+from typing import Any, Sequence
+
+from .brain_api import BrainClient
+from .catalog import Catalog
+from .config import MinerConfig, load_brain_login
+from .pipeline import Pipeline
+from .report import build_report, render_markdown
+from .store import ExperimentStore
+
+logger = logging.getLogger("brain_miner")
+
+
+def _setup_logging(config: MinerConfig, verbose: bool) -> None:
+    root = logging.getLogger()
+    root.setLevel(logging.DEBUG if verbose else logging.INFO)
+    fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    console = logging.StreamHandler(sys.stdout)
+    console.setFormatter(fmt)
+    root.addHandler(console)
+    config.log_dir.mkdir(parents=True, exist_ok=True)
+    file_handler = logging.handlers.RotatingFileHandler(config.log_dir / "miner.log", maxBytes=20_000_000, backupCount=5)
+    file_handler.setFormatter(fmt)
+    root.addHandler(file_handler)
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
+
+
+def _client(config: MinerConfig) -> BrainClient:
+    email, password = load_brain_login(config.secret_file)
+    client = BrainClient(email, password)
+    client.authenticate()
+    return client
+
+
+def _catalog(args: argparse.Namespace, config: MinerConfig, client: BrainClient | None) -> Catalog:
+    return Catalog(client, config.catalog_dir, args.region, args.delay, args.universe)
+
+
+def _settings_overrides(args: argparse.Namespace) -> dict[str, Any]:
+    overrides: dict[str, Any] = {"region": args.region, "delay": args.delay, "universe": args.universe}
+    for key in ("decay", "neutralization", "truncation"):
+        value = getattr(args, key, None)
+        if value is not None:
+            overrides[key] = value
+    return overrides
+
+
+def cmd_login(args: argparse.Namespace, config: MinerConfig) -> int:
+    client = _client(config)
+    print(json.dumps({"user_id": client.user_id, "permissions": client.permissions}, indent=1))
+    return 0
+
+
+def cmd_catalog(args: argparse.Namespace, config: MinerConfig) -> int:
+    catalog = _catalog(args, config, _client(config))
+    catalog.datasets(refresh=args.refresh)
+    ranked = catalog.ranked_datasets(categories=args.category or None, min_coverage=args.min_coverage)
+    print(f"{'dataset':32s} {'score':>6s} {'value':>5s} {'cover':>5s} {'a/fld':>7s} {'fields':>6s} {'pyr':>4s} category")
+    for s in ranked[: args.top]:
+        print(f"{s.dataset_id:32s} {s.score:6.2f} {s.value_score:5.1f} {s.coverage:5.2f} {s.alpha_per_field:7.1f} {s.field_count:6d} {s.pyramid_multiplier:4.1f} {s.category}")
+    return 0
+
+
+def cmd_fields(args: argparse.Namespace, config: MinerConfig) -> int:
+    catalog = _catalog(args, config, _client(config))
+    fields = catalog.fields(args.dataset, refresh=args.refresh)
+    usable = catalog.usable_fields(args.dataset)
+    print(f"{args.dataset}: {len(fields)} fields, {len(usable)} usable")
+    for f in usable[: args.top]:
+        print(f"  {f['id']:48s} {f['type']:7s} cov={float(f.get('coverage') or 0):.2f} alphas={f.get('alphaCount')} | {(f.get('description') or '')[:80]}")
+    return 0
+
+
+def _pipeline(args: argparse.Namespace, config: MinerConfig, client: BrainClient | None) -> tuple[ExperimentStore, Pipeline, Catalog]:
+    store = ExperimentStore(config.db_path)
+    catalog = _catalog(args, config, client)
+    config.base_settings = config.base_settings.with_overrides(**_settings_overrides(args))
+    return store, Pipeline(store, config, catalog=catalog), catalog
+
+
+def cmd_seed(args: argparse.Namespace, config: MinerConfig) -> int:
+    client = _client(config)
+    store, pipeline, _ = _pipeline(args, config, client)
+    total = 0
+    for dataset_id in args.datasets:
+        total += pipeline.seed_dataset(dataset_id, max_fields=args.max_fields)
+    print(f"enqueued {total} probe candidates; rejected by validator: {pipeline.rejected}")
+    store.close()
+    return 0
+
+
+def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
+    from .runner import MiningRunner
+
+    if args.concurrency:
+        config.max_concurrent = args.concurrency
+    if args.batch_size:
+        config.batch_size = max(1, min(10, args.batch_size))
+    client = _client(config)
+    store, pipeline, _ = _pipeline(args, config, client)
+    runner = MiningRunner(client, store, pipeline, config, tag_submittable=args.tag_submittable)
+
+    def _stop(signum: int, _frame: Any) -> None:
+        logger.warning("signal %d received; finishing in-flight simulations", signum)
+        runner.stop()
+
+    signal.signal(signal.SIGINT, _stop)
+    signal.signal(signal.SIGTERM, _stop)
+    stats = runner.run(
+        max_simulations=args.max_sims,
+        max_hours=args.hours,
+        auto_seed=not args.no_auto_seed,
+        seed_categories=args.category or None,
+        idle_exit=not args.no_idle_exit,
+    )
+    runner.shutdown(wait=False)
+    print(json.dumps(stats.__dict__, indent=1))
+    store.close()
+    return 0
+
+
+def cmd_report(args: argparse.Namespace, config: MinerConfig) -> int:
+    store = ExperimentStore(config.db_path)
+    report = build_report(store)
+    print(json.dumps(report, indent=1, default=str) if args.json else render_markdown(report))
+    store.close()
+    return 0
+
+
+def cmd_status(args: argparse.Namespace, config: MinerConfig) -> int:
+    store = ExperimentStore(config.db_path)
+    print(json.dumps(store.counts_by_status(), indent=1))
+    store.close()
+    return 0
+
+
+def cmd_check(args: argparse.Namespace, config: MinerConfig) -> int:
+    client = _client(config)
+    checks = client.check_alpha(args.alpha_id)
+    for c in checks:
+        print(f"{c.get('name'):32s} {c.get('result'):8s} value={c.get('value')} limit={c.get('limit')}")
+    store = ExperimentStore(config.db_path)
+    row = store.find_by_alpha(args.alpha_id)
+    if row:
+        store.record_submit_check(int(row["id"]), checks)
+    store.close()
+    return 0
+
+
+def cmd_submit(args: argparse.Namespace, config: MinerConfig) -> int:
+    if not args.confirm:
+        print("refusing to submit without --confirm")
+        return 2
+    client = _client(config)
+    result = client.submit_alpha(args.alpha_id)
+    print(json.dumps(result, indent=1)[:2000])
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="brain_miner", description="Typed, resumable WorldQuant BRAIN alpha miner")
+    parser.add_argument("--region", default="USA")
+    parser.add_argument("--delay", type=int, default=1)
+    parser.add_argument("--universe", default="TOP3000")
+    parser.add_argument("--data-dir", type=Path, default=None)
+    parser.add_argument("-v", "--verbose", action="store_true")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("login", help="verify the BRAIN login and show permissions")
+
+    p = sub.add_parser("catalog", help="rank datasets by value, coverage and crowding")
+    p.add_argument("--refresh", action="store_true")
+    p.add_argument("--top", type=int, default=40)
+    p.add_argument("--category", action="append")
+    p.add_argument("--min-coverage", type=float, default=0.5)
+
+    p = sub.add_parser("fields", help="list usable fields of a dataset")
+    p.add_argument("dataset")
+    p.add_argument("--refresh", action="store_true")
+    p.add_argument("--top", type=int, default=60)
+
+    for name in ("seed", "run"):
+        p = sub.add_parser(name)
+        p.add_argument("--decay", type=int)
+        p.add_argument("--neutralization")
+        p.add_argument("--truncation", type=float)
+        if name == "seed":
+            p.add_argument("datasets", nargs="+")
+            p.add_argument("--max-fields", type=int, default=None)
+        else:
+            p.add_argument("--max-sims", type=int, default=None)
+            p.add_argument("--hours", type=float, default=None)
+            p.add_argument("--concurrency", type=int, default=None)
+            p.add_argument("--batch-size", type=int, default=None)
+            p.add_argument("--no-auto-seed", action="store_true")
+            p.add_argument("--no-idle-exit", action="store_true")
+            p.add_argument("--category", action="append", help="restrict auto-seeding to dataset categories")
+            p.add_argument("--tag-submittable", action="store_true", help="tag submittable alphas on BRAIN")
+
+    p = sub.add_parser("report")
+    p.add_argument("--json", action="store_true")
+    sub.add_parser("status")
+    p = sub.add_parser("check", help="run the BRAIN submission check for one alpha")
+    p.add_argument("alpha_id")
+    p = sub.add_parser("submit", help="submit one alpha (manual, requires --confirm)")
+    p.add_argument("alpha_id")
+    p.add_argument("--confirm", action="store_true")
+    return parser
+
+
+COMMANDS = {
+    "login": cmd_login,
+    "catalog": cmd_catalog,
+    "fields": cmd_fields,
+    "seed": cmd_seed,
+    "run": cmd_run,
+    "report": cmd_report,
+    "status": cmd_status,
+    "check": cmd_check,
+    "submit": cmd_submit,
+}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    config = MinerConfig.from_env(data_dir=args.data_dir)
+    _setup_logging(config, args.verbose)
+    return COMMANDS[args.command](args, config)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,320 @@
+"""Continuous, resumable mining loop over BRAIN multi-simulations."""
+
+from __future__ import annotations
+
+import logging
+import threading
+import time
+from collections import defaultdict
+from concurrent.futures import Future, ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Sequence
+
+from .brain_api import BrainClient, BrainError, ConcurrencyLimitError, SimulationOutcome
+from .config import MinerConfig, simulation_payload
+from .fastexpr import canonical_hash
+from .pipeline import Pipeline
+from .report import build_report, render_markdown
+from .scheduler import ThompsonScheduler, arm_key
+from .store import ExperimentStore
+
+logger = logging.getLogger(__name__)
+
+RETRYABLE_MARKERS = ("timed out", "timeout", "http 5", "network", "connection", "failed after", "without an alpha id")
+
+
+def is_retryable(message: str | None) -> bool:
+    text = (message or "").lower()
+    return any(marker in text for marker in RETRYABLE_MARKERS)
+
+
+@dataclass
+class RunStats:
+    launched: int = 0
+    completed: int = 0
+    errors: int = 0
+    submit_checked: int = 0
+    submittable: list[str] = field(default_factory=list)
+    concurrency_backoffs: int = 0
+
+
+class MiningRunner:
+    def __init__(
+        self,
+        client: BrainClient,
+        store: ExperimentStore,
+        pipeline: Pipeline,
+        config: MinerConfig,
+        *,
+        scheduler: ThompsonScheduler | None = None,
+        clock: Callable[[], float] = time.time,
+        sleep: Callable[[float], None] = time.sleep,
+        tag_submittable: bool = False,
+        combo_every: int = 200,
+    ):
+        self.client = client
+        self.store = store
+        self.pipeline = pipeline
+        self.config = config
+        self.scheduler = scheduler or ThompsonScheduler(store)
+        self.clock = clock
+        self.sleep = sleep
+        self.tag_submittable = tag_submittable
+        self.combo_every = combo_every
+        self.stats = RunStats()
+        self.stop_event = threading.Event()
+        self._executor = ThreadPoolExecutor(max_workers=config.max_concurrent + 2, thread_name_prefix="miner")
+        self._active: dict[Future, list[int]] = {}
+        self._check_future: Future | None = None
+        self._backoff_until = 0.0
+        self._slots = config.max_concurrent
+        self._last_report = 0.0
+        self._last_combo_at = 0
+
+    def stop(self) -> None:
+        self.stop_event.set()
+
+    def _resume_running(self) -> None:
+        by_url: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        orphans = []
+        for row in self.store.running():
+            if row.get("sim_url"):
+                by_url[row["sim_url"]].append(row)
+            else:
+                orphans.append(row)
+        for row in orphans:
+            self.store.record_error(int(row["id"]), "interrupted before simulation started", retryable=True)
+        for url, rows in by_url.items():
+            rows.sort(key=lambda r: int(r["id"]))
+            fut = self._executor.submit(self._wait_and_record, url, rows)
+            self._active[fut] = [int(r["id"]) for r in rows]
+        if by_url:
+            logger.info("resumed polling %d in-flight simulations", len(by_url))
+
+    def _next_batch(self) -> list[dict[str, Any]]:
+        pending = self.store.fetch_pending(400)
+        if not pending:
+            return []
+        first = pending[0]
+        key = (first.get("region"), first.get("universe"), first.get("delay"))
+        same = [r for r in pending if (r.get("region"), r.get("universe"), r.get("delay")) == key]
+        return self.scheduler.select(same, self.config.batch_size)
+
+    def _launch(self, rows: Sequence[dict[str, Any]]) -> bool:
+        payloads = [simulation_payload(r["expr"], r["settings"]) for r in rows]
+        ids = [int(r["id"]) for r in rows]
+        try:
+            url = self.client.start_simulations(payloads)
+        except ConcurrencyLimitError:
+            self.stats.concurrency_backoffs += 1
+            self._slots = max(1, len(self._active))
+            self._backoff_until = self.clock() + 30.0
+            logger.info("concurrency limit reached with %d active; backing off", len(self._active))
+            return False
+        except BrainError as exc:
+            if exc.status == 400 and len(rows) > 1:
+                logger.warning("multi-simulation rejected (%s); retrying individually", exc.body[:200])
+                for row in rows:
+                    self._launch([row])
+                return True
+            for exp_id in ids:
+                self.store.record_error(exp_id, f"{exc} {exc.body}".strip(), retryable=is_retryable(str(exc)))
+            self.stats.errors += len(ids)
+            return True
+        self.store.mark_running(ids, url)
+        self.stats.launched += len(ids)
+        fut = self._executor.submit(self._wait_and_record, url, list(rows))
+        self._active[fut] = ids
+        return True
+
+    def _match(self, rows: Sequence[dict[str, Any]], outcomes: Sequence[SimulationOutcome]) -> list[tuple[dict[str, Any], SimulationOutcome]]:
+        if len(outcomes) == len(rows):
+            return list(zip(rows, outcomes))
+        if len(outcomes) == 1:
+            return [(row, outcomes[0]) for row in rows]
+        by_hash = {canonical_hash(r["expr"]): r for r in rows}
+        pairs = []
+        for outcome in outcomes:
+            if outcome.expr:
+                try:
+                    row = by_hash.pop(canonical_hash(outcome.expr), None)
+                except Exception:
+                    row = None
+                if row is not None:
+                    pairs.append((row, outcome))
+        for row in by_hash.values():
+            pairs.append((row, SimulationOutcome(status="ERROR", message="no matching child simulation")))
+        return pairs
+
+    def _wait_and_record(self, url: str, rows: Sequence[dict[str, Any]]) -> None:
+        try:
+            outcomes = self.client.wait_simulation(url, timeout=self.config.sim_timeout)
+        except BrainError as exc:
+            for row in rows:
+                self.store.record_error(int(row["id"]), str(exc), retryable=True)
+            self.stats.errors += len(rows)
+            return
+        for row, outcome in self._match(rows, outcomes):
+            self._record_outcome(row, outcome)
+
+    def _record_outcome(self, row: dict[str, Any], outcome: SimulationOutcome) -> None:
+        exp_id = int(row["id"])
+        if not outcome.ok:
+            message = outcome.message or outcome.status
+            self.store.record_error(exp_id, message, retryable=is_retryable(message))
+            self.store.arm_update(arm_key(row), 0.0)
+            self.stats.errors += 1
+            return
+        try:
+            alpha = self.client.get_alpha(str(outcome.alpha_id))
+        except BrainError as exc:
+            self.store.record_error(exp_id, f"alpha fetch failed: {exc}", retryable=True)
+            self.stats.errors += 1
+            return
+        is_data = alpha.get("is") or {}
+        updated = self.store.record_result(
+            exp_id,
+            alpha_id=str(outcome.alpha_id),
+            is_stats=is_data,
+            checks=list(is_data.get("checks") or []),
+            train=alpha.get("train"),
+            test=alpha.get("test"),
+        )
+        self.stats.completed += 1
+        self.store.arm_update(arm_key(updated), self.pipeline.reward(updated))
+        try:
+            added = self.pipeline.on_result(updated)
+        except Exception:
+            logger.exception("follow-up generation failed for experiment %d", exp_id)
+            added = 0
+        logger.info(
+            "done #%d %s S=%.2f F=%.2f TO=%.3f pass=%s +%d | %s",
+            exp_id,
+            outcome.alpha_id,
+            updated.get("sharpe") or 0.0,
+            updated.get("fitness") or 0.0,
+            updated.get("turnover") or 0.0,
+            bool(updated.get("is_pass")),
+            added,
+            updated.get("expr"),
+        )
+
+    def _collect_finished(self) -> None:
+        finished = [f for f in self._active if f.done()]
+        for fut in finished:
+            self._active.pop(fut, None)
+            exc = fut.exception()
+            if exc:
+                logger.error("simulation worker crashed: %r", exc)
+        if self._check_future is not None and self._check_future.done():
+            exc = self._check_future.exception()
+            if exc:
+                logger.error("submission check failed: %r", exc)
+            self._check_future = None
+        if finished and self.clock() >= self._backoff_until and self._slots < self.config.max_concurrent:
+            self._slots += 1
+
+    def _run_submit_check(self, row: dict[str, Any]) -> None:
+        alpha_id = str(row["alpha_id"])
+        try:
+            checks = self.client.check_alpha(alpha_id, timeout=self.config.check_timeout)
+        except BrainError as exc:
+            logger.warning("submission check for %s failed: %s", alpha_id, exc)
+            self.store.kv_set(f"check_failed:{alpha_id}", str(exc))
+            self.store.record_submit_check(int(row["id"]), [{"name": "CHECK_UNAVAILABLE", "result": "ERROR"}])
+            return
+        updated = self.store.record_submit_check(int(row["id"]), checks)
+        self.stats.submit_checked += 1
+        if updated.get("submittable"):
+            self.stats.submittable.append(alpha_id)
+            logger.warning(
+                "SUBMITTABLE alpha %s S=%.2f F=%.2f self_corr=%s prod_corr=%s | %s",
+                alpha_id,
+                updated.get("sharpe") or 0.0,
+                updated.get("fitness") or 0.0,
+                updated.get("self_corr"),
+                updated.get("prod_corr"),
+                updated.get("expr"),
+            )
+            if self.tag_submittable:
+                try:
+                    self.client.set_alpha_properties(alpha_id, tags=["brain_miner", "submittable"])
+                except BrainError as exc:
+                    logger.warning("tagging %s failed: %s", alpha_id, exc)
+        else:
+            logger.info(
+                "checked %s: not submittable (self_corr=%s prod_corr=%s)",
+                alpha_id,
+                updated.get("self_corr"),
+                updated.get("prod_corr"),
+            )
+
+    def _maybe_submit_check(self) -> None:
+        if self._check_future is not None:
+            return
+        rows = self.store.needs_submit_check(1)
+        if rows:
+            self._check_future = self._executor.submit(self._run_submit_check, rows[0])
+
+    def write_report(self) -> Path:
+        report = build_report(self.store)
+        path = Path(self.config.data_dir) / "report.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(render_markdown(report), encoding="utf-8")
+        return path
+
+    def run(
+        self,
+        *,
+        max_simulations: int | None = None,
+        max_hours: float | None = None,
+        auto_seed: bool = True,
+        seed_categories: Sequence[str] | None = None,
+        idle_exit: bool = True,
+    ) -> RunStats:
+        started = self.clock()
+        deadline = started + max_hours * 3600.0 if max_hours else None
+        self._resume_running()
+        try:
+            while not self.stop_event.is_set():
+                self._collect_finished()
+                now = self.clock()
+                out_of_budget = (max_simulations is not None and self.stats.launched >= max_simulations) or (
+                    deadline is not None and now >= deadline
+                )
+                if out_of_budget and not self._active:
+                    break
+                if not out_of_budget and len(self._active) < self._slots and now >= self._backoff_until:
+                    batch = self._next_batch()
+                    if max_simulations is not None:
+                        batch = batch[: max(0, max_simulations - self.stats.launched)]
+                    if batch:
+                        self._launch(batch)
+                        continue
+                    counts = self.store.counts_by_status()
+                    if auto_seed and counts.get("pending", 0) < self.config.auto_seed_min_pending:
+                        seeded = self.pipeline.auto_seed(categories=seed_categories)
+                        if seeded:
+                            continue
+                    if idle_exit and not self._active and not counts.get("pending", 0) and self._check_future is None:
+                        if not self.store.needs_submit_check(1):
+                            logger.info("nothing left to simulate")
+                            break
+                self._maybe_submit_check()
+                if self.stats.completed - self._last_combo_at >= self.combo_every:
+                    self._last_combo_at = self.stats.completed
+                    added = self.pipeline.enqueue_combos()
+                    if added:
+                        logger.info("enqueued %d combination candidates", added)
+                if now - self._last_report >= self.config.report_every_seconds:
+                    self._last_report = now
+                    self.write_report()
+                self.sleep(1.0)
+        finally:
+            self.write_report()
+        return self.stats
+
+    def shutdown(self, wait: bool = False) -> None:
+        self.stop_event.set()
+        self._executor.shutdown(wait=wait, cancel_futures=not wait)

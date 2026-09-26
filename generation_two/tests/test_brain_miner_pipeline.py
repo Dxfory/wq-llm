@@ -1,0 +1,212 @@
+import itertools
+
+import pytest
+
+from generation_two.brain_miner.brain_api import SimulationOutcome
+from generation_two.brain_miner.config import MinerConfig
+from generation_two.brain_miner.pipeline import URGENT, Pipeline, effective
+from generation_two.brain_miner.runner import MiningRunner, is_retryable
+from generation_two.brain_miner.store import ExperimentStore
+from generation_two.brain_miner.templates import expansion_candidates, group_candidates, probe_candidates, refine_candidates
+
+
+class FakeCatalog:
+    def __init__(self, fields):
+        self._fields = fields
+
+    def field_types(self, dataset_ids=None):
+        return {f["id"]: f["type"] for f in self._fields}
+
+    def usable_fields(self, dataset_id, *, min_coverage=0.3, limit=None):
+        rows = [f for f in self._fields if f["dataset"] == dataset_id]
+        return rows[:limit] if limit else rows
+
+    def ranked_datasets(self, **kwargs):
+        return []
+
+
+FIELDS = [
+    {"id": "fld_alpha", "type": "MATRIX", "dataset": "ds1", "coverage": 0.9},
+    {"id": "fld_beta", "type": "VECTOR", "dataset": "ds1", "coverage": 0.8},
+]
+
+
+@pytest.fixture
+def setup(tmp_path):
+    config = MinerConfig(data_dir=tmp_path)
+    store = ExperimentStore(config.db_path)
+    pipeline = Pipeline(store, config, catalog=FakeCatalog(FIELDS))
+    yield config, store, pipeline
+    store.close()
+
+
+def _done(store, pipeline, exp_id, *, sharpe, fitness, turnover=0.1, checks=None):
+    return store.record_result(
+        exp_id,
+        alpha_id=f"A{exp_id}",
+        is_stats={"sharpe": sharpe, "fitness": fitness, "turnover": turnover, "returns": 0.05, "drawdown": 0.05, "margin": 0.001, "longCount": 1000, "shortCount": 1000},
+        checks=checks if checks is not None else [{"name": "LOW_SHARPE", "result": "FAIL", "limit": 1.58, "value": sharpe}],
+    )
+
+
+def test_effective_sign_flip_depends_on_region():
+    assert effective({"sharpe": -1.4, "fitness": -0.8, "region": "USA"}) == (-1, 1.4, 0.8)
+    assert effective({"sharpe": -1.4, "fitness": -0.8, "region": "CHN"}) == (1, -1.4, -0.8)
+    assert effective({"sharpe": None}) == (1, 0.0, 0.0)
+
+
+def test_templates_are_valid_fastexpr(setup):
+    _, _, pipeline = setup
+    base = "winsorize(ts_backfill(fld_alpha, 120), std=4)"
+    candidates = (
+        probe_candidates("fld_alpha")
+        + probe_candidates("fld_beta", "VECTOR")
+        + expansion_candidates("fld_alpha", sign=-1)
+        + group_candidates(f"ts_rank({base}, 66)")
+        + refine_candidates(
+            f"ts_rank({base}, 66)",
+            ["HIGH_TURNOVER", "LOW_SUB_UNIVERSE_SHARPE", "LOW_SHARPE"],
+            turnover=0.5,
+            settings={"decay": 6, "neutralization": "SUBINDUSTRY"},
+        )
+    )
+    for cand in candidates:
+        result = pipeline.validator.validate(cand.expr)
+        assert result.ok, (cand.expr, result.errors)
+
+
+def test_seed_dataset_enqueues_probes_and_dedupes(setup):
+    _, store, pipeline = setup
+    first = pipeline.seed_dataset("ds1")
+    assert first == 9
+    assert pipeline.seed_dataset("ds1") == 0
+    assert store.kv_get("seeded_datasets") == ["ds1"]
+    rows = store.fetch_pending(50)
+    assert all(r["stage"] == 1 and r["origin"] == "probe" for r in rows)
+    assert all(r["settings"]["region"] == "USA" and r["settings"]["decay"] == 6 for r in rows)
+
+
+def test_negative_usa_probe_spawns_flip_expansion_and_groups(setup):
+    _, store, pipeline = setup
+    pipeline.seed_dataset("ds1")
+    probe = next(r for r in store.fetch_pending(50) if r["family"] == "probe:ts_rank_66" and "fld_alpha" in r["expr"])
+    row = _done(store, pipeline, probe["id"], sharpe=-1.3, fitness=-0.9)
+    added = pipeline.on_result(row)
+    children = store.children_of(probe["id"])
+    assert added == len(children) > 0
+    flips = [c for c in children if c["origin"] == "flip"]
+    assert len(flips) == 1 and flips[0]["priority"] >= URGENT
+    assert flips[0]["expr"].startswith("-")
+    assert any(c["origin"] == "expand" for c in children)
+    assert any(c["origin"] == "group" and "-ts_rank" in c["expr"] for c in children)
+    assert pipeline.on_result(row) == 0
+
+
+def test_negative_chn_probe_is_not_flipped(setup):
+    _, store, pipeline = setup
+    pid = store.add_candidate(
+        "ts_rank(winsorize(ts_backfill(fld_alpha, 120), std=4), 66)",
+        pipeline.base_settings({"region": "CHN", "universe": "TOP2000U"}),
+        expr_hash="h-chn",
+        family="probe:ts_rank_66",
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="probe",
+    )
+    row = _done(store, pipeline, pid, sharpe=-2.0, fitness=-1.0)
+    assert pipeline.on_result(row) == 0
+
+
+def test_strong_group_result_spawns_targeted_refinements(setup):
+    _, store, pipeline = setup
+    pid = store.add_candidate(
+        "group_rank(ts_rank(winsorize(ts_backfill(fld_alpha, 120), std=4), 66), sector)",
+        pipeline.base_settings(),
+        expr_hash="h-group",
+        stage=2,
+        family="group:group_rank:sector",
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="group",
+    )
+    checks = [
+        {"name": "LOW_SHARPE", "result": "PASS", "limit": 1.58, "value": 1.7},
+        {"name": "LOW_FITNESS", "result": "FAIL", "limit": 1.0, "value": 0.8},
+        {"name": "HIGH_TURNOVER", "result": "PASS", "limit": 0.7, "value": 0.45},
+    ]
+    row = _done(store, pipeline, pid, sharpe=1.7, fitness=0.8, turnover=0.45, checks=checks)
+    assert pipeline.reward(row) > 0
+    added = pipeline.on_result(row)
+    children = store.children_of(pid)
+    assert added == len(children) > 0
+    assert all(c["stage"] == 3 and c["priority"] >= URGENT for c in children)
+    assert any("trade_when" in c["expr"] for c in children)
+    assert any(c["settings"]["decay"] != 6 for c in children)
+
+
+def test_is_retryable_classification():
+    assert is_retryable("polling /simulations/x timed out after 3600s")
+    assert is_retryable("BRAIN GET /x failed after 8 attempts (HTTP 503)")
+    assert not is_retryable('Attempted to use unknown variable "foo"')
+
+
+class FakeClient:
+    def __init__(self, sharpe_for):
+        self.sharpe_for = sharpe_for
+        self.batches = {}
+        self.counter = itertools.count(1)
+        self.checked = []
+
+    def start_simulations(self, payloads):
+        url = f"https://api.worldquantbrain.com/simulations/p{next(self.counter)}"
+        self.batches[url] = [p["regular"] for p in payloads]
+        return url
+
+    def wait_simulation(self, url, *, timeout=0):
+        return [SimulationOutcome(status="COMPLETE", alpha_id=f"AL{abs(hash(e)) % 10**8}", expr=e) for e in self.batches[url]]
+
+    def get_alpha(self, alpha_id):
+        expr = next(e for batch in self.batches.values() for e in batch if f"AL{abs(hash(e)) % 10**8}" == alpha_id)
+        sharpe = self.sharpe_for(expr)
+        passing = sharpe >= 1.6
+        checks = [
+            {"name": "LOW_SHARPE", "result": "PASS" if passing else "FAIL", "limit": 1.58, "value": sharpe},
+            {"name": "LOW_FITNESS", "result": "PASS" if passing else "FAIL", "limit": 1.0, "value": sharpe * 0.8},
+        ]
+        return {"is": {"sharpe": sharpe, "fitness": sharpe * 0.8, "turnover": 0.12, "returns": 0.08, "drawdown": 0.04, "margin": 0.001, "longCount": 1500, "shortCount": 1500, "checks": checks}, "train": {"sharpe": sharpe}, "test": {"sharpe": sharpe}}
+
+    def check_alpha(self, alpha_id, *, timeout=0):
+        self.checked.append(alpha_id)
+        return [
+            {"name": "SELF_CORRELATION", "result": "PASS", "value": 0.3, "limit": 0.7},
+            {"name": "PROD_CORRELATION", "result": "PASS", "value": 0.5, "limit": 0.7},
+        ]
+
+    def set_alpha_properties(self, *args, **kwargs):
+        pass
+
+
+def test_runner_end_to_end_with_fake_client(setup):
+    config, store, pipeline = setup
+    config.max_concurrent = 2
+    config.report_every_seconds = 0
+
+    def sharpe_for(expr):
+        if "fld_alpha" in expr and "group_" in expr:
+            return 1.9
+        if "fld_alpha" in expr:
+            return 1.1
+        return 0.2
+
+    client = FakeClient(sharpe_for)
+    pipeline.seed_dataset("ds1")
+    runner = MiningRunner(client, store, pipeline, config, sleep=lambda s: None)
+    stats = runner.run(max_simulations=200, auto_seed=False)
+    runner.shutdown(wait=True)
+    counts = store.counts_by_status()
+    assert counts.get("error", 0) == 0
+    assert stats.completed == counts.get("done", 0) > 9
+    assert store.query("SELECT COUNT(*) AS n FROM experiments WHERE stage = 2")[0]["n"] > 0
+    assert client.checked, "passing alphas must get a submission check"
+    assert stats.submittable
+    assert (config.data_dir / "report.md").exists()

@@ -1,0 +1,251 @@
+"""Result-driven follow-up logic for the mining loop."""
+
+from __future__ import annotations
+
+import logging
+import threading
+from typing import Any, Iterable, Mapping, Sequence
+
+from .catalog import Catalog
+from .config import COST_ASYMMETRIC_REGIONS, MinerConfig
+from .fastexpr import canonical_hash, negate
+from .store import ExperimentStore
+from .templates import (
+    Candidate,
+    combo_candidates,
+    expansion_candidates,
+    group_candidates,
+    probe_candidates,
+    refine_candidates,
+)
+from .typesys import ExpressionValidator
+
+logger = logging.getLogger(__name__)
+
+URGENT = 100.0
+
+
+def effective(row: Mapping[str, Any]) -> tuple[int, float, float]:
+    """Sign and metrics after the free sign flip (not free where PnL includes costs)."""
+    sharpe = row.get("sharpe")
+    fitness = row.get("fitness") or 0.0
+    if sharpe is None:
+        return 1, 0.0, 0.0
+    if sharpe < 0 and row.get("region") not in COST_ASYMMETRIC_REGIONS:
+        return -1, -float(sharpe), -float(fitness)
+    return 1, float(sharpe), float(fitness)
+
+
+class Pipeline:
+    def __init__(
+        self,
+        store: ExperimentStore,
+        config: MinerConfig,
+        *,
+        catalog: Catalog | None = None,
+        validator: ExpressionValidator | None = None,
+    ):
+        self.store = store
+        self.config = config
+        self.catalog = catalog
+        self._lock = threading.RLock()
+        self.field_types: dict[str, str] = dict(catalog.field_types()) if catalog else {}
+        self.validator = validator or ExpressionValidator(
+            self.field_types, max_lookback=config.max_lookback, max_operators=config.max_operators
+        )
+        self.rejected = 0
+
+    def register_fields(self, field_types: Mapping[str, str]) -> None:
+        with self._lock:
+            new = {k: v for k, v in field_types.items() if self.field_types.get(k) != v}
+            if new:
+                self.field_types.update(new)
+                self.validator = self.validator.with_fields(new)
+
+    def base_settings(self, overrides: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        settings = self.config.base_settings.as_dict()
+        settings.update({k: v for k, v in (overrides or {}).items() if v is not None})
+        return settings
+
+    def enqueue(
+        self,
+        candidates: Iterable[Candidate],
+        *,
+        base_settings: Mapping[str, Any],
+        dataset_id: str | None,
+        parent_id: int | None = None,
+        limit: int | None = None,
+    ) -> int:
+        items = []
+        with self._lock:
+            validator = self.validator
+        for cand in candidates:
+            result = validator.validate(cand.expr)
+            if not result.ok:
+                self.rejected += 1
+                logger.debug("rejected candidate %s: %s", cand.expr, "; ".join(result.errors))
+                continue
+            settings = {**dict(base_settings), **dict(cand.settings_overrides)}
+            items.append(
+                {
+                    "expr": result.canonical,
+                    "settings": settings,
+                    "expr_hash": canonical_hash(result.canonical),
+                    "stage": cand.stage,
+                    "family": cand.family,
+                    "dataset_id": dataset_id,
+                    "fields": list(cand.fields) or list(result.fields),
+                    "parent_id": parent_id,
+                    "origin": cand.origin,
+                    "priority": cand.priority,
+                }
+            )
+            if limit is not None and len(items) >= limit:
+                break
+        return self.store.add_candidates(items) if items else 0
+
+    def seed_dataset(
+        self,
+        dataset_id: str,
+        *,
+        max_fields: int | None = None,
+        settings_overrides: Mapping[str, Any] | None = None,
+        min_coverage: float = 0.3,
+    ) -> int:
+        if self.catalog is None:
+            raise RuntimeError("seeding requires a catalog")
+        fields = self.catalog.usable_fields(dataset_id, min_coverage=min_coverage, limit=max_fields)
+        self.register_fields({str(f["id"]): str(f["type"]) for f in fields})
+        settings = self.base_settings(settings_overrides)
+        added = 0
+        for f in fields:
+            added += self.enqueue(
+                probe_candidates(str(f["id"]), str(f["type"]), dataset_id=dataset_id),
+                base_settings=settings,
+                dataset_id=dataset_id,
+            )
+        seeded = set(self.store.kv_get("seeded_datasets", []) or [])
+        seeded.add(dataset_id)
+        self.store.kv_set("seeded_datasets", sorted(seeded))
+        logger.info("seeded %s: %d fields, %d probe candidates", dataset_id, len(fields), added)
+        return added
+
+    def auto_seed(
+        self,
+        *,
+        max_fields: int | None = None,
+        categories: Sequence[str] | None = None,
+        exclude: Iterable[str] = (),
+    ) -> str | None:
+        if self.catalog is None:
+            return None
+        seeded = set(self.store.kv_get("seeded_datasets", []) or []) | set(exclude)
+        for ds in self.catalog.ranked_datasets(categories=categories, exclude=seeded):
+            added = self.seed_dataset(ds.dataset_id, max_fields=max_fields or self.config.auto_seed_fields_per_dataset)
+            if added:
+                return ds.dataset_id
+        return None
+
+    def reward(self, row: Mapping[str, Any]) -> float:
+        if row.get("status") != "done":
+            return 0.0
+        if row.get("is_pass"):
+            return 1.0
+        _, sharpe, fitness = effective(row)
+        t = self.config.thresholds
+        if sharpe >= t.near_pass_sharpe and fitness >= t.near_pass_fitness:
+            return 0.7
+        if sharpe >= t.group_stage_sharpe:
+            return 0.4
+        if sharpe >= t.probe_expand_sharpe:
+            return 0.2
+        return 0.0
+
+    def on_result(self, row: Mapping[str, Any]) -> int:
+        if row.get("status") != "done" or row.get("sharpe") is None:
+            return 0
+        t = self.config.thresholds
+        sign, sharpe, fitness = effective(row)
+        settings = dict(row.get("settings") or {})
+        fields = list(row.get("fields") or [])
+        dataset_id = row.get("dataset_id")
+        stage = int(row.get("stage") or 1)
+        origin = row.get("origin") or ""
+        turnover = row.get("turnover")
+        expr = str(row["expr"])
+        signed = negate(expr) if sign < 0 else expr
+        parent = int(row["id"])
+        cap = self.config.max_children_per_parent
+        added = 0
+
+        if sign < 0 and sharpe >= t.group_stage_sharpe:
+            flip = Candidate(signed, stage=stage, origin="flip", family=f"flip:{row.get('family') or '-'}", priority=URGENT + sharpe, fields=tuple(fields))
+            added += self.enqueue([flip], base_settings=settings, dataset_id=dataset_id, parent_id=parent)
+
+        if origin == "probe" and sharpe >= t.probe_expand_sharpe and fields:
+            field_id = fields[0]
+            key = f"expanded:{row.get('region')}:{field_id}"
+            if not self.store.kv_get(key):
+                self.store.kv_set(key, parent)
+                added += self.enqueue(
+                    expansion_candidates(field_id, self.field_types.get(field_id, "MATRIX"), sign=sign, priority=10.0 + 10.0 * sharpe),
+                    base_settings=settings,
+                    dataset_id=dataset_id,
+                    parent_id=parent,
+                    limit=self.config.max_expansions_per_field,
+                )
+
+        if stage == 1 and sharpe >= t.group_stage_sharpe and fitness >= t.group_stage_fitness and (turnover or 0.0) <= t.max_turnover:
+            added += self.enqueue(
+                group_candidates(signed, fields=fields, priority=50.0 + 10.0 * sharpe),
+                base_settings=settings,
+                dataset_id=dataset_id,
+                parent_id=parent,
+                limit=cap,
+            )
+
+        if stage in (1, 2) and sharpe >= t.refine_stage_sharpe and not row.get("is_pass"):
+            fails = [f for f in (row.get("fail_names") or "").split(",") if f]
+            added += self.enqueue(
+                refine_candidates(signed, fails, turnover=turnover, settings=settings, fields=fields, priority=URGENT + sharpe),
+                base_settings=settings,
+                dataset_id=dataset_id,
+                parent_id=parent,
+                limit=cap,
+            )
+        return added
+
+    def enqueue_combos(self, *, min_sharpe: float = 1.2, top_k: int = 12, max_new: int = 30) -> int:
+        """Pair strong signals from different fields: rank(A) + w * rank(B)."""
+        rows = self.store.query(
+            "SELECT * FROM experiments WHERE status = 'done' AND stage IN (1, 2) AND ABS(sharpe) >= ? "
+            "ORDER BY ABS(sharpe) DESC LIMIT ?",
+            (min_sharpe, top_k * 4),
+        )
+        strong: list[tuple[str, dict[str, Any]]] = []
+        seen_fields: set[str] = set()
+        for row in rows:
+            sign, sharpe, fitness = effective(row)
+            if sharpe < min_sharpe or (row.get("turnover") or 0.0) > self.config.thresholds.max_turnover:
+                continue
+            fields = tuple(row.get("fields") or [])
+            if not fields or fields[0] in seen_fields:
+                continue
+            seen_fields.add(fields[0])
+            strong.append((negate(row["expr"]) if sign < 0 else row["expr"], row))
+            if len(strong) >= top_k:
+                break
+        added = 0
+        for i, (primary, prow) in enumerate(strong):
+            for secondary, srow in strong[i + 1 :]:
+                if prow.get("region") != srow.get("region") or prow.get("dataset_id") == srow.get("dataset_id"):
+                    continue
+                added += self.enqueue(
+                    combo_candidates(primary, secondary, fields=tuple(prow.get("fields") or []) + tuple(srow.get("fields") or []), priority=60.0),
+                    base_settings=prow.get("settings") or self.base_settings(),
+                    dataset_id=prow.get("dataset_id"),
+                    parent_id=int(prow["id"]),
+                )
+                if added >= max_new:
+                    return added
+        return added
