@@ -1,0 +1,215 @@
+{
+  "batch_id": "hypothesis_batch_019",
+  "rows": [
+    {
+      "alpha_id": "VkazeJgM",
+      "consultant_screen_pass": true,
+      "error_message": "",
+      "expression": "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))",
+      "followup_allowed": false,
+      "judge_next_step": "stop_for_platform_checks",
+      "metrics": {
+        "drawdown": 0.1047,
+        "fitness": 1.38,
+        "long_count": 1446,
+        "return_drawdown": 0.8653,
+        "returns": 0.0906,
+        "sharpe": 1.62,
+        "short_count": 1491,
+        "turnover": 0.1219
+      },
+      "needs_user_confirmation": true,
+      "next_step": "pe_carrier_cluster_closed",
+      "note": "LOW_SHARPE, LOW_FITNESS, turnover, weight, subuniverse, and IS_LADDER_SHARPE PASS. CLUSTER_TEST WARNING 1.05 versus 1.58. The 0.10 reversal weight is closed. Not submitted.",
+      "platform_stage": "IS",
+      "platform_status": "UNSUBMITTED",
+      "probe_pass": true,
+      "role": "pe_carrier_blend",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "INDUSTRY",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "pe_carrier_consultant_screen",
+      "visible_checks": [
+        {
+          "limit": 1.58,
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.62
+        },
+        {
+          "limit": 1.0,
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "value": 1.38
+        },
+        {
+          "limit": 0.01,
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.1219
+        },
+        {
+          "limit": 0.7,
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.1219
+        },
+        {
+          "limit": null,
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null
+        },
+        {
+          "limit": 0.7,
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 0.74
+        },
+        {
+          "limit": 2.02,
+          "name": "IS_LADDER_SHARPE",
+          "result": "PASS",
+          "value": 2.12
+        },
+        {
+          "limit": 1.58,
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 1.05
+        }
+      ],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": [
+        {
+          "sharpe": 3.71,
+          "year": "2014"
+        },
+        {
+          "sharpe": 1.49,
+          "year": "2015"
+        },
+        {
+          "sharpe": 1.29,
+          "year": "2016"
+        },
+        {
+          "sharpe": 1.08,
+          "year": "2017"
+        },
+        {
+          "sharpe": -0.03,
+          "year": "2018"
+        },
+        {
+          "sharpe": 0.85,
+          "year": "2019"
+        },
+        {
+          "sharpe": 1.54,
+          "year": "2020"
+        },
+        {
+          "sharpe": 2.75,
+          "year": "2021"
+        },
+        {
+          "sharpe": 2.03,
+          "year": "2022"
+        },
+        {
+          "sharpe": 2.59,
+          "year": "2023"
+        }
+      ]
+    },
+    {
+      "alpha_id": "",
+      "consultant_screen_pass": false,
+      "error_message": "failed_to_submit_simulation",
+      "expression": "rank(-ts_mean(returns, 5))",
+      "followup_allowed": false,
+      "metrics": {
+        "drawdown": null,
+        "fitness": null,
+        "long_count": null,
+        "return_drawdown": null,
+        "returns": null,
+        "sharpe": null,
+        "short_count": null,
+        "turnover": null
+      },
+      "needs_user_confirmation": false,
+      "next_step": "fast_factors_rejected",
+      "note": "The platform rejected neutralization FAST_FACTORS before simulation. That neutralization is closed.",
+      "platform_stage": null,
+      "platform_status": null,
+      "probe_pass": false,
+      "role": "fast_factors_reversal",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "FAST_FACTORS",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_failed",
+      "submit_allowed": false,
+      "verdict": "simulation_failed",
+      "visible_checks": [],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": []
+    },
+    {
+      "alpha_id": "0mXg5Mm8",
+      "consultant_screen_pass": false,
+      "error_message": "",
+      "expression": "rank(-accruals_percentage_earnings)",
+      "followup_allowed": false,
+      "metrics": {
+        "drawdown": 0.1158,
+        "fitness": 0.06,
+        "long_count": 1281,
+        "return_drawdown": 0.0596,
+        "returns": 0.0069,
+        "sharpe": 0.26,
+        "short_count": 1264,
+        "turnover": 0.0221
+      },
+      "needs_user_confirmation": false,
+      "next_step": "accruals_closed",
+      "note": "Sharpe 0.26 misses the absolute gate. Page checks were not fetched. Closed.",
+      "platform_stage": null,
+      "platform_status": null,
+      "probe_pass": false,
+      "role": "accruals_level",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "INDUSTRY",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "new_thesis_rejected",
+      "visible_checks": [],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": []
+    }
+  ],
+  "submit_allowed": false,
+  "webpage_visible_consultant_passes": 0
+}

@@ -10,6 +10,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     SURPRISE_EXPRESSION,
     SURPRISE_RANK_EXPRESSION,
     build_carrier_wave,
+    build_cluster_break_wave,
     build_decay_probe,
     build_gap_close_wave,
     build_neutralization_probe,
@@ -29,6 +30,9 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_surprise_rank_probe,
     judge_accruals,
     judge_decay_probe,
+    judge_goodwill,
+    judge_pe_goodwill,
+    judge_pe_rerate,
     judge_decay_stability,
     judge_fast_factors_reversal,
     judge_pe_carrier,
@@ -997,6 +1001,98 @@ def test_gap_close_wave_changes_one_variable_per_row():
     assert closed["verdict"] == "new_thesis_rejected"
     assert closed["next_step"] == "accruals_closed"
     assert closed["submit_allowed"] is False
+
+
+def test_cluster_break_wave_uses_one_window_and_one_weight():
+    bundle = build_cluster_break_wave(seed=1)
+    rows = bundle["wave1"]
+    assert [row["expression"] for row in rows] == [
+        "rank(-ts_zscore(diff_current_vs_hist_pe_ratio, 60))",
+        "rank(-oth466_a_bi)",
+        "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-oth466_a_bi)",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["INDUSTRY", "INDUSTRY", "INDUSTRY"]
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["decay"] == 0
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    missed = judge_pe_rerate(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "INDUSTRY", "decay": 0},
+            sharpe=1.40,
+            fitness=1.10,
+            returns=0.08,
+            turnover=0.10,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert missed["verdict"] == "pe_rerate_closed"
+    assert missed["submit_allowed"] is False
+    screened = judge_pe_rerate(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "INDUSTRY", "decay": 0},
+            sharpe=1.70,
+            fitness=1.10,
+            returns=0.08,
+            turnover=0.10,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert screened["verdict"] == "pe_rerate_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
+    quiet = judge_goodwill(
+        _metrics(
+            expression=rows[1]["expression"],
+            sharpe=0.20,
+            fitness=0.05,
+            returns=0.01,
+            turnover=0.05,
+            long_count=800,
+            short_count=700,
+            drawdown=0.10,
+        )
+    )
+    assert quiet["verdict"] == "new_thesis_rejected"
+    assert quiet["next_step"] == "goodwill_closed"
+    assert quiet["submit_allowed"] is False
+    blend = judge_pe_goodwill(
+        _metrics(
+            expression=rows[2]["expression"],
+            settings={"neutralization": "INDUSTRY", "decay": 0},
+            sharpe=1.70,
+            fitness=1.10,
+            returns=0.08,
+            turnover=0.10,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert blend["verdict"] == "pe_goodwill_consultant_screen"
+    assert blend["submit_allowed"] is False
+    assert (
+        judge_pe_goodwill(
+            _metrics(
+                expression=rows[0]["expression"],
+                settings={"neutralization": "INDUSTRY", "decay": 0},
+                sharpe=1.70,
+                fitness=1.10,
+                returns=0.08,
+                turnover=0.10,
+            )
+        )["verdict"]
+        == "wrong_expression"
+    )
 
 
 def test_consultant_screen_does_not_submit():

@@ -1650,6 +1650,136 @@ def judge_accruals(record: Dict[str, Any]) -> Dict[str, Any]:
     return decision
 
 
+PE_CHANGE_EXPRESSION = "rank(-ts_zscore(diff_current_vs_hist_pe_ratio, 60))"
+GOODWILL_EXPRESSION = "rank(-oth466_a_bi)"
+PE_GOODWILL_EXPRESSION = "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-oth466_a_bi)"
+CLUSTER_BREAK_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_020_0001",
+        "role": "pe_rerate",
+        "expression": PE_CHANGE_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "A 60-day re-rating of own-history P/E is a change, not the level that still fails the cluster test.",
+    },
+    {
+        "queue_id": "hypothesis_batch_020_0002",
+        "role": "goodwill_impairment",
+        "expression": GOODWILL_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "A larger goodwill or intangibles impairment is lower quality. The field has coverage 1 and few alphas.",
+    },
+    {
+        "queue_id": "hypothesis_batch_020_0003",
+        "role": "pe_goodwill_blend",
+        "expression": PE_GOODWILL_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "Own-history P/E already passes every hard check except cluster. A 0.10 impairment rank is the diversifier.",
+    },
+)
+
+
+def build_cluster_break_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One P/E change, one impairment rank, and one 0.10 blend. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in CLUSTER_BREAK_WAVE
+    ]
+    policy = _policy("usa_d1_cluster_break_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_020",
+        "hypothesis_id": "usa_d1_cluster_break_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "One 60-day window and one 0.10 weight. No second window, decay, or submission follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in CLUSTER_BREAK_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def _judge_pe_screen(record: Dict[str, Any], expression: str, label: str) -> Dict[str, Any]:
+    decision = _scoped_probe(record, expression=expression, neutralization="INDUSTRY", decay=0)
+    if decision is not None:
+        return decision
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    deltas = {
+        "sharpe_delta": sharpe - PE_HISTORY["sharpe"],
+        "fitness_delta": fitness - PE_HISTORY["fitness"],
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+    }
+    consultant = _consultant(record)
+    decision = _decision(f"{label}_closed", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > CONSULTANT_SCREEN["sharpe_gt"] and fitness > CONSULTANT_SCREEN["fitness_gt"]:
+        decision["verdict"] = f"{label}_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    decision["verdict"] = f"{label}_closed"
+    decision["next_step"] = f"{label}_closed"
+    return decision
+
+
+def judge_pe_rerate(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The 60-day P/E change must clear Sharpe and Fitness. Submit stays off."""
+
+    return _judge_pe_screen(record, PE_CHANGE_EXPRESSION, "pe_rerate")
+
+
+def judge_pe_goodwill(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The impairment overlay must keep the P/E screen. Submit stays off."""
+
+    return _judge_pe_screen(record, PE_GOODWILL_EXPRESSION, "pe_goodwill")
+
+
+def judge_goodwill(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the impairment rank. Submit stays off."""
+
+    decision = _judge_ranked_level(record, GOODWILL_EXPRESSION)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop", "wrong_expression"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "goodwill_closed" if verdict != "wrong_expression" else "simulation_incomplete"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
