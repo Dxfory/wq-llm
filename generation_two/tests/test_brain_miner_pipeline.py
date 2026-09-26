@@ -429,3 +429,27 @@ def test_auto_seed_prefers_under_represented_categories(setup):
     pipeline.seed_dataset("m1")
     assert pipeline.auto_seed() == "f1"
     assert pipeline.auto_seed() == "m2"
+
+
+def test_high_self_correlation_also_marks_field_crowded(setup):
+    _, store, pipeline = setup
+    pipeline.seed_dataset("ds1")
+    gid = store.add_candidate(
+        "group_rank(rank(winsorize(ts_backfill(fld_alpha, 120), std=4)), sector)",
+        pipeline.base_settings(),
+        expr_hash="h-self",
+        stage=2,
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="group",
+    )
+    _done(store, pipeline, gid, sharpe=1.6, fitness=1.3)
+    checked = store.record_submit_check(
+        gid,
+        [
+            {"name": "SELF_CORRELATION", "result": "FAIL", "limit": 0.7, "value": 0.76},
+            {"name": "PROD_CORRELATION", "result": "PENDING"},
+        ],
+    )
+    assert pipeline.apply_correlation(checked) > 0
+    assert pipeline.is_crowded(checked)

@@ -232,7 +232,7 @@ class BrainClient:
         return self.get_json(f"/alphas/{alpha_id}")
 
     def check_alpha(
-        self, alpha_id: str, *, timeout: float = 900.0, pending_retries: int = 6, pending_wait: float = 10.0
+        self, alpha_id: str, *, timeout: float = 900.0, pending_retries: int = 12, pending_wait: float = 15.0
     ) -> list[dict[str, Any]]:
         """Submission check; correlation checks can come back PENDING without Retry-After, so re-poll."""
         checks: list[dict[str, Any]] = []

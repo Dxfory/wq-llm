@@ -217,30 +217,41 @@ class Pipeline:
             self.store.kv_set(self._field_key("corr_probe", row, f), int(row["id"]))
 
     def apply_correlation(self, row: Mapping[str, Any]) -> int:
-        """Record PROD_CORRELATION per field; crowded fields stop spending budget."""
-        checks = row.get("submit_checks") or []
-        prod = next((c for c in checks if c.get("name") == "PROD_CORRELATION"), None)
+        """Record SELF/PROD_CORRELATION per field; fields over either limit stop spending budget."""
+        checks = {c.get("name"): c for c in row.get("submit_checks") or []}
+        fields = list(row.get("fields") or [])
+        over = []
+        for name in ("PROD_CORRELATION", "SELF_CORRELATION"):
+            check = checks.get(name)
+            if check is None or check.get("value") is None:
+                continue
+            value = float(check["value"])
+            for f in fields:
+                self.store.kv_set(self._field_key(name.lower(), row, f), value)
+            if check.get("result") == "FAIL" or value > float(check.get("limit") or 0.7):
+                over.append(f"{name} {value}")
+        if over:
+            skipped = 0
+            for f in fields:
+                self.store.kv_set(self._field_key("crowded", row, f), True)
+                skipped += self.store.skip_pending_with_field(f, "crowded: " + ", ".join(over))
+            return skipped
+        prod = checks.get("PROD_CORRELATION")
         if prod is None or prod.get("value") is None:
-            for f in row.get("fields") or []:
+            for f in fields:
                 attempts_key = self._field_key("corr_probe_attempts", row, f)
                 attempts = int(self.store.kv_get(attempts_key) or 0) + 1
                 self.store.kv_set(attempts_key, attempts)
                 if attempts < 3:
                     self.store.kv_set(self._field_key("corr_probe", row, f), None)
-            return 0
-        limit = float(prod.get("limit") or 0.7)
-        skipped = 0
-        for f in row.get("fields") or []:
-            self.store.kv_set(self._field_key("prod_corr", row, f), float(prod["value"]))
-            if prod.get("result") == "FAIL" or float(prod["value"]) > limit:
-                self.store.kv_set(self._field_key("crowded", row, f), True)
-                skipped += self.store.skip_pending_with_field(f, f"crowded: PROD_CORRELATION {prod['value']}")
-        return skipped
+        return 0
 
     def reapply_correlations(self) -> int:
         """Apply stored PROD_CORRELATION results (e.g. checks recorded before pruning existed)."""
         skipped = 0
-        for row in self.store.query("SELECT * FROM experiments WHERE checked_at IS NOT NULL AND prod_corr IS NOT NULL"):
+        for row in self.store.query(
+            "SELECT * FROM experiments WHERE checked_at IS NOT NULL AND (prod_corr IS NOT NULL OR self_corr IS NOT NULL)"
+        ):
             skipped += self.apply_correlation(row)
         return skipped
 

@@ -276,7 +276,7 @@ class MiningRunner:
     def _maybe_submit_check(self) -> None:
         if self._check_future is not None:
             return
-        rows = self.store.needs_submit_check(1)
+        rows = [r for r in self.store.needs_submit_check(50) if not self.pipeline.is_crowded(r)][:1]
         if not rows:
             with self._corr_lock:
                 while self._corr_queue and not rows:
@@ -375,7 +375,7 @@ class MiningRunner:
                             self._research_dataset(seeded)
                             continue
                     if idle_exit and not self._active and not counts.get("pending", 0) and self._check_future is None:
-                        if not self.store.needs_submit_check(1) and not self._corr_queue:
+                        if not [r for r in self.store.needs_submit_check(50) if not self.pipeline.is_crowded(r)] and not self._corr_queue:
                             logger.info("nothing left to simulate")
                             break
                 self._maybe_submit_check()
