@@ -8,6 +8,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     REVISION_EXPRESSION,
     REVISION_SCORE_EXPRESSION,
     SURPRISE_EXPRESSION,
+    SURPRISE_RANK_EXPRESSION,
     build_decay_probe,
     build_neutralization_probe,
     build_revision_probe,
@@ -15,11 +16,13 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_revision_score_probe,
     build_roa_probe,
     build_surprise_probe,
+    build_surprise_rank_probe,
     judge_decay_probe,
     judge_decay_stability,
     judge_neutralization_probe,
     judge_new_thesis,
     judge_revision_score,
+    judge_surprise_rank,
 )
 from generation_two.tools.run_controlled_simulation_queue import map_simulation_settings, validate_queue_row
 
@@ -174,6 +177,103 @@ def test_revision_score_keeps_submit_off_and_flags_a_strong_inverse():
     assert yield_row["expression"] == "rank(earnings_yield_smartest_fy1)"
     assert yield_row["settings"]["decay"] == 0
     assert build_roa_probe(seed=1)["wave1"][0]["expression"] == "rank(anl44_roa_best_eeps_cur_yr)"
+
+
+def test_surprise_rank_changes_only_the_shell_and_closes_on_a_miss():
+    bundle = build_surprise_rank_probe(seed=1)
+    assert len(bundle["wave1"]) == 1
+    row = bundle["wave1"][0]
+    assert row["expression"] == SURPRISE_RANK_EXPRESSION
+    assert row["expression"] == "rank(anl10_cpsfq1_pred_surps_v2_2364)"
+    assert SURPRISE_EXPRESSION not in row["expression"]
+    assert row["settings"]["decay"] == 0
+    assert row["settings"]["neutralization"] == "INDUSTRY"
+    assert row["settings"]["truncation"] == 0.08
+    assert row["settings"]["pasteurization"] == "On"
+    assert row["settings"]["region"] == "USA"
+    assert row["settings"]["universe"] == "TOP3000"
+    assert row["settings"]["delay"] == 1
+    assert row["auto_submit_allowed"] is False
+    assert bundle["policy"]["max_batch_size"] == 1
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert bundle["card"]["parent"]["alpha_id"] == "0mXgn9mv"
+    assert validate_queue_row(row) == []
+    mapped = map_simulation_settings(row["settings"])
+    assert mapped.decay == 0
+    assert mapped.neutralization == "INDUSTRY"
+    assert mapped.nanHandling == "OFF"
+    assert mapped.testPeriod == "P5Y0M0D"
+
+    passed = judge_surprise_rank(
+        _metrics(
+            expression=SURPRISE_RANK_EXPRESSION,
+            sharpe=0.70,
+            fitness=0.25,
+            returns=0.03,
+            turnover=0.20,
+            long_count=800,
+            short_count=700,
+            drawdown=0.02,
+        )
+    )
+    assert passed["verdict"] == "score_candidate"
+    assert passed["submit_allowed"] is False
+    assert passed["followup_allowed"] is False
+    assert passed["next_step"] == "stop_for_stage_success"
+    assert passed["needs_user_confirmation"] is True
+
+    fragile = judge_surprise_rank(
+        _metrics(
+            expression=SURPRISE_RANK_EXPRESSION,
+            sharpe=0.70,
+            fitness=0.34,
+            returns=0.0527,
+            turnover=0.0342,
+            long_count=1389,
+            short_count=1550,
+            drawdown=0.4168,
+        )
+    )
+    assert fragile["verdict"] == "score_fragile_stop"
+    assert fragile["followup_allowed"] is False
+    assert fragile["next_step"] == "surprise_level_closed"
+    assert fragile["submit_allowed"] is False
+
+    missed = judge_surprise_rank(
+        _metrics(
+            expression=SURPRISE_RANK_EXPRESSION,
+            sharpe=0.53,
+            fitness=0.34,
+            returns=0.05,
+            turnover=0.04,
+            long_count=800,
+            short_count=700,
+            drawdown=0.20,
+        )
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["followup_allowed"] is False
+    assert missed["next_step"] == "surprise_level_closed"
+
+    inverse = judge_surprise_rank(
+        _metrics(
+            expression=SURPRISE_RANK_EXPRESSION,
+            sharpe=-1.0,
+            fitness=-0.4,
+            returns=-0.04,
+            turnover=0.20,
+            long_count=800,
+            short_count=700,
+            drawdown=0.08,
+        )
+    )
+    assert inverse["verdict"] == "inverse_candidate_needs_confirmation"
+    assert inverse["followup_allowed"] is False
+    assert inverse["submit_allowed"] is False
+    wrong = judge_surprise_rank(_metrics(expression=SURPRISE_EXPRESSION, sharpe=1.0, fitness=0.5, returns=0.04, drawdown=0.02))
+    assert wrong["verdict"] == "wrong_expression"
+    assert wrong["followup_allowed"] is False
 
 
 def test_consultant_screen_does_not_submit():

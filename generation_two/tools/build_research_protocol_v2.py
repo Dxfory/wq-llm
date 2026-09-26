@@ -20,6 +20,16 @@ SURPRISE_FIELD = "anl10_cpsfq1_pred_surps_v2_2364"
 LEVEL_EXPRESSION = f"ts_zscore({FIELD}, 20)"
 REVISION_EXPRESSION = f"ts_delta({FIELD}, 20)"
 SURPRISE_EXPRESSION = f"ts_zscore({SURPRISE_FIELD}, 20)"
+SURPRISE_RANK_EXPRESSION = f"rank({SURPRISE_FIELD})"
+SURPRISE_ZSCORE_PARENT = {
+    "alpha_id": "0mXgn9mv",
+    "expression": SURPRISE_EXPRESSION,
+    "sharpe": 0.38,
+    "fitness": 0.06,
+    "returns": 0.0121,
+    "turnover": 0.4237,
+    "drawdown": 0.0632,
+}
 REVISION_SCORE_FIELD = "secondary_earnings_revision_component_medium_term_2"
 REVISION_SCORE_EXPRESSION = f"rank({REVISION_SCORE_FIELD})"
 EARNINGS_YIELD_FIELD = "earnings_yield_smartest_fy1"
@@ -230,6 +240,36 @@ def build_earnings_yield_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     return {"wave1": [row], "policy": _policy("fy1_earnings_yield_v1")}
 
 
+def build_surprise_rank_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Rank the same predicted-surprise field already tested as a 20-day z-score."""
+
+    created_at = _generated_at(seed)
+    row = _row(
+        queue_id="hypothesis_batch_009_0001",
+        expression=SURPRISE_RANK_EXPRESSION,
+        created_at=created_at,
+        settings=_settings(),
+        role="surprise_rank",
+        reason="One variable versus ts_zscore of the same predicted surprise: cross-sectional rank only.",
+    )
+    card = {
+        "batch_id": "hypothesis_batch_009",
+        "hypothesis_id": "analyst_q1_predicted_surprise_rank_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "single_variable": "operator_shell",
+        "parent": dict(SURPRISE_ZSCORE_PARENT),
+        "expression": SURPRISE_RANK_EXPRESSION,
+        "held_rule": "No decay, neutralization, truncation, or second operator follows this row.",
+        "stop_rule": "Any miss closes the cross-sectional surprise level. A pass stops for review and does not submit.",
+        "gate": dict(NEW_THESIS_GATE),
+        "return_drawdown_min": RETURN_DRAWDOWN_MIN,
+        "settings": _settings(),
+        "auto_submit_allowed": False,
+    }
+    return {"card": card, "wave1": [row], "policy": _policy("analyst_q1_predicted_surprise_rank_v1")}
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
@@ -252,6 +292,25 @@ def judge_earnings_yield(record: Dict[str, Any]) -> Dict[str, Any]:
 
 def judge_roa_estimate(record: Dict[str, Any]) -> Dict[str, Any]:
     return _judge_ranked_level(record, ROA_EXPRESSION)
+
+
+def judge_surprise_rank(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the ranked surprise level. Every branch keeps follow-ups closed."""
+
+    decision = _judge_ranked_level(record, SURPRISE_RANK_EXPRESSION)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_stage_success"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "surprise_level_closed"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
 
 
 def _judge_ranked_level(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
