@@ -1,0 +1,28 @@
+{
+  "consultant_screen_pass": false,
+  "deltas": {
+    "fitness_delta": -0.03,
+    "probe_fitness": 0.1,
+    "probe_returns": 0.0159,
+    "probe_sharpe": 0.45,
+    "probe_turnover": 0.3209,
+    "returns_delta": -0.0048,
+    "sharpe_delta": -0.13,
+    "turnover_drop": 0.0909
+  },
+  "escalate_decay_8": false,
+  "metrics": {
+    "alpha_id": "A1Nz6bel",
+    "drawdown": 0.0936,
+    "fitness": 0.1,
+    "long_count": 438,
+    "returns": 0.0159,
+    "sharpe": 0.45,
+    "short_count": 424,
+    "turnover": 0.3209
+  },
+  "next_step": "neutralization_subindustry",
+  "step": "decay_4",
+  "submit_allowed": false,
+  "verdict": "decay_harmful_stop"
+}
