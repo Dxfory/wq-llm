@@ -1,0 +1,43 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_017",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_rule": "The two-input hump is closed. No second hump value, decay, or submission follows.",
+    "hypothesis_id": "usa_d1_price_gap_v1",
+    "probes": [
+      {
+        "expression": "hump(rank(-ts_mean(returns, 5)))",
+        "hypothesis": "The platform hump operator takes one input. That default hump cuts turnover on the statistical five-day reversal while large recent moves still pass through.",
+        "neutralization": "STATISTICAL",
+        "role": "reversal_hump_unary"
+      },
+      {
+        "expression": "rank(-pct_diff_50day_moving_average_short_term)",
+        "hypothesis": "A stock above its own 50-day average reverses. Statistical neutralization is the setting that made five-day return reversal pass LOW_SHARPE, and the moving-average gap turns over less.",
+        "neutralization": "STATISTICAL",
+        "role": "ma50_reversal"
+      },
+      {
+        "expression": "rank(pct_change_from_52week_high_short_term)",
+        "hypothesis": "Stocks closer to their own 52-week high continue. The field is already a percentage gap, so the rank has no extra lookback.",
+        "neutralization": "INDUSTRY",
+        "role": "near_52w_high"
+      }
+    ],
+    "seed": 1
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_price_gap_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 3,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

@@ -21,6 +21,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_family_wave,
     build_statistical_decay,
     build_pass_wave,
+    build_price_gap_wave,
     build_value_wave,
     build_quality_wave,
     build_surprise_rank_probe,
@@ -35,6 +36,8 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_value_row,
     judge_gross_margin,
     judge_pe_statistical,
+    judge_price_gap_row,
+    judge_reversal_hump_unary,
     judge_quality_row,
     judge_reversal_hump,
     judge_revision_score,
@@ -720,6 +723,38 @@ def test_pass_wave_targets_three_different_gaps():
     assert missed["verdict"] == "new_thesis_rejected"
     assert missed["next_step"] == "gross_margin_closed"
     assert missed["submit_allowed"] is False
+
+
+def test_price_gap_wave_uses_the_one_input_hump():
+    bundle = build_price_gap_wave(seed=1)
+    rows = bundle["wave1"]
+    assert [row["expression"] for row in rows] == [
+        "hump(rank(-ts_mean(returns, 5)))",
+        "rank(-pct_diff_50day_moving_average_short_term)",
+        "rank(pct_change_from_52week_high_short_term)",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["STATISTICAL", "STATISTICAL", "INDUSTRY"]
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    for row in rows:
+        assert row["settings"]["decay"] == 0
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    screened = judge_reversal_hump_unary(
+        _metrics(expression=rows[0]["expression"], settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.80, fitness=1.05, returns=0.08, turnover=0.20, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert screened["verdict"] == "hump_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert judge_reversal_hump_unary(
+        _metrics(expression="hump(rank(-ts_mean(returns, 5)), 0.01)", settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.80, fitness=1.05, returns=0.08, turnover=0.20)
+    )["verdict"] == "wrong_expression"
+    missed = judge_price_gap_row(
+        _metrics(expression=rows[1]["expression"], sharpe=0.20, fitness=0.05, returns=0.01, turnover=0.20, long_count=1000, short_count=900, drawdown=0.05),
+        rows[1]["expression"],
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["submit_allowed"] is False
+    assert missed["next_step"] == "price_gap_closed"
 
 
 def test_consultant_screen_does_not_submit():

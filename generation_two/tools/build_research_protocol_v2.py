@@ -1218,6 +1218,154 @@ def _scoped_probe(
     return None
 
 
+UNARY_HUMP_EXPRESSION = "hump(rank(-ts_mean(returns, 5)))"
+PRICE_GAP_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_017_0001",
+        "role": "reversal_hump_unary",
+        "expression": UNARY_HUMP_EXPRESSION,
+        "neutralization": "STATISTICAL",
+        "hypothesis": "The platform hump operator takes one input. That default hump cuts turnover on the statistical five-day reversal while large recent moves still pass through.",
+    },
+    {
+        "queue_id": "hypothesis_batch_017_0002",
+        "role": "ma50_reversal",
+        "expression": "rank(-pct_diff_50day_moving_average_short_term)",
+        "neutralization": "STATISTICAL",
+        "hypothesis": "A stock above its own 50-day average reverses. Statistical neutralization is the setting that made five-day return reversal pass LOW_SHARPE, and the moving-average gap turns over less.",
+    },
+    {
+        "queue_id": "hypothesis_batch_017_0003",
+        "role": "near_52w_high",
+        "expression": "rank(pct_change_from_52week_high_short_term)",
+        "neutralization": "INDUSTRY",
+        "hypothesis": "Stocks closer to their own 52-week high continue. The field is already a percentage gap, so the rank has no extra lookback.",
+    },
+)
+
+
+def build_price_gap_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One corrected hump and two price-gap probes. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in PRICE_GAP_WAVE
+    ]
+    policy = _policy("usa_d1_price_gap_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_017",
+        "hypothesis_id": "usa_d1_price_gap_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "The two-input hump is closed. No second hump value, decay, or submission follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in PRICE_GAP_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_reversal_hump_unary(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The one-input hump must keep the Sharpe pass and raise Fitness. Submit stays off."""
+
+    decision = _scoped_probe(
+        record,
+        expression=UNARY_HUMP_EXPRESSION,
+        neutralization="STATISTICAL",
+        decay=0,
+    )
+    if decision is not None:
+        return decision
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    turnover = float(record["turnover"])
+    deltas = {
+        "sharpe_delta": sharpe - STATISTICAL_REVERSAL["sharpe"],
+        "fitness_delta": fitness - STATISTICAL_REVERSAL["fitness"],
+        "turnover_drop": STATISTICAL_REVERSAL["turnover"] - turnover,
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_turnover": turnover,
+    }
+    consultant = _consultant(record)
+    decision = _decision("hump_underpowered", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = "hump_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if sharpe <= STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = "hump_lost_sharpe_pass"
+        decision["next_step"] = "hump_line_closed"
+        return decision
+    if deltas["fitness_delta"] + COMPARISON_EPSILON < STATISTICAL_DECAY_GATE["min_fitness_delta"]:
+        decision["verdict"] = "hump_underpowered"
+        decision["next_step"] = "hump_line_closed"
+        return decision
+    decision["verdict"] = "hump_improved"
+    decision["probe_pass"] = True
+    decision["next_step"] = "read_platform_checks"
+    return decision
+
+
+def price_gap_expressions() -> Dict[str, str]:
+    return {
+        spec["role"]: spec["expression"]
+        for spec in PRICE_GAP_WAVE
+        if spec["role"] != "reversal_hump_unary"
+    }
+
+
+def judge_price_gap_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    """Judge one price-gap row. Submit stays off."""
+
+    if expression not in set(price_gap_expressions().values()):
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    decision = _judge_ranked_level(record, expression)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "price_gap_closed"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
