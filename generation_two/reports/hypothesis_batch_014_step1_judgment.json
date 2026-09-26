@@ -1,0 +1,173 @@
+{
+  "batch_id": "hypothesis_batch_014",
+  "submit_allowed": false,
+  "webpage_visible_consultant_passes": 0,
+  "rows": [
+    {
+      "alpha_id": "levGvMZn",
+      "role": "statistical_reversal_decay_4",
+      "expression": "rank(-ts_mean(returns, 5))",
+      "simulation_status": "simulation_succeeded",
+      "verdict": "decay_improved",
+      "probe_pass": true,
+      "submit_allowed": false,
+      "followup_allowed": false,
+      "escalate_decay_8": false,
+      "needs_user_confirmation": false,
+      "consultant_screen_pass": false,
+      "webpage_visible_consultant_pass": false,
+      "judge_next_step": "read_platform_checks",
+    "next_step": "decay_line_closed",
+      "note": "Fitness rose from 0.67 to 0.76 and Sharpe stayed PASS at 1.77. LOW_2Y_SHARPE fell from 1.46 to 1.17, and 2022 Sharpe fell from 1.16 to 0.74. Decay 8 is not released.",
+      "metrics": {
+        "sharpe": 1.77,
+        "fitness": 0.76,
+        "returns": 0.0748,
+        "turnover": 0.4097,
+        "drawdown": 0.0506,
+        "margin": 0.000365,
+        "long_count": 1568,
+        "short_count": 1557,
+        "return_drawdown": 1.4783
+      },
+      "deltas": {
+        "sharpe_delta": -0.1499999999999999,
+        "fitness_delta": 0.08999999999999997,
+        "turnover_drop": 0.23989999999999995,
+        "probe_sharpe": 1.77,
+        "probe_fitness": 0.76,
+        "probe_returns": 0.0748,
+        "probe_turnover": 0.4097
+      },
+      "settings": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "neutralization": "STATISTICAL",
+        "decay": 4,
+        "truncation": 0.08,
+        "pasteurization": "ON"
+      },
+      "platform_status": "UNSUBMITTED",
+      "visible_checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.77,
+          "limit": 1.58
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "WARNING",
+          "value": 0.76,
+          "limit": 1.0
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.4097,
+          "limit": 0.01
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.4097,
+          "limit": 0.7
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null,
+          "limit": null
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 1.03,
+          "limit": 0.77
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "WARNING",
+          "value": 1.17,
+          "limit": 1.58
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 1.47,
+          "limit": 1.58
+        }
+      ],
+      "pending_until_submit": [
+        "SELF_CORRELATION",
+        "DATA_DIVERSITY",
+        "PROD_CORRELATION",
+        "REGULAR_SUBMISSION",
+        "POWER_POOL_CORRELATION"
+      ],
+      "yearly_sharpe": [
+        {
+          "year": "2014",
+          "sharpe": 2.79,
+          "returns": 0.0868,
+          "drawdown": 0.0318
+        },
+        {
+          "year": "2015",
+          "sharpe": 2.84,
+          "returns": 0.0965,
+          "drawdown": 0.0296
+        },
+        {
+          "year": "2016",
+          "sharpe": 0.95,
+          "returns": 0.0277,
+          "drawdown": 0.0506
+        },
+        {
+          "year": "2017",
+          "sharpe": 1.89,
+          "returns": 0.045,
+          "drawdown": 0.0268
+        },
+        {
+          "year": "2018",
+          "sharpe": 0.43,
+          "returns": 0.0143,
+          "drawdown": 0.0351
+        },
+        {
+          "year": "2019",
+          "sharpe": 1.64,
+          "returns": 0.0565,
+          "drawdown": 0.045
+        },
+        {
+          "year": "2020",
+          "sharpe": 2.87,
+          "returns": 0.1785,
+          "drawdown": 0.0318
+        },
+        {
+          "year": "2021",
+          "sharpe": 2.35,
+          "returns": 0.1244,
+          "drawdown": 0.0415
+        },
+        {
+          "year": "2022",
+          "sharpe": 0.74,
+          "returns": 0.0441,
+          "drawdown": 0.0437
+        },
+        {
+          "year": "2023",
+          "sharpe": 1.68,
+          "returns": 0.0754,
+          "drawdown": 0.046
+        }
+      ]
+    }
+  ]
+}

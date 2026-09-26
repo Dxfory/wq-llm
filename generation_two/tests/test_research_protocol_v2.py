@@ -20,6 +20,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_gap_wave,
     build_family_wave,
     build_statistical_decay,
+    build_value_wave,
     build_quality_wave,
     build_surprise_rank_probe,
     judge_decay_probe,
@@ -30,6 +31,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_new_thesis,
     judge_reversal_statistical,
     judge_statistical_decay,
+    judge_value_row,
     judge_quality_row,
     judge_revision_score,
     judge_surprise_rank,
@@ -637,6 +639,36 @@ def test_statistical_decay_must_keep_the_sharpe_pass():
     assert judge_statistical_decay(
         _metrics(expression=row["expression"], settings={"neutralization": "STATISTICAL", "decay": 8}, sharpe=1.80, fitness=1.05, returns=0.08, turnover=0.40)
     )["verdict"] == "wrong_decay"
+
+
+def test_value_wave_uses_two_untouched_fields():
+    bundle = build_value_wave(seed=1)
+    rows = bundle["wave1"]
+    expressions = [row["expression"] for row in rows]
+    assert expressions == [
+        "ts_zscore(oth685_81v, 60)",
+        "rank(-diff_current_vs_hist_pe_ratio)",
+    ]
+    assert bundle["policy"]["max_batch_size"] == 2
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["neutralization"] == "INDUSTRY"
+        assert row["settings"]["decay"] == 0
+        assert row["auto_submit_allowed"] is False
+        assert "earnings_yield_smartest_fy1" not in row["expression"]
+        assert validate_queue_row(row) == []
+    missed = judge_value_row(
+        _metrics(expression=expressions[0], sharpe=0.40, fitness=0.10, returns=0.02, turnover=0.20, long_count=800, short_count=700, drawdown=0.10),
+        expressions[0],
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["next_step"] == "value_row_closed"
+    assert missed["submit_allowed"] is False
+    assert judge_value_row(
+        _metrics(expression="ts_zscore(earnings_yield_smartest_fy1, 60)", sharpe=1.2, fitness=0.5, returns=0.05, turnover=0.2, long_count=800, short_count=700, drawdown=0.04),
+        "ts_zscore(earnings_yield_smartest_fy1, 60)",
+    )["verdict"] == "wrong_expression"
 
 
 def test_consultant_screen_does_not_submit():

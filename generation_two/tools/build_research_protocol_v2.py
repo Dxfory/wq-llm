@@ -896,6 +896,90 @@ def judge_statistical_decay(record: Dict[str, Any]) -> Dict[str, Any]:
     return decision
 
 
+VALUE_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_015_0001",
+        "role": "fcf_ev_yield_change",
+        "expression": "ts_zscore(oth685_81v, 60)",
+        "hypothesis": "A stock's own 60-day deviation in free-cash-flow yield to enterprise value predicts return. This is not the earnings-yield field.",
+    },
+    {
+        "queue_id": "hypothesis_batch_015_0002",
+        "role": "pe_versus_own_history",
+        "expression": "rank(-diff_current_vs_hist_pe_ratio)",
+        "hypothesis": "A stock priced below its own historical P/E is cheap. Positive values of the raw difference mean expensive, so the sign is negative.",
+    },
+)
+
+
+def build_value_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Two untouched value mechanisms. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in VALUE_WAVE
+    ]
+    policy = _policy("usa_d1_value_wave_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_015",
+        "hypothesis_id": "usa_d1_value_wave_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "No second cash-flow ratio, no percentile sibling, no decay, and no submission follow either row.",
+        "settings": _settings(),
+        "auto_submit_allowed": False,
+        "probes": [
+            {"role": spec["role"], "expression": spec["expression"], "hypothesis": spec["hypothesis"]}
+            for spec in VALUE_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def value_wave_expressions() -> Dict[str, str]:
+    return {spec["role"]: spec["expression"] for spec in VALUE_WAVE}
+
+
+def judge_value_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    """Judge one new value row. Submit stays off."""
+
+    if expression not in set(value_wave_expressions().values()):
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    decision = _judge_ranked_level(record, expression)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "value_row_closed"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
