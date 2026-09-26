@@ -1,0 +1,29 @@
+{
+  "alpha_id": "LLNz6Gv9",
+  "consultant_screen_pass": false,
+  "expression": "rank(anl10_cpsfq1_pred_surps_v2_2364)",
+  "followup_allowed": false,
+  "metrics": {
+    "alpha_id": "LLNz6Gv9",
+    "drawdown": 0.0635,
+    "fitness": 0.0,
+    "long_count": 901,
+    "margin": 1.3e-05,
+    "returns": 0.0008,
+    "sharpe": 0.03,
+    "short_count": 817,
+    "turnover": 0.1147
+  },
+  "needs_user_confirmation": true,
+  "next_step": "surprise_level_closed",
+  "parent": {
+    "alpha_id": "0mXgn9mv",
+    "expression": "ts_zscore(anl10_cpsfq1_pred_surps_v2_2364, 20)",
+    "fitness": 0.06,
+    "sharpe": 0.38
+  },
+  "return_drawdown": 0.0126,
+  "simulation_status": "simulation_succeeded",
+  "submit_allowed": false,
+  "verdict": "new_thesis_rejected"
+}
