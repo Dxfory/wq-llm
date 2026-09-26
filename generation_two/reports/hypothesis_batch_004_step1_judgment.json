@@ -1,0 +1,18 @@
+{
+  "consultant_screen_pass": false,
+  "expression": "ts_delta(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+  "metrics": {
+    "alpha_id": "YPbzZ30q",
+    "drawdown": 0.2363,
+    "fitness": 0.01,
+    "long_count": 815,
+    "returns": 0.006,
+    "sharpe": 0.08,
+    "short_count": 868,
+    "turnover": 0.207
+  },
+  "next_step": "surprise_level_20",
+  "side_ratio": 0.9389,
+  "submit_allowed": false,
+  "verdict": "new_thesis_rejected"
+}
