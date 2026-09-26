@@ -22,6 +22,10 @@ REVISION_EXPRESSION = f"ts_delta({FIELD}, 20)"
 SURPRISE_EXPRESSION = f"ts_zscore({SURPRISE_FIELD}, 20)"
 REVISION_SCORE_FIELD = "secondary_earnings_revision_component_medium_term_2"
 REVISION_SCORE_EXPRESSION = f"rank({REVISION_SCORE_FIELD})"
+EARNINGS_YIELD_FIELD = "earnings_yield_smartest_fy1"
+EARNINGS_YIELD_EXPRESSION = f"rank({EARNINGS_YIELD_FIELD})"
+ROA_FIELD = "anl44_roa_best_eeps_cur_yr"
+ROA_EXPRESSION = f"rank({ROA_FIELD})"
 RETURN_DRAWDOWN_MIN = 1.1
 
 BASELINE_METRICS = {
@@ -214,19 +218,55 @@ def build_revision_score_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     return {"wave1": [row], "policy": _policy("secondary_earnings_revision_score_v1")}
 
 
+def build_earnings_yield_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    row = _row(
+        queue_id="hypothesis_batch_007_0001",
+        expression=EARNINGS_YIELD_EXPRESSION,
+        created_at=_generated_at(seed),
+        settings=_settings(),
+        role="earnings_yield_rank",
+        reason="Cross-sectional FY1 SmartEstimate earnings yield. One operator, no lookback sweep.",
+    )
+    return {"wave1": [row], "policy": _policy("fy1_earnings_yield_v1")}
+
+
+def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    row = _row(
+        queue_id="hypothesis_batch_008_0001",
+        expression=ROA_EXPRESSION,
+        created_at=_generated_at(seed),
+        settings=_settings(),
+        role="roa_estimate_rank",
+        reason="Cross-sectional current-year analyst ROA estimate. Runs only if earnings yield misses.",
+    )
+    return {"wave1": [row], "policy": _policy("current_year_roa_estimate_v1")}
+
+
 def judge_revision_score(record: Dict[str, Any]) -> Dict[str, Any]:
-    """Judge the model revision score. A large negative Sharpe stops for confirmation."""
+    return _judge_ranked_level(record, REVISION_SCORE_EXPRESSION)
+
+
+def judge_earnings_yield(record: Dict[str, Any]) -> Dict[str, Any]:
+    return _judge_ranked_level(record, EARNINGS_YIELD_EXPRESSION)
+
+
+def judge_roa_estimate(record: Dict[str, Any]) -> Dict[str, Any]:
+    return _judge_ranked_level(record, ROA_EXPRESSION)
+
+
+def _judge_ranked_level(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    """Judge one ranked level. A large negative Sharpe stops for confirmation."""
 
     if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
         return _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
-    if str(record.get("expression") or "") != REVISION_SCORE_EXPRESSION:
+    if str(record.get("expression") or "") != expression:
         return _decision("wrong_expression", {}, False, False)
     sharpe = _float_or_none(record.get("sharpe"))
     if sharpe is not None and sharpe <= -1.0 and _balanced(record) and _turnover_legal(record):
         decision = _decision("inverse_candidate_needs_confirmation", {"probe_sharpe": sharpe}, False, False)
         decision["needs_user_confirmation"] = True
         return decision
-    base = judge_new_thesis(record, REVISION_SCORE_EXPRESSION)
+    base = judge_new_thesis(record, expression)
     if not base["probe_pass"]:
         base["needs_user_confirmation"] = False
         return base

@@ -11,7 +11,9 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_decay_probe,
     build_neutralization_probe,
     build_revision_probe,
+    build_earnings_yield_probe,
     build_revision_score_probe,
+    build_roa_probe,
     build_surprise_probe,
     judge_decay_probe,
     judge_decay_stability,
@@ -168,6 +170,10 @@ def test_revision_score_keeps_submit_off_and_flags_a_strong_inverse():
     mild_negative["sharpe"] = -0.8
     assert judge_revision_score(mild_negative)["verdict"] == "new_thesis_rejected"
     assert judge_revision_score(mild_negative)["needs_user_confirmation"] is False
+    yield_row = build_earnings_yield_probe(seed=1)["wave1"][0]
+    assert yield_row["expression"] == "rank(earnings_yield_smartest_fy1)"
+    assert yield_row["settings"]["decay"] == 0
+    assert build_roa_probe(seed=1)["wave1"][0]["expression"] == "rank(anl44_roa_best_eeps_cur_yr)"
 
 
 def test_consultant_screen_does_not_submit():
