@@ -322,3 +322,64 @@ def test_refinement_depth_is_capped(setup):
     assert pipeline.on_result(shallow) > 0
     assert all(c["meta"].get("refine_depth") == 2 for c in store.children_of(ids[0]))
     assert pipeline.on_result(deep) == 0
+
+
+def test_field_followup_budget_stops_group_and_refine(setup):
+    config, store, pipeline = setup
+    config.max_followups_per_field = 3
+    for i in range(3):
+        store.add_candidate(
+            f"group_rank(rank(winsorize(ts_backfill(fld_alpha, 120), std=4)), sector) * {i + 2}",
+            pipeline.base_settings(),
+            expr_hash=f"h-budget-{i}",
+            stage=2,
+            dataset_id="ds1",
+            fields=["fld_alpha"],
+            origin="group",
+        )
+    pid = store.add_candidate(
+        "ts_rank(winsorize(ts_backfill(fld_alpha, 120), std=4), 66)",
+        pipeline.base_settings(),
+        expr_hash="h-budget-parent",
+        family="expand:ts_rank",
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="expand",
+    )
+    row = _done(store, pipeline, pid, sharpe=1.4, fitness=0.7)
+    assert pipeline.on_result(row) == 0
+    config.max_followups_per_field = 100
+    assert pipeline.on_result(row) > 0
+
+
+class RankedCatalog(FakeCatalog):
+    def ranked_datasets(self, **kwargs):
+        exclude = set(kwargs.get("exclude") or ())
+
+        class Score:
+            def __init__(self, dataset_id):
+                self.dataset_id = dataset_id
+
+        return [Score(d) for d in ("ds1", "ds2") if d not in exclude]
+
+
+def test_runner_auto_seeds_when_probe_queue_is_low_even_with_other_pending(setup):
+    config, store, _ = setup
+    fields = FIELDS + [{"id": "fld_gamma", "type": "MATRIX", "dataset": "ds2", "coverage": 0.9}]
+    pipeline = Pipeline(store, config, catalog=RankedCatalog(fields))
+    for i in range(30):
+        store.add_candidate(
+            f"group_rank(rank(winsorize(ts_backfill(fld_alpha, 120), std=4)), sector) * {i + 2}",
+            pipeline.base_settings(),
+            expr_hash=f"h-other-{i}",
+            stage=2,
+            family="group:group_rank:sector",
+            dataset_id="ds0",
+            fields=["fld_alpha"],
+            origin="group",
+            priority=50,
+        )
+    runner = MiningRunner(FakeClient(lambda e: 0.1), store, pipeline, config, sleep=lambda s: None)
+    runner.run(max_simulations=10, auto_seed=True)
+    runner.shutdown(wait=True)
+    assert "ds1" in (store.kv_get("seeded_datasets") or [])

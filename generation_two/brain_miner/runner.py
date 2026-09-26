@@ -76,6 +76,7 @@ class MiningRunner:
         self._slots = config.max_concurrent
         self._last_report = 0.0
         self._last_combo_at = 0
+        self._last_seed_check = 0.0
 
     def stop(self) -> None:
         self.stop_event.set()
@@ -98,7 +99,11 @@ class MiningRunner:
             logger.info("resumed polling %d in-flight simulations", len(by_url))
 
     def _next_batch(self) -> list[dict[str, Any]]:
-        pending = self.store.fetch_pending(400)
+        pending = self.store.query(
+            "SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY dataset_id, stage, family "
+            "ORDER BY priority DESC, id ASC) AS arm_rank FROM experiments WHERE status = 'pending') "
+            "WHERE arm_rank <= 20 ORDER BY priority DESC, id ASC"
+        )
         if not pending:
             return []
         first = pending[0]
@@ -294,6 +299,10 @@ class MiningRunner:
 
         self._llm_executor.submit(task)
 
+    def _pending_probes(self) -> int:
+        rows = self.store.query("SELECT COUNT(*) AS n FROM experiments WHERE status = 'pending' AND origin = 'probe'")
+        return int(rows[0]["n"]) if rows else 0
+
     def write_report(self) -> Path:
         report = build_report(self.store)
         path = Path(self.config.data_dir) / "report.md"
@@ -339,6 +348,12 @@ class MiningRunner:
                 )
                 if out_of_budget and not self._active:
                     break
+                if auto_seed and not out_of_budget and now - self._last_seed_check >= 60.0:
+                    self._last_seed_check = now
+                    if self._pending_probes() < self.config.auto_seed_min_pending:
+                        seeded = self.pipeline.auto_seed(categories=seed_categories)
+                        if seeded:
+                            self._research_dataset(seeded)
                 if not out_of_budget and len(self._active) < self._slots and now >= self._backoff_until:
                     batch = self._next_batch()
                     if max_simulations is not None:
@@ -347,7 +362,7 @@ class MiningRunner:
                         self._launch(batch)
                         continue
                     counts = self.store.counts_by_status()
-                    if auto_seed and counts.get("pending", 0) < self.config.auto_seed_min_pending:
+                    if auto_seed and not counts.get("pending", 0):
                         seeded = self.pipeline.auto_seed(categories=seed_categories)
                         if seeded:
                             self._research_dataset(seeded)

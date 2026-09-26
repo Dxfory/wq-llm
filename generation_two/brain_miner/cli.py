@@ -165,7 +165,7 @@ def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
     print(json.dumps(stats.__dict__, indent=1), flush=True)
     logging.shutdown()
     # Unfinished batches keep their sim_url and are resumed on the next start; do not wait for pollers.
-    os._exit(0)
+    os._exit(130 if runner.stop_event.is_set() else 0)
 
 
 def cmd_research(args: argparse.Namespace, config: MinerConfig) -> int:

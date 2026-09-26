@@ -159,6 +159,17 @@ class Pipeline:
     def _field_key(self, kind: str, row: Mapping[str, Any], field_id: str) -> str:
         return f"{kind}:{row.get('region')}:{field_id}"
 
+    def followup_count(self, field_id: str) -> int:
+        rows = self.store.query(
+            "SELECT COUNT(*) AS n FROM experiments WHERE stage >= 2 AND fields_json LIKE ?",
+            (f'%"{field_id}"%',),
+        )
+        return int(rows[0]["n"]) if rows else 0
+
+    def field_budget_left(self, row: Mapping[str, Any]) -> bool:
+        cap = self.config.max_followups_per_field
+        return all(self.followup_count(f) < cap for f in row.get("fields") or [])
+
     def is_crowded(self, row: Mapping[str, Any]) -> bool:
         return any(self.store.kv_get(self._field_key("crowded", row, f)) for f in row.get("fields") or [])
 
@@ -221,6 +232,7 @@ class Pipeline:
         signed = negate(expr) if sign < 0 else expr
         parent = int(row["id"])
         cap = self.config.max_children_per_parent
+        budget_left = self.field_budget_left(row)
         added = 0
 
         if sign < 0 and sharpe >= t.group_stage_sharpe:
@@ -239,6 +251,9 @@ class Pipeline:
                     parent_id=parent,
                     limit=self.config.max_expansions_per_field,
                 )
+
+        if not budget_left:
+            return added
 
         if stage == 1 and sharpe >= t.group_stage_sharpe and fitness >= t.group_stage_fitness and (turnover or 0.0) <= t.max_turnover:
             added += self.enqueue(
