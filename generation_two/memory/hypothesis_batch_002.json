@@ -1,0 +1,50 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "baseline": {
+      "alpha_id": "xA3Gg3xq",
+      "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+      "fitness": 0.13,
+      "returns": 0.0207,
+      "sharpe": 0.58,
+      "turnover": 0.4118
+    },
+    "batch_id": "hypothesis_batch_002",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_decay": 8,
+    "held_rule": "Queue decay 8 only when decay 4 is underpowered: Sharpe delta >= -0.05 and the helpful gate misses.",
+    "helpful_gate": {
+      "min_fitness_delta": 0.05,
+      "min_sharpe_delta": -0.05,
+      "min_turnover_drop": 0.05
+    },
+    "hypothesis_id": "analyst_q1_cps_decay_v1",
+    "probe_decay": 4,
+    "seed": 1,
+    "settings": {
+      "decay": 4,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "INDUSTRY",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    },
+    "single_variable": "decay",
+    "stop_rule": "If Sharpe delta < -0.05, stop. Do not try decay 2, 5, 6, 8, or 10."
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "hypothesis_id": "analyst_q1_cps_decay_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 1,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

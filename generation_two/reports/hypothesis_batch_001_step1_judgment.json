@@ -1,0 +1,25 @@
+{
+  "consultant_screen_pass": false,
+  "metrics": {
+    "alpha_id": "xA3Gg3xq",
+    "drawdown": 0.0831,
+    "fitness": 0.13,
+    "long_count": 437,
+    "margin": 0.000101,
+    "returns": 0.0207,
+    "sharpe": 0.58,
+    "short_count": 426,
+    "turnover": 0.4118
+  },
+  "next_step": "simulate_lookback_66",
+  "replication_deltas": {
+    "fitness": 0.0,
+    "returns": 0.0,
+    "sharpe": 0.0,
+    "turnover": 0.0
+  },
+  "step": 1,
+  "submit_allowed": false,
+  "verdict": "replication_passed",
+  "wave2_allowed": true
+}

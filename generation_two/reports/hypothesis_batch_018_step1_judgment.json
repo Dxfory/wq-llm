@@ -1,0 +1,304 @@
+{
+  "batch_id": "hypothesis_batch_018",
+  "rows": [
+    {
+      "alpha_id": "ZYbzz7K0",
+      "consultant_screen_pass": false,
+      "error_message": "",
+      "expression": "rank(-ts_mean(returns, 5)) + 0.10 * rank(-diff_current_vs_hist_pe_ratio)",
+      "followup_allowed": false,
+      "metrics": {
+        "drawdown": 0.059,
+        "fitness": 0.69,
+        "long_count": 1565,
+        "return_drawdown": 1.3525,
+        "returns": 0.0798,
+        "sharpe": 1.96,
+        "short_count": 1560,
+        "turnover": 0.6384
+      },
+      "needs_user_confirmation": false,
+      "next_step": "blend_line_closed",
+      "note": "LOW_SHARPE PASS 1.96. LOW_FITNESS WARNING 0.69. CLUSTER_TEST WARNING 1.51 versus 1.58, up from the parent 1.43. IS_LADDER_SHARPE WARNING 1.45. Subuniverse PASS 1.25 versus 0.85. 2022 Sharpe 1.33. Fitness rose only 0.02, so the 0.10 weight is closed. Not submitted.",
+      "platform_stage": "IS",
+      "platform_status": "UNSUBMITTED",
+      "probe_pass": false,
+      "role": "reversal_pe_blend",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "blend_underpowered",
+      "visible_checks": [
+        {
+          "limit": 1.58,
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.96
+        },
+        {
+          "limit": 1.0,
+          "name": "LOW_FITNESS",
+          "result": "WARNING",
+          "value": 0.69
+        },
+        {
+          "limit": 0.01,
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.6384
+        },
+        {
+          "limit": 0.7,
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.6384
+        },
+        {
+          "limit": null,
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null
+        },
+        {
+          "limit": 0.85,
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 1.25
+        },
+        {
+          "limit": 1.58,
+          "name": "IS_LADDER_SHARPE",
+          "result": "WARNING",
+          "value": 1.45
+        },
+        {
+          "limit": 1.58,
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 1.51
+        }
+      ],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": [
+        {
+          "sharpe": 2.99,
+          "year": "2014"
+        },
+        {
+          "sharpe": 2.12,
+          "year": "2015"
+        },
+        {
+          "sharpe": 0.95,
+          "year": "2016"
+        },
+        {
+          "sharpe": 2.31,
+          "year": "2017"
+        },
+        {
+          "sharpe": 1.42,
+          "year": "2018"
+        },
+        {
+          "sharpe": 1.16,
+          "year": "2019"
+        },
+        {
+          "sharpe": 3.22,
+          "year": "2020"
+        },
+        {
+          "sharpe": 2.84,
+          "year": "2021"
+        },
+        {
+          "sharpe": 1.33,
+          "year": "2022"
+        },
+        {
+          "sharpe": 1.56,
+          "year": "2023"
+        }
+      ]
+    },
+    {
+      "alpha_id": "58z55AMX",
+      "consultant_screen_pass": false,
+      "error_message": "",
+      "expression": "rank(-ts_rank(returns, 5))",
+      "followup_allowed": false,
+      "metrics": {
+        "drawdown": 0.0274,
+        "fitness": 0.31,
+        "long_count": 1566,
+        "return_drawdown": 1.427,
+        "returns": 0.0391,
+        "sharpe": 1.83,
+        "short_count": 1560,
+        "turnover": 1.3863
+      },
+      "needs_user_confirmation": false,
+      "next_step": "ts_rank_line_closed",
+      "note": "LOW_SHARPE PASS 1.83 and LOW_2Y_SHARPE PASS 2.06. HIGH_TURNOVER FAIL 1.3863. LOW_FITNESS FAIL 0.31. CLUSTER_TEST WARNING 0.45. The operator swap is closed. No decay follows.",
+      "platform_stage": "IS",
+      "platform_status": "UNSUBMITTED",
+      "probe_pass": false,
+      "role": "five_day_ts_rank_reversal",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "ts_rank_underpowered",
+      "visible_checks": [
+        {
+          "limit": 1.58,
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.83
+        },
+        {
+          "limit": 1.0,
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "value": 0.31
+        },
+        {
+          "limit": 0.01,
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 1.3863
+        },
+        {
+          "limit": 0.7,
+          "name": "HIGH_TURNOVER",
+          "result": "FAIL",
+          "value": 1.3863
+        },
+        {
+          "limit": null,
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null
+        },
+        {
+          "limit": 0.79,
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 1.8
+        },
+        {
+          "limit": 1.58,
+          "name": "LOW_2Y_SHARPE",
+          "result": "PASS",
+          "value": 2.06
+        },
+        {
+          "limit": 1.58,
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 0.45
+        }
+      ],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": [
+        {
+          "sharpe": -0.05,
+          "year": "2014"
+        },
+        {
+          "sharpe": -0.73,
+          "year": "2015"
+        },
+        {
+          "sharpe": 1.82,
+          "year": "2016"
+        },
+        {
+          "sharpe": 2.52,
+          "year": "2017"
+        },
+        {
+          "sharpe": 3.95,
+          "year": "2018"
+        },
+        {
+          "sharpe": 0.47,
+          "year": "2019"
+        },
+        {
+          "sharpe": 2.89,
+          "year": "2020"
+        },
+        {
+          "sharpe": 2.71,
+          "year": "2021"
+        },
+        {
+          "sharpe": 2.56,
+          "year": "2022"
+        },
+        {
+          "sharpe": 1.52,
+          "year": "2023"
+        }
+      ]
+    },
+    {
+      "alpha_id": "d5bzzJ92",
+      "consultant_screen_pass": false,
+      "error_message": "",
+      "expression": "rank(total_yield_with_buybacks)",
+      "followup_allowed": false,
+      "metrics": {
+        "drawdown": 0.2962,
+        "fitness": 0.21,
+        "long_count": 1269,
+        "return_drawdown": 0.1195,
+        "returns": 0.0354,
+        "sharpe": 0.4,
+        "short_count": 1268,
+        "turnover": 0.0217
+      },
+      "needs_user_confirmation": false,
+      "next_step": "shareholder_yield_closed",
+      "note": "Sharpe 0.40 misses the absolute gate. Page checks were not fetched. Closed.",
+      "platform_stage": null,
+      "platform_status": null,
+      "probe_pass": false,
+      "role": "shareholder_yield_level",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "INDUSTRY",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "new_thesis_rejected",
+      "visible_checks": [],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": []
+    }
+  ],
+  "submit_allowed": false,
+  "webpage_visible_consultant_passes": 0
+}

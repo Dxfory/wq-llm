@@ -1,0 +1,18 @@
+{
+  "consultant_screen_pass": false,
+  "expression": "rank(secondary_earnings_revision_component_medium_term_2)",
+  "metrics": {
+    "alpha_id": "LLNzOwZe",
+    "drawdown": 0.1445,
+    "fitness": -0.05,
+    "long_count": 1547,
+    "returns": -0.0091,
+    "sharpe": -0.32,
+    "short_count": 1561,
+    "turnover": 0.3673
+  },
+  "needs_user_confirmation": false,
+  "next_step": "earnings_yield_rank",
+  "submit_allowed": false,
+  "verdict": "new_thesis_rejected"
+}

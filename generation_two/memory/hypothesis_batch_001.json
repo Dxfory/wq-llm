@@ -1,0 +1,226 @@
+{
+  "card": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_001",
+    "catalog_count": 3,
+    "consultant_screen": {
+      "fitness_gt": 1.0,
+      "self_correlation_lt": 0.7,
+      "sharpe_gt": 1.58,
+      "subuniverse_factor": 0.75,
+      "turnover_gt": 0.01,
+      "turnover_lt": 0.7
+    },
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "economic_thesis": "A longer window on one Q1 cash-per-share smart estimate lowers turnover and raises fitness relative to the replicated 20-day ts_zscore, with Sharpe staying near the baseline.",
+    "fields": [
+      "anl10_cpsfq1_smart_ests_v1_2357"
+    ],
+    "fixed_factors": {
+      "field": "anl10_cpsfq1_smart_ests_v1_2357",
+      "operator": "ts_zscore",
+      "outer_rank": false,
+      "runner_defaults_sent_with_every_simulation": {
+        "maxTrade": "OFF",
+        "nanHandling": "OFF",
+        "testPeriod": "P5Y0M0D",
+        "unitHandling": "VERIFY",
+        "visualization": false
+      },
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "instrument_type": "Equity",
+        "language": "Fast Expression",
+        "neutralization": "INDUSTRY",
+        "pasteurization": "On",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      }
+    },
+    "held_count": 2,
+    "held_rows": [
+      {
+        "auto_simulate_allowed": false,
+        "auto_submit_allowed": false,
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "field": "anl10_cpsfq1_smart_ests_v1_2357",
+        "hypothesis_id": "analyst_q1_cps_lookback_v2",
+        "lookback": 66,
+        "manual_review_required_before_submit": true,
+        "operator": "ts_zscore",
+        "queue_id": "hypothesis_batch_001_0002",
+        "queued_at": "1970-01-01T00:00:00+00:00",
+        "reason": "One-variable lookback protocol. Submit Alpha remains disabled.",
+        "role": "primary_lookback",
+        "safe_queue_id": "hypothesis_batch_001_0002",
+        "settings": {
+          "decay": 0,
+          "delay": 1,
+          "instrument_type": "Equity",
+          "language": "Fast Expression",
+          "neutralization": "INDUSTRY",
+          "pasteurization": "On",
+          "region": "USA",
+          "truncation": 0.08,
+          "universe": "TOP3000"
+        },
+        "source_alpha_id": "analyst_q1_cps_lookback_v2",
+        "status": "held_until_replication_passes",
+        "step": 2,
+        "submitted_alpha": false,
+        "wave": 2
+      },
+      {
+        "auto_simulate_allowed": false,
+        "auto_submit_allowed": false,
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)",
+        "field": "anl10_cpsfq1_smart_ests_v1_2357",
+        "hypothesis_id": "analyst_q1_cps_lookback_v2",
+        "lookback": 126,
+        "manual_review_required_before_submit": true,
+        "operator": "ts_zscore",
+        "queue_id": "hypothesis_batch_001_0003",
+        "queued_at": "1970-01-01T00:00:00+00:00",
+        "reason": "One-variable lookback protocol. Submit Alpha remains disabled.",
+        "role": "secondary_lookback",
+        "safe_queue_id": "hypothesis_batch_001_0003",
+        "settings": {
+          "decay": 0,
+          "delay": 1,
+          "instrument_type": "Equity",
+          "language": "Fast Expression",
+          "neutralization": "INDUSTRY",
+          "pasteurization": "On",
+          "region": "USA",
+          "truncation": 0.08,
+          "universe": "TOP3000"
+        },
+        "source_alpha_id": "analyst_q1_cps_lookback_v2",
+        "status": "held_until_primary_lookback_improves",
+        "step": 3,
+        "submitted_alpha": false,
+        "wave": 3
+      }
+    ],
+    "hypothesis_id": "analyst_q1_cps_lookback_v2",
+    "lookbacks": [
+      20,
+      66,
+      126
+    ],
+    "operators": [
+      "ts_zscore"
+    ],
+    "primary_improvement": {
+      "lookback": 66,
+      "min_fitness_delta": 0.05,
+      "min_sharpe_delta": -0.05,
+      "min_turnover_drop": 0.05
+    },
+    "protocol_version": 2,
+    "rejected_protocol": {
+      "hypothesis_id": "analyst_quarterly_medium_horizon_v1",
+      "reason": "That catalog changed field, operator, and lookback together and used Sharpe >= 1.25 with turnover 0.05-0.40.",
+      "status": "not_executed"
+    },
+    "replication_reference": {
+      "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+      "fitness": 0.13,
+      "returns": 0.0207,
+      "sharpe": 0.58,
+      "source_alpha_id": "GrnAwppQ",
+      "turnover": 0.4118
+    },
+    "replication_tolerance": {
+      "fitness": 0.05,
+      "returns": 0.01,
+      "sharpe": 0.1,
+      "turnover": 0.08
+    },
+    "runner_effective_settings": {
+      "maxTrade": "OFF",
+      "nanHandling": "OFF",
+      "testPeriod": "P5Y0M0D",
+      "unitHandling": "VERIFY",
+      "visualization": false
+    },
+    "runner_limits": {
+      "max_batch_size": 1,
+      "max_concurrent_simulations": 1,
+      "reason": "Each step simulates one pre-registered expression."
+    },
+    "secondary_stability": {
+      "lookback": 126,
+      "min_fitness_delta": 0.0,
+      "min_sharpe_delta": -0.05,
+      "min_turnover_drop": 0.0
+    },
+    "seed": 1,
+    "settings": {
+      "decay": 0,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "INDUSTRY",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    },
+    "single_variable": "lookback",
+    "smoke_expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+    "steps": [
+      {
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+        "max_simulations": 1,
+        "name": "replication",
+        "on_fail": "stop_hypothesis",
+        "on_pass": "release_step_2",
+        "pass_verdict": "replication_passed",
+        "step": 1
+      },
+      {
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+        "max_simulations": 1,
+        "name": "primary_lookback_66",
+        "on_fail": "stop_hypothesis",
+        "on_pass": "release_step_3",
+        "pass_verdict": "primary_improved",
+        "requires": "replication_passed",
+        "step": 2
+      },
+      {
+        "expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 126)",
+        "max_simulations": 1,
+        "name": "secondary_lookback_126",
+        "on_fail": "primary_improved_secondary_unstable",
+        "pass_verdict": "lookback_effect_supported",
+        "requires": "primary_improved",
+        "step": 3
+      }
+    ],
+    "stop_rules": [
+      "Simulate only the replication row until its four metrics sit inside the frozen tolerances.",
+      "A replication miss stops the hypothesis. Do not retune the tolerances after seeing the result.",
+      "Simulate lookback 66 only after replication_passed, and lookback 126 only after primary_improved.",
+      "Stop on an invalid field, a rate limit, or 3 simulation errors.",
+      "Consultant Sharpe, fitness, turnover, ladder, weight, sub-universe, and correlation checks do not authorize Submit Alpha."
+    ],
+    "wave1_count": 1
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "hypothesis_id": "analyst_q1_cps_lookback_v2",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 1,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

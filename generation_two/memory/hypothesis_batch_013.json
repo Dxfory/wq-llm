@@ -1,0 +1,66 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_013",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_rule": "One neutralization, one horizon, and one 0.10 blend. No second weight, decay, or submission follows.",
+    "hypothesis_id": "usa_d1_reversal_gap_v1",
+    "probes": [
+      {
+        "expression": "rank(-ts_mean(returns, 5))",
+        "hypothesis": "The five-day reversal checks at Sharpe 1.32 while its risk-neutralized Sharpe is 3.86. Statistical neutralization is the one settings change aimed at that gap.",
+        "neutralization": "STATISTICAL",
+        "role": "reversal_statistical_neutralization"
+      },
+      {
+        "expression": "rank(-ts_mean(returns, 20))",
+        "hypothesis": "A 20-day reversal keeps the recent-year sign and lowers the turnover that holds Fitness at 0.61.",
+        "neutralization": "INDUSTRY",
+        "role": "twenty_day_reversal"
+      },
+      {
+        "expression": "rank(-ts_mean(returns, 5)) + 0.10 * rank(ts_zscore(earnings_yield_smartest_fy1, 60))",
+        "hypothesis": "The reversal is strong in 2022-2023 and the 60-day earnings-yield z-score is strong in 2016-2017 and 2019-2021. A 0.10 yield rank is the one conservative overlay.",
+        "neutralization": "INDUSTRY",
+        "role": "reversal_yield_blend"
+      }
+    ],
+    "reversal_parent": {
+      "alpha_id": "GrbzGzm3",
+      "drawdown": 0.1115,
+      "expression": "rank(-ts_mean(returns, 5))",
+      "fitness": 0.61,
+      "low_2y_sharpe": 1.86,
+      "return_drawdown": 1.148,
+      "returns": 0.128,
+      "risk_neutralized_sharpe": 3.86,
+      "sharpe": 1.32,
+      "turnover": 0.5971
+    },
+    "seed": 1,
+    "settings_default": {
+      "decay": 0,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "INDUSTRY",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    }
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_reversal_gap_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 3,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

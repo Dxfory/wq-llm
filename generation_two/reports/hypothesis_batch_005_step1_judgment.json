@@ -1,0 +1,17 @@
+{
+  "consultant_screen_pass": false,
+  "expression": "ts_zscore(anl10_cpsfq1_pred_surps_v2_2364, 20)",
+  "metrics": {
+    "alpha_id": "0mXgn9mv",
+    "drawdown": 0.0632,
+    "fitness": 0.06,
+    "long_count": 455,
+    "returns": 0.0121,
+    "sharpe": 0.38,
+    "short_count": 458,
+    "turnover": 0.4237
+  },
+  "next_step": "revision_score_rank",
+  "submit_allowed": false,
+  "verdict": "new_thesis_rejected"
+}

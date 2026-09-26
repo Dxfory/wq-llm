@@ -1,0 +1,510 @@
+{
+  "batch_id": "hypothesis_batch_013",
+  "submit_allowed": false,
+  "webpage_visible_consultant_passes": 0,
+  "rows": [
+    {
+      "alpha_id": "Vkaz6EJb",
+      "role": "reversal_statistical_neutralization",
+      "expression": "rank(-ts_mean(returns, 5))",
+      "simulation_status": "simulation_succeeded",
+      "verdict": "neutralization_improved",
+      "probe_pass": true,
+      "submit_allowed": false,
+      "followup_allowed": false,
+      "needs_user_confirmation": false,
+      "consultant_screen_pass": false,
+      "webpage_visible_consultant_pass": false,
+      "next_step": "read_platform_checks",
+      "note": "LOW_SHARPE is PASS at 1.92. LOW_FITNESS remains WARNING at 0.67. LOW_2Y_SHARPE is WARNING at 1.46. CLUSTER_TEST is WARNING at 1.43. Not submitted.",
+      "metrics": {
+        "sharpe": 1.92,
+        "fitness": 0.67,
+        "returns": 0.0797,
+        "turnover": 0.6496,
+        "drawdown": 0.0552,
+        "margin": 0.000245,
+        "long_count": 1568,
+        "short_count": 1557,
+        "return_drawdown": 1.4438
+      },
+      "settings": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "neutralization": "STATISTICAL",
+        "decay": 0,
+        "truncation": 0.08,
+        "pasteurization": "ON"
+      },
+      "platform_status": "UNSUBMITTED",
+      "platform_stage": "IS",
+      "visible_checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.92,
+          "limit": 1.58
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "WARNING",
+          "value": 0.67,
+          "limit": 1.0
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.6496,
+          "limit": 0.01
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.6496,
+          "limit": 0.7
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null,
+          "limit": null
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 1.32,
+          "limit": 0.83
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "WARNING",
+          "value": 1.46,
+          "limit": 1.58
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 1.43,
+          "limit": 1.58
+        }
+      ],
+      "pending_until_submit": [
+        "SELF_CORRELATION",
+        "DATA_DIVERSITY",
+        "PROD_CORRELATION",
+        "REGULAR_SUBMISSION",
+        "POWER_POOL_CORRELATION"
+      ],
+      "yearly_sharpe": [
+        {
+          "year": "2014",
+          "sharpe": 2.61,
+          "returns": 0.0808,
+          "drawdown": 0.0266
+        },
+        {
+          "year": "2015",
+          "sharpe": 2.38,
+          "returns": 0.078,
+          "drawdown": 0.0271
+        },
+        {
+          "year": "2016",
+          "sharpe": 1.5,
+          "returns": 0.0447,
+          "drawdown": 0.0487
+        },
+        {
+          "year": "2017",
+          "sharpe": 2.87,
+          "returns": 0.0674,
+          "drawdown": 0.0208
+        },
+        {
+          "year": "2018",
+          "sharpe": 0.88,
+          "returns": 0.0292,
+          "drawdown": 0.0385
+        },
+        {
+          "year": "2019",
+          "sharpe": 0.9,
+          "returns": 0.03,
+          "drawdown": 0.0552
+        },
+        {
+          "year": "2020",
+          "sharpe": 3.22,
+          "returns": 0.198,
+          "drawdown": 0.0248
+        },
+        {
+          "year": "2021",
+          "sharpe": 2.37,
+          "returns": 0.1268,
+          "drawdown": 0.0348
+        },
+        {
+          "year": "2022",
+          "sharpe": 1.16,
+          "returns": 0.0662,
+          "drawdown": 0.039
+        },
+        {
+          "year": "2023",
+          "sharpe": 1.82,
+          "returns": 0.078,
+          "drawdown": 0.0447
+        }
+      ],
+      "investability_constrained": {
+        "sharpe": 1.68,
+        "fitness": 0.69,
+        "returns": 0.077,
+        "turnover": 0.4604,
+        "drawdown": 0.0659
+      },
+      "risk_neutralized": null
+    },
+    {
+      "alpha_id": "9qjMVpJd",
+      "role": "twenty_day_reversal",
+      "expression": "rank(-ts_mean(returns, 20))",
+      "simulation_status": "simulation_succeeded",
+      "verdict": "score_fragile_stop",
+      "probe_pass": false,
+      "submit_allowed": false,
+      "followup_allowed": false,
+      "needs_user_confirmation": false,
+      "consultant_screen_pass": false,
+      "webpage_visible_consultant_pass": false,
+      "next_step": "gap_row_closed",
+      "note": "The 20-day horizon fails LOW_SHARPE and LOW_2Y_SHARPE. The horizon line is closed.",
+      "metrics": {
+        "sharpe": 0.74,
+        "fitness": 0.37,
+        "returns": 0.073,
+        "turnover": 0.2904,
+        "drawdown": 0.1251,
+        "margin": 0.000503,
+        "long_count": 1564,
+        "short_count": 1562,
+        "return_drawdown": 0.5835
+      },
+      "settings": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "neutralization": "INDUSTRY",
+        "decay": 0,
+        "truncation": 0.08,
+        "pasteurization": "ON"
+      },
+      "platform_status": "UNSUBMITTED",
+      "platform_stage": "IS",
+      "visible_checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "value": 0.74,
+          "limit": 1.58
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "value": 0.37,
+          "limit": 1.0
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.2904,
+          "limit": 0.01
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.2904,
+          "limit": 0.7
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null,
+          "limit": null
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 0.57,
+          "limit": 0.32
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "FAIL",
+          "value": 0.46,
+          "limit": 1.58
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 0.55,
+          "limit": 1.58
+        }
+      ],
+      "pending_until_submit": [
+        "SELF_CORRELATION",
+        "DATA_DIVERSITY",
+        "PROD_CORRELATION",
+        "REGULAR_SUBMISSION"
+      ],
+      "yearly_sharpe": [
+        {
+          "year": "2014",
+          "sharpe": 1.54,
+          "returns": 0.0904,
+          "drawdown": 0.0401
+        },
+        {
+          "year": "2015",
+          "sharpe": 0.97,
+          "returns": 0.0581,
+          "drawdown": 0.0717
+        },
+        {
+          "year": "2016",
+          "sharpe": 1.45,
+          "returns": 0.0998,
+          "drawdown": 0.0454
+        },
+        {
+          "year": "2017",
+          "sharpe": 0.68,
+          "returns": 0.0285,
+          "drawdown": 0.0381
+        },
+        {
+          "year": "2018",
+          "sharpe": 0.39,
+          "returns": 0.021,
+          "drawdown": 0.044
+        },
+        {
+          "year": "2019",
+          "sharpe": 1.31,
+          "returns": 0.0877,
+          "drawdown": 0.112
+        },
+        {
+          "year": "2020",
+          "sharpe": 1.2,
+          "returns": 0.1783,
+          "drawdown": 0.0804
+        },
+        {
+          "year": "2021",
+          "sharpe": 0.38,
+          "returns": 0.0542,
+          "drawdown": 0.0715
+        },
+        {
+          "year": "2022",
+          "sharpe": 0.41,
+          "returns": 0.0651,
+          "drawdown": 0.1107
+        },
+        {
+          "year": "2023",
+          "sharpe": 0.56,
+          "returns": 0.0518,
+          "drawdown": 0.0621
+        }
+      ],
+      "investability_constrained": {
+        "sharpe": 0.67,
+        "fitness": 0.38,
+        "returns": 0.0658,
+        "turnover": 0.2074,
+        "drawdown": 0.1394
+      },
+      "risk_neutralized": {
+        "sharpe": 2.33,
+        "fitness": 0.76,
+        "returns": 0.0312,
+        "turnover": 0.2904,
+        "drawdown": 0.0131
+      }
+    },
+    {
+      "alpha_id": "zq8GYgX1",
+      "role": "reversal_yield_blend",
+      "expression": "rank(-ts_mean(returns, 5)) + 0.10 * rank(ts_zscore(earnings_yield_smartest_fy1, 60))",
+      "simulation_status": "simulation_succeeded",
+      "verdict": "score_candidate",
+      "probe_pass": true,
+      "submit_allowed": false,
+      "followup_allowed": false,
+      "needs_user_confirmation": false,
+      "consultant_screen_pass": false,
+      "webpage_visible_consultant_pass": false,
+      "next_step": "local_candidate_not_consultant",
+      "note": "The 0.10 blend stays below the statistical parent on Sharpe. IS_LADDER_SHARPE is WARNING at 1.5. No other weight follows.",
+      "metrics": {
+        "sharpe": 1.37,
+        "fitness": 0.64,
+        "returns": 0.131,
+        "turnover": 0.5936,
+        "drawdown": 0.1046,
+        "margin": 0.000441,
+        "long_count": 1469,
+        "short_count": 1468,
+        "return_drawdown": 1.2524
+      },
+      "settings": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "neutralization": "INDUSTRY",
+        "decay": 0,
+        "truncation": 0.08,
+        "pasteurization": "ON"
+      },
+      "platform_status": "UNSUBMITTED",
+      "platform_stage": "IS",
+      "visible_checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "WARNING",
+          "value": 1.37,
+          "limit": 1.58
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "WARNING",
+          "value": 0.64,
+          "limit": 1.0
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.5936,
+          "limit": 0.01
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.5936,
+          "limit": 0.7
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null,
+          "limit": null
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 1.17,
+          "limit": 0.59
+        },
+        {
+          "name": "IS_LADDER_SHARPE",
+          "result": "WARNING",
+          "value": 1.5,
+          "limit": 1.58
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 1.14,
+          "limit": 1.58
+        }
+      ],
+      "pending_until_submit": [
+        "SELF_CORRELATION",
+        "DATA_DIVERSITY",
+        "PROD_CORRELATION",
+        "REGULAR_SUBMISSION",
+        "POWER_POOL_CORRELATION"
+      ],
+      "yearly_sharpe": [
+        {
+          "year": "2014",
+          "sharpe": 2.23,
+          "returns": 0.1263,
+          "drawdown": 0.0381
+        },
+        {
+          "year": "2015",
+          "sharpe": 1.4,
+          "returns": 0.0793,
+          "drawdown": 0.0554
+        },
+        {
+          "year": "2016",
+          "sharpe": 0.4,
+          "returns": 0.0272,
+          "drawdown": 0.101
+        },
+        {
+          "year": "2017",
+          "sharpe": 1.94,
+          "returns": 0.0755,
+          "drawdown": 0.0276
+        },
+        {
+          "year": "2018",
+          "sharpe": 1.04,
+          "returns": 0.0553,
+          "drawdown": 0.0368
+        },
+        {
+          "year": "2019",
+          "sharpe": -0.0,
+          "returns": -0.0001,
+          "drawdown": 0.0862
+        },
+        {
+          "year": "2020",
+          "sharpe": 2.47,
+          "returns": 0.3818,
+          "drawdown": 0.0841
+        },
+        {
+          "year": "2021",
+          "sharpe": 0.96,
+          "returns": 0.1336,
+          "drawdown": 0.0562
+        },
+        {
+          "year": "2022",
+          "sharpe": 1.89,
+          "returns": 0.2919,
+          "drawdown": 0.0753
+        },
+        {
+          "year": "2023",
+          "sharpe": 2.03,
+          "returns": 0.1554,
+          "drawdown": 0.052
+        }
+      ],
+      "investability_constrained": {
+        "sharpe": 1.18,
+        "fitness": 0.61,
+        "returns": 0.1163,
+        "turnover": 0.4285,
+        "drawdown": 0.1257
+      },
+      "risk_neutralized": {
+        "sharpe": 3.59,
+        "fitness": 1.22,
+        "returns": 0.0688,
+        "turnover": 0.5936,
+        "drawdown": 0.014
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_015",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_rule": "No second cash-flow ratio, no percentile sibling, no decay, and no submission follow either row.",
+    "hypothesis_id": "usa_d1_value_wave_v1",
+    "probes": [
+      {
+        "expression": "ts_zscore(oth685_81v, 60)",
+        "hypothesis": "A stock's own 60-day deviation in free-cash-flow yield to enterprise value predicts return. This is not the earnings-yield field.",
+        "role": "fcf_ev_yield_change"
+      },
+      {
+        "expression": "rank(-diff_current_vs_hist_pe_ratio)",
+        "hypothesis": "A stock priced below its own historical P/E is cheap. Positive values of the raw difference mean expensive, so the sign is negative.",
+        "role": "pe_versus_own_history"
+      }
+    ],
+    "seed": 1,
+    "settings": {
+      "decay": 0,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "INDUSTRY",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    }
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_value_wave_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 2,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

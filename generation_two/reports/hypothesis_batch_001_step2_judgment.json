@@ -1,0 +1,39 @@
+{
+  "consultant_screen_pass": false,
+  "deltas": {
+    "fitness_delta": -0.06,
+    "returns_delta": -0.0116,
+    "sharpe_delta": -0.28,
+    "turnover_drop": 0.2336
+  },
+  "gates": {
+    "min_fitness_delta": 0.05,
+    "min_sharpe_delta": -0.05,
+    "min_turnover_drop": 0.05,
+    "require_positive_returns": true,
+    "require_positive_sharpe": true
+  },
+  "lookback_126_simulated": false,
+  "metrics": {
+    "alpha_id": "blbzE10m",
+    "drawdown": 0.0819,
+    "fitness": 0.07,
+    "long_count": 738,
+    "margin": 0.000103,
+    "returns": 0.0091,
+    "sharpe": 0.3,
+    "short_count": 688,
+    "turnover": 0.1782
+  },
+  "next_step": "stop_hypothesis",
+  "probe_expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66)",
+  "reasons": [
+    "fitness_delta_below_0.05",
+    "sharpe_delta_below_-0.05",
+    "turnover_drop_met"
+  ],
+  "reference_expression": "ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 20)",
+  "step": 2,
+  "submit_allowed": false,
+  "verdict": "primary_no_improvement"
+}

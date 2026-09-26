@@ -1,0 +1,43 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_019",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_rule": "The blend weight stays 0.10. No second neutralization, decay, or submission follows.",
+    "hypothesis_id": "usa_d1_gap_close_v1",
+    "probes": [
+      {
+        "expression": "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))",
+        "hypothesis": "Own-history P/E already passes Fitness and two-year Sharpe. A 0.10 five-day reversal is the one overlay aimed at the 1.49 Sharpe.",
+        "neutralization": "INDUSTRY",
+        "role": "pe_carrier_blend"
+      },
+      {
+        "expression": "rank(-ts_mean(returns, 5))",
+        "hypothesis": "FAST_FACTORS is the neutralization not yet run on the five-day reversal. It is the one settings change aimed at the remaining cluster gap.",
+        "neutralization": "FAST_FACTORS",
+        "role": "fast_factors_reversal"
+      },
+      {
+        "expression": "rank(-accruals_percentage_earnings)",
+        "hypothesis": "Earnings with a high accruals share are lower quality. The rank is the level, with no lookback.",
+        "neutralization": "INDUSTRY",
+        "role": "accruals_level"
+      }
+    ],
+    "seed": 1
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_gap_close_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 3,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

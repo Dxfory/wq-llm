@@ -1,0 +1,101 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_011",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "gate": {
+      "fitness_gte": 0.25,
+      "min_side_ratio": 0.5,
+      "returns_gte": 0.03,
+      "sharpe_gte": 0.7,
+      "turnover_gt": 0.01,
+      "turnover_lt": 0.7
+    },
+    "held_rule": "No second field, decay, neutralization, or extra operator follows any row.",
+    "hypothesis_id": "usa_d1_family_wave_v1",
+    "independence": "Each row is one family. A miss does not cancel the remaining rows.",
+    "probes": [
+      {
+        "dataset": "other685",
+        "expression": "ts_zscore(earnings_yield_smartest_fy1, 60)",
+        "hypothesis": "A stock's own 60-day deviation in FY1 earnings yield, not the yield level, predicts return.",
+        "role": "value_change"
+      },
+      {
+        "dataset": "analyst44",
+        "expression": "ts_zscore(anl44_roa_best_eeps_cur_yr, 60)",
+        "hypothesis": "A stock's own 60-day deviation in the current-year ROA estimate predicts return.",
+        "role": "quality_change"
+      },
+      {
+        "dataset": "shortinterest2",
+        "expression": "ts_delta(country_percentile_rank_shares_sold_metric, 20)",
+        "hypothesis": "A 20-day increase in relative short interest predicts worse subsequent returns.",
+        "role": "short_interest_change"
+      },
+      {
+        "dataset": "option4",
+        "expression": "ts_delta(implied_volatility_skew_opint, 20)",
+        "hypothesis": "A 20-day change in put-versus-call implied-volatility skew predicts return.",
+        "role": "skew_change"
+      },
+      {
+        "dataset": "socialmedia12",
+        "expression": "ts_zscore(scl12_sentiment, 20)",
+        "hypothesis": "Unusual sentiment versus the stock's own 20-day history predicts return.",
+        "role": "sentiment_change"
+      },
+      {
+        "dataset": "institutions6",
+        "expression": "ts_zscore(count_institutional_buyers_security, 60)",
+        "hypothesis": "Unusual institutional buying versus the stock's own 60-day history predicts return.",
+        "role": "institutional_buying_change"
+      },
+      {
+        "dataset": "pv1",
+        "expression": "rank(ts_mean(returns, 5))",
+        "hypothesis": "The last five days of return continue or reverse. A large negative Sharpe is the reversal case.",
+        "role": "short_horizon_return"
+      },
+      {
+        "dataset": "pv1",
+        "expression": "rank(ts_mean(returns, 60))",
+        "hypothesis": "The last 60 days of return continue.",
+        "role": "medium_horizon_return"
+      },
+      {
+        "dataset": "pv1",
+        "expression": "rank(ts_std_dev(returns, 60))",
+        "hypothesis": "Higher 60-day return volatility predicts worse subsequent returns.",
+        "role": "volatility_level"
+      }
+    ],
+    "return_drawdown_min": 1.1,
+    "seed": 1,
+    "settings": {
+      "decay": 0,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "INDUSTRY",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    },
+    "stop_rule": "Judge every completed row. Do not flip a sign unless Sharpe is at or below -1."
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_family_wave_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 9,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

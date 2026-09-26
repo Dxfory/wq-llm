@@ -1,0 +1,43 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_018",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "held_rule": "The weight stays 0.10. No decay, second operator swap, or submission follows.",
+    "hypothesis_id": "usa_d1_carrier_v1",
+    "probes": [
+      {
+        "expression": "rank(-ts_mean(returns, 5)) + 0.10 * rank(-diff_current_vs_hist_pe_ratio)",
+        "hypothesis": "The statistical reversal carries Sharpe and cluster. A 0.10 own-history P/E rank adds the 2022-2023 leg without a second weight.",
+        "neutralization": "STATISTICAL",
+        "role": "reversal_pe_blend"
+      },
+      {
+        "expression": "rank(-ts_rank(returns, 5))",
+        "hypothesis": "Replacing the five-day mean with a five-day rank keeps the reversal and reduces outlier-driven turnover.",
+        "neutralization": "STATISTICAL",
+        "role": "five_day_ts_rank_reversal"
+      },
+      {
+        "expression": "rank(total_yield_with_buybacks)",
+        "hypothesis": "Dividend yield plus net buyback yield is a slow shareholder-yield level with almost no existing alphas.",
+        "neutralization": "INDUSTRY",
+        "role": "shareholder_yield_level"
+      }
+    ],
+    "seed": 1
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_carrier_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 3,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}
