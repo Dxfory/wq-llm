@@ -53,14 +53,14 @@ python generation_two/scripts/brain_miner.py submit <alpha_id> --confirm   # 手
 用守护脚本，进程崩溃或一轮跑完后会自动重启，按一次 Ctrl-C 才停止：
 
 ```bash
-tmux new -s miner 'HOURS=24 CONCURRENCY=5 generation_two/scripts/run_brain_miner_forever.sh'
+tmux new -s miner 'HOURS=24 CONCURRENCY=5 RUN_ARGS="--daily-budget 2400" generation_two/scripts/run_brain_miner_forever.sh'
 ```
 
 - **停止**：按一次 Ctrl-C 会停止发新任务，最多等 2 分钟让进行中的结果入库后退出；再按一次立即退出。没收尾的模拟会记住地址，下次启动自动续上，不会重复提交。
 - **多个进程**：可以同时跑，但要用不同的 `--data-dir`。顾问账号的并发上限实测是 8 个模拟（一组批量模拟算 1 个），多个进程会共享这 8 个名额，超了会自动退避。例如再开一个 USA TOP1000 进程：
 
 ```bash
-tmux new -s miner-top1000 'CONCURRENCY=3 generation_two/scripts/run_brain_miner_forever.sh --universe TOP1000 --data-dir generation_two/brain_miner/data/usa_top1000'
+tmux new -s miner-top1000 'CONCURRENCY=3 RUN_ARGS="--daily-budget 600" generation_two/scripts/run_brain_miner_forever.sh --universe TOP1000 --data-dir generation_two/brain_miner/data/usa_top1000'
 ```
 
 - **每日模拟上限**：BRAIN 对每个账号按美东自然日限制模拟次数（实测约 5000 次/天），超过后当天无法再模拟，你手动操作也不行。每个进程默认每天最多启动 3000 次，用 `--daily-budget` 调整（守护脚本里写 `RUN_ARGS="--daily-budget 2400"`）。多个进程的预算加起来要低于上限，并给手动操作留余量。平台提示剩余额度少于 500 时，引擎也会自动暂停到次日。暂停状态存在库里，重启后仍然有效。
@@ -106,6 +106,8 @@ python generation_two/scripts/brain_miner.py library finnews_nlp_scores
 - 顾问账号 USA D1 的门槛：Sharpe ≥ 1.58、Fitness ≥ 1.0、最近两年 Sharpe ≥ 1.58，另有子宇宙 Sharpe；CHN 的 Sharpe 门槛是 2.07。
 - 单位校验（`unitHandling=VERIFY`）会拒绝"带单位的字段和无单位常数比较"，例如 `abs(returns) > 0.02`。要写成 `ts_rank(abs(returns), 60) > 0.9` 这类无单位形式。
 - 平台会对完全相同的表达式和设置去重，直接返回已有的 alpha。
+- 接近每日上限时，模拟照常完成，但子模拟状态变为 WARNING，并附带"还剩 N 次"的提示。引擎按有 alpha id 即成功处理，并据此暂停。
+- 公开文献里有名的异象（分析师分歧、财务困境、低波动、内部人买入、期权订单不平衡、机构持仓集中）单独做都会因生产相关超标失败（实测 0.77–0.92）。引擎会剪掉这类字段，并用均衡权重的跨数据集组合去降低生产相关。
 
 ## 可选：接入 LLM
 
