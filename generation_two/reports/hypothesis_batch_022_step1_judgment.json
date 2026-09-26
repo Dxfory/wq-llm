@@ -1,0 +1,137 @@
+{
+  "batch_id": "hypothesis_batch_022",
+  "rows": [
+    {
+      "alpha_id": "xA3G7Z2p",
+      "consultant_screen_pass": true,
+      "error_message": "",
+      "expression": "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))",
+      "followup_allowed": false,
+      "judge_next_step": "stop_for_platform_checks",
+      "metrics": {
+        "drawdown": 0.0773,
+        "fitness": 1.38,
+        "long_count": 1422,
+        "return_drawdown": 1.0906,
+        "returns": 0.0843,
+        "sharpe": 1.71,
+        "short_count": 1448,
+        "turnover": 0.129
+      },
+      "needs_user_confirmation": true,
+      "next_step": "pe_blend_neutralization_closed",
+      "note": "LOW_SHARPE PASS 1.71, LOW_FITNESS PASS 1.38, subuniverse PASS 0.79 versus 0.74, IS_LADDER_SHARPE PASS 2.06 versus 2.02. CLUSTER_TEST WARNING 1.00 versus 1.58, worse than the industry parent 1.05. The neutralization line is closed. Not submitted.",
+      "platform_stage": "IS",
+      "platform_status": "UNSUBMITTED",
+      "probe_pass": true,
+      "role": "pe_blend_subindustry",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "SUBINDUSTRY",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "pe_blend_subindustry_consultant_screen",
+      "visible_checks": [
+        {
+          "limit": 1.58,
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.71
+        },
+        {
+          "limit": 1.0,
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "value": 1.38
+        },
+        {
+          "limit": 0.01,
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.129
+        },
+        {
+          "limit": 0.7,
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.129
+        },
+        {
+          "limit": null,
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null
+        },
+        {
+          "limit": 0.74,
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "value": 0.79
+        },
+        {
+          "limit": 2.02,
+          "name": "IS_LADDER_SHARPE",
+          "result": "PASS",
+          "value": 2.06
+        },
+        {
+          "limit": 1.58,
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 1.0
+        }
+      ],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": [
+        {
+          "sharpe": 3.69,
+          "year": "2014"
+        },
+        {
+          "sharpe": 1.27,
+          "year": "2015"
+        },
+        {
+          "sharpe": 1.66,
+          "year": "2016"
+        },
+        {
+          "sharpe": 1.07,
+          "year": "2017"
+        },
+        {
+          "sharpe": 0.27,
+          "year": "2018"
+        },
+        {
+          "sharpe": 1.15,
+          "year": "2019"
+        },
+        {
+          "sharpe": 1.54,
+          "year": "2020"
+        },
+        {
+          "sharpe": 2.76,
+          "year": "2021"
+        },
+        {
+          "sharpe": 1.99,
+          "year": "2022"
+        },
+        {
+          "sharpe": 2.5,
+          "year": "2023"
+        }
+      ]
+    }
+  ],
+  "submit_allowed": false,
+  "webpage_visible_consultant_passes": 0
+}
