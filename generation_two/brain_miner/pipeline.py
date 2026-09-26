@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from dataclasses import replace
 from typing import Any, Iterable, Mapping, Sequence
 
 from .catalog import Catalog
@@ -23,6 +24,7 @@ from .typesys import ExpressionValidator
 logger = logging.getLogger(__name__)
 
 URGENT = 100.0
+MAX_REFINE_DEPTH = 2
 
 
 def effective(row: Mapping[str, Any]) -> tuple[int, float, float]:
@@ -105,6 +107,7 @@ class Pipeline:
                     "parent_id": parent_id,
                     "origin": cand.origin,
                     "priority": cand.priority,
+                    "meta": dict(cand.meta) or None,
                 }
             )
             if limit is not None and len(items) >= limit:
@@ -246,15 +249,14 @@ class Pipeline:
                 limit=cap,
             )
 
-        if stage in (1, 2) and sharpe >= t.refine_stage_sharpe and not row.get("is_pass"):
+        depth = int((row.get("meta") or {}).get("refine_depth") or 0)
+        if stage <= 3 and depth < MAX_REFINE_DEPTH and sharpe >= t.refine_stage_sharpe and not row.get("is_pass"):
             fails = [f for f in (row.get("fail_names") or "").split(",") if f]
-            added += self.enqueue(
-                refine_candidates(signed, fails, turnover=turnover, settings=settings, fields=fields, priority=URGENT + sharpe),
-                base_settings=settings,
-                dataset_id=dataset_id,
-                parent_id=parent,
-                limit=cap,
-            )
+            refined = [
+                replace(c, meta={**dict(c.meta), "refine_depth": depth + 1})
+                for c in refine_candidates(signed, fails, turnover=turnover, settings=settings, fields=fields, priority=URGENT + sharpe)
+            ]
+            added += self.enqueue(refined, base_settings=settings, dataset_id=dataset_id, parent_id=parent, limit=cap)
         return added
 
     def replay(self, *, since_id: int = 0) -> int:

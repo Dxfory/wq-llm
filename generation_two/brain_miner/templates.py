@@ -28,6 +28,7 @@ class Candidate:
     priority: float = 0.0
     fields: tuple[str, ...] = ()
     settings_overrides: Mapping[str, Any] = field(default_factory=dict)
+    meta: Mapping[str, Any] = field(default_factory=dict)
 
 
 PROBES: tuple[tuple[str, str], ...] = (
@@ -174,11 +175,11 @@ def refine_candidates(
             )
         )
 
-    returns_limited = "LOW_FITNESS" in fails and (turnover or 0.0) <= 0.2
-    if returns_limited:
+    tvr = turnover or 0.0
+    if "LOW_FITNESS" in fails and tvr <= 0.3:
         add(f"signed_power(rank({expr}) - 0.5, 2)", "refine:tail_weight2")
         add(f"signed_power(rank({expr}) - 0.5, 3)", "refine:tail_weight3")
-    high_turnover = (turnover or 0.0) > 0.3 or ("LOW_FITNESS" in fails and not returns_limited) or "HIGH_TURNOVER" in fails
+    high_turnover = tvr > 0.3 or "HIGH_TURNOVER" in fails or ("LOW_FITNESS" in fails and tvr > 0.16)
     if high_turnover:
         for new_decay in sorted({decay + 4, decay + 8, 15} - {decay}):
             add(expr, f"refine:decay{new_decay}", decay=new_decay)

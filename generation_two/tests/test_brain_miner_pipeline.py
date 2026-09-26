@@ -268,3 +268,57 @@ def test_rank_parents_get_magnitude_preserving_group_variants():
     tails = refine_candidates(f"group_rank(-rank({base}), subindustry)", ["LOW_FITNESS"], turnover=0.13, settings={"decay": 6})
     assert any(c.family == "refine:tail_weight2" for c in tails)
     assert not any(c.family.startswith("refine:decay") for c in tails)
+
+
+def test_runner_stop_returns_after_drain_window(setup):
+    import threading
+    import time
+
+    config, store, pipeline = setup
+    pipeline.seed_dataset("ds1")
+
+    class SlowClient(FakeClient):
+        def wait_simulation(self, url, *, timeout=0):
+            time.sleep(1.5)
+            return super().wait_simulation(url, timeout=timeout)
+
+    runner = MiningRunner(SlowClient(lambda e: 0.1), store, pipeline, config, sleep=lambda s: time.sleep(0.01))
+    result = {}
+    worker = threading.Thread(target=lambda: result.setdefault("stats", runner.run(auto_seed=False, drain_seconds=0.2)))
+    worker.start()
+    deadline = time.time() + 5
+    while runner.stats.launched == 0 and time.time() < deadline:
+        time.sleep(0.01)
+    started = time.time()
+    runner.stop()
+    worker.join(timeout=5)
+    assert not worker.is_alive()
+    assert time.time() - started < 1.2
+    assert result["stats"].launched > 0
+    runner.shutdown(wait=True)
+    assert store.counts_by_status().get("running", 0) == 0
+
+
+def test_refinement_depth_is_capped(setup):
+    _, store, pipeline = setup
+    checks = [{"name": "LOW_FITNESS", "result": "FAIL", "limit": 1.0, "value": 0.6}]
+    ids = []
+    for depth in (1, 2):
+        ids.append(
+            store.add_candidate(
+                f"group_rank(rank(winsorize(ts_backfill(fld_alpha, 120), std=4)), sector) * {depth}",
+                pipeline.base_settings(),
+                expr_hash=f"h-depth-{depth}",
+                stage=3,
+                family="refine:decay10",
+                dataset_id="ds1",
+                fields=["fld_alpha"],
+                origin="refine",
+                meta={"refine_depth": depth},
+            )
+        )
+    shallow = _done(store, pipeline, ids[0], sharpe=1.5, fitness=0.6, turnover=0.13, checks=checks)
+    deep = _done(store, pipeline, ids[1], sharpe=1.5, fitness=0.6, turnover=0.13, checks=checks)
+    assert pipeline.on_result(shallow) > 0
+    assert all(c["meta"].get("refine_depth") == 2 for c in store.children_of(ids[0]))
+    assert pipeline.on_result(deep) == 0

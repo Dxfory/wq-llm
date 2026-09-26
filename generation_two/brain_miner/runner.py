@@ -309,8 +309,10 @@ class MiningRunner:
         auto_seed: bool = True,
         seed_categories: Sequence[str] | None = None,
         idle_exit: bool = True,
+        drain_seconds: float = 120.0,
     ) -> RunStats:
         started = self.clock()
+        stop_deadline: float | None = None
         deadline = started + max_hours * 3600.0 if max_hours else None
         rescored = self.store.rescore()
         if rescored:
@@ -321,9 +323,17 @@ class MiningRunner:
                 if not self.store.kv_get(f"llm_hypotheses:{dataset_id}"):
                     self._research_dataset(dataset_id)
         try:
-            while not self.stop_event.is_set():
+            while True:
                 self._collect_finished()
                 now = self.clock()
+                if self.stop_event.is_set():
+                    if stop_deadline is None:
+                        stop_deadline = now + drain_seconds
+                        logger.warning("stopping: draining %d in-flight batches for up to %.0fs", len(self._active), drain_seconds)
+                    if not self._active or now >= stop_deadline:
+                        break
+                    self.sleep(1.0)
+                    continue
                 out_of_budget = (max_simulations is not None and self.stats.launched >= max_simulations) or (
                     deadline is not None and now >= deadline
                 )

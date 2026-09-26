@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import logging.handlers
+import os
 import signal
 import sys
 from pathlib import Path
@@ -145,7 +146,11 @@ def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
     runner = MiningRunner(client, store, pipeline, config, tag_submittable=args.tag_submittable, researcher=researcher)
 
     def _stop(signum: int, _frame: Any) -> None:
-        logger.warning("signal %d received; finishing in-flight simulations", signum)
+        if runner.stop_event.is_set():
+            logger.warning("second signal: exiting now; in-flight simulations resume on next start")
+            logging.shutdown()
+            os._exit(130)
+        logger.warning("signal %d received; draining in-flight simulations (send again to exit now)", signum)
         runner.stop()
 
     signal.signal(signal.SIGINT, _stop)
@@ -157,10 +162,10 @@ def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
         seed_categories=args.category or None,
         idle_exit=not args.no_idle_exit,
     )
-    runner.shutdown(wait=False)
-    print(json.dumps(stats.__dict__, indent=1))
-    store.close()
-    return 0
+    print(json.dumps(stats.__dict__, indent=1), flush=True)
+    logging.shutdown()
+    # Unfinished batches keep their sim_url and are resumed on the next start; do not wait for pollers.
+    os._exit(0)
 
 
 def cmd_research(args: argparse.Namespace, config: MinerConfig) -> int:
