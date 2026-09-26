@@ -148,6 +148,8 @@ def cmd_run(args: argparse.Namespace, config: MinerConfig) -> int:
         config.max_concurrent = args.concurrency
     if args.batch_size:
         config.batch_size = max(1, min(10, args.batch_size))
+    if args.daily_budget is not None:
+        config.daily_sim_budget = args.daily_budget
     client = _client(config)
     store, pipeline, catalog = _pipeline(args, config, client)
     researcher = None if args.no_llm else _researcher(config, store, pipeline, catalog)
@@ -278,6 +280,7 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--category", action="append", help="restrict auto-seeding to dataset categories")
             p.add_argument("--tag-submittable", action="store_true", help="tag submittable alphas on BRAIN")
             p.add_argument("--no-llm", action="store_true", help="disable the LLM research layer even if configured")
+            p.add_argument("--daily-budget", type=int, default=None, help="max simulations this process launches per US Eastern day (default 3000)")
 
     p = sub.add_parser("research", help="run LLM field annotation and hypothesis templates for one dataset")
     p.add_argument("dataset")

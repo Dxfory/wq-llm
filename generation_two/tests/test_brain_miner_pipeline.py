@@ -479,3 +479,37 @@ def test_combos_blend_long_signals_and_ignore_field_crowding(setup):
     checked = store.record_submit_check(row["id"], [{"name": "PROD_CORRELATION", "result": "FAIL", "limit": 0.7, "value": 0.75}])
     assert pipeline.apply_correlation(checked) == 0
     assert not store.kv_get("crowded:USA:fld_gamma")
+
+
+def test_runner_respects_daily_budget_and_platform_limit(setup):
+    import time as _time
+
+    config, store, pipeline = setup
+    config.daily_sim_budget = 6
+    pipeline.seed_dataset("ds1")
+    offset = {"t": 0.0}
+    clock = lambda: _time.time() + offset["t"]
+
+    def fake_sleep(seconds):
+        offset["t"] += seconds
+
+    runner = MiningRunner(FakeClient(lambda e: 0.1), store, pipeline, config, clock=clock, sleep=fake_sleep)
+    stats = runner.run(auto_seed=False, max_hours=0.01, idle_exit=False)
+    runner.shutdown(wait=True)
+    assert stats.launched == 6
+    assert store.kv_get("paused_until") > _time.time()
+    assert store.counts_by_status().get("pending") == 3
+
+    config2 = MinerConfig(data_dir=config.data_dir / "second")
+    store2 = ExperimentStore(config2.db_path)
+    pipeline2 = Pipeline(store2, config2, catalog=FakeCatalog(FIELDS))
+    runner2 = MiningRunner(FakeClient(lambda e: 0.1), store2, pipeline2, config2, sleep=lambda s: None)
+    row = {"id": store2.add_candidate("rank(close)", pipeline2.base_settings(), expr_hash="h-limit")}
+    runner2._record_outcome(
+        {**store2.get(row["id"])},
+        SimulationOutcome(status="ERROR", message="You are 120 simulations away from breaching the daily simulation limit."),
+    )
+    assert runner2._paused_until > _time.time()
+    assert store2.get(row["id"])["status"] == "pending"
+    runner2.shutdown(wait=True)
+    store2.close()

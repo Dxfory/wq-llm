@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import threading
 import time
 from dataclasses import dataclass, field
@@ -11,6 +12,14 @@ from typing import Any, Callable, Iterable, Mapping, Sequence
 import requests
 
 API_ROOT = "https://api.worldquantbrain.com"
+FAILED_STATUSES = frozenset({"ERROR", "FAIL", "FAILED", "CANCELLED", "UNKNOWN"})
+_DAILY_LIMIT_RE = re.compile(r"(\d[\d,]*)\s+simulations?\s+away\s+from\s+breaching\s+the\s+daily\s+simulation\s+limit", re.I)
+
+
+def daily_limit_remaining(message: str | None) -> int | None:
+    """Parse BRAIN's 'You are N simulations away from breaching the daily simulation limit' warning."""
+    match = _DAILY_LIMIT_RE.search(message or "")
+    return int(match.group(1).replace(",", "")) if match else None
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +49,8 @@ class SimulationOutcome:
 
     @property
     def ok(self) -> bool:
-        return self.status == "COMPLETE" and bool(self.alpha_id)
+        # Near the daily limit BRAIN finishes the simulation but reports a WARNING status with the alpha id.
+        return bool(self.alpha_id) and self.status not in FAILED_STATUSES
 
 
 def _body_text(resp: requests.Response, limit: int = 500) -> str:
@@ -223,7 +233,7 @@ class BrainClient:
         expr = regular if isinstance(regular, str) else (regular or {}).get("code") if isinstance(regular, dict) else None
         status = str(data.get("status") or "UNKNOWN").upper()
         message = data.get("message")
-        if status == "COMPLETE" and not data.get("alpha"):
+        if status not in FAILED_STATUSES and not data.get("alpha"):
             status = "ERROR"
             message = message or "simulation completed without an alpha id"
         return SimulationOutcome(status=status, alpha_id=data.get("alpha"), message=message, expr=expr, raw=dict(data))

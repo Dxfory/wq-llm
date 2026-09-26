@@ -77,6 +77,9 @@ class MinerConfig:
     max_followups_per_field: int = 60
     auto_seed_min_pending: int = 60
     min_active_datasets: int = 3
+    # BRAIN enforces a daily simulation limit per account (US Eastern day); leave headroom for manual work.
+    daily_sim_budget: int = 3000
+    daily_limit_reserve: int = 500
     auto_seed_fields_per_dataset: int = 60
     report_every_seconds: float = 600.0
     thresholds: Thresholds = field(default_factory=Thresholds)

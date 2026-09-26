@@ -181,3 +181,15 @@ def test_check_alpha_repolls_pending_correlations():
     checks = client.check_alpha("A1", pending_wait=7.0)
     assert checks[0]["value"] == 0.41
     assert sleeps == [7.0]
+
+
+def test_warning_status_with_alpha_counts_as_success_and_limit_is_parsed():
+    from generation_two.brain_miner.brain_api import daily_limit_remaining
+
+    message = "You are 884 simulations away from breaching the daily simulation limit. If you exceed this limit..."
+    outcome = BrainClient._outcome({"status": "WARNING", "alpha": "A1", "message": message, "regular": "rank(close)"})
+    assert outcome.ok and outcome.alpha_id == "A1"
+    assert not BrainClient._outcome({"status": "WARNING", "message": message}).ok
+    assert daily_limit_remaining(message) == 884
+    assert daily_limit_remaining("You are 1,204 simulations away from breaching the daily simulation limit") == 1204
+    assert daily_limit_remaining("unknown variable") is None

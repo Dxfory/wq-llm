@@ -8,10 +8,12 @@ import time
 from collections import defaultdict, deque
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Sequence
+from zoneinfo import ZoneInfo
 
-from .brain_api import BrainClient, BrainError, ConcurrencyLimitError, SimulationOutcome
+from .brain_api import BrainClient, BrainError, ConcurrencyLimitError, SimulationOutcome, daily_limit_remaining
 from .config import MinerConfig, simulation_payload
 from .fastexpr import canonical_hash
 from .pipeline import Pipeline
@@ -21,7 +23,12 @@ from .store import ExperimentStore
 
 logger = logging.getLogger(__name__)
 
-RETRYABLE_MARKERS = ("timed out", "timeout", "http 5", "network", "connection", "failed after", "without an alpha id")
+RETRYABLE_MARKERS = ("timed out", "timeout", "http 5", "network", "connection", "failed after", "without an alpha id", "daily simulation limit")
+EASTERN = ZoneInfo("America/New_York")
+
+
+def eastern_day_start(now: float) -> datetime:
+    return datetime.fromtimestamp(now, EASTERN).replace(hour=0, minute=0, second=0, microsecond=0)
 
 
 def is_retryable(message: str | None) -> bool:
@@ -77,6 +84,9 @@ class MiningRunner:
         self._last_report = 0.0
         self._last_combo_at = 0
         self._last_seed_check = 0.0
+        self._day: Any = None
+        self._launched_today = 0
+        self._paused_until = float(store.kv_get("paused_until", 0) or 0)
 
     def stop(self) -> None:
         self.stop_event.set()
@@ -134,6 +144,7 @@ class MiningRunner:
             return True
         self.store.mark_running(ids, url)
         self.stats.launched += len(ids)
+        self._launched_today += len(ids)
         fut = self._executor.submit(self._wait_and_record, url, list(rows))
         self._active[fut] = ids
         return True
@@ -170,6 +181,9 @@ class MiningRunner:
 
     def _record_outcome(self, row: dict[str, Any], outcome: SimulationOutcome) -> None:
         exp_id = int(row["id"])
+        remaining = daily_limit_remaining(outcome.message)
+        if remaining is not None and remaining <= self.config.daily_limit_reserve:
+            self.pause_until_next_day(f"BRAIN reports {remaining} simulations left today")
         if not outcome.ok:
             message = outcome.message or outcome.status
             self.store.record_error(exp_id, message, retryable=is_retryable(message))
@@ -299,6 +313,31 @@ class MiningRunner:
 
         self._llm_executor.submit(task)
 
+    def _refresh_day(self, now: float) -> None:
+        start = eastern_day_start(now)
+        if self._day != start.date():
+            self._day = start.date()
+            since = start.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+            rows = self.store.query("SELECT COUNT(*) AS n FROM experiments WHERE started_at >= ?", (since,))
+            self._launched_today = int(rows[0]["n"]) if rows else 0
+
+    def pause_until_next_day(self, reason: str) -> None:
+        resume = (eastern_day_start(self.clock()) + timedelta(days=1, minutes=5)).timestamp()
+        if resume > self._paused_until:
+            self._paused_until = resume
+            self.store.kv_set("paused_until", resume)
+            logger.warning("daily simulation budget: %s; pausing until %s", reason, datetime.fromtimestamp(resume, EASTERN).isoformat())
+
+    def _budget_remaining(self, now: float) -> int:
+        if now < self._paused_until:
+            return 0
+        self._refresh_day(now)
+        remaining = self.config.daily_sim_budget - self._launched_today
+        if remaining <= 0:
+            self.pause_until_next_day(f"{self._launched_today} simulations launched today (budget {self.config.daily_sim_budget})")
+            return 0
+        return remaining
+
     def _pending_probes(self) -> tuple[int, int]:
         rows = self.store.query(
             "SELECT COUNT(*) AS n, COUNT(DISTINCT dataset_id) AS d FROM experiments "
@@ -364,10 +403,12 @@ class MiningRunner:
                         seeded = self.pipeline.auto_seed(categories=seed_categories)
                         if seeded:
                             self._research_dataset(seeded)
-                if not out_of_budget and len(self._active) < self._slots and now >= self._backoff_until:
+                if not out_of_budget and len(self._active) < self._slots and now >= self._backoff_until and now >= self._paused_until:
                     batch = self._next_batch()
                     if max_simulations is not None:
                         batch = batch[: max(0, max_simulations - self.stats.launched)]
+                    if batch:
+                        batch = batch[: self._budget_remaining(now)]
                     if batch:
                         self._launch(batch)
                         continue
