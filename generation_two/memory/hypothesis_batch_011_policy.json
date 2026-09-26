@@ -1,0 +1,13 @@
+{
+  "auto_simulate_allowed": false,
+  "auto_submit_allowed": false,
+  "cooldown_seconds_between_runs": 5,
+  "hypothesis_id": "usa_d1_family_wave_v1",
+  "manual_review_required_before_submit": true,
+  "max_batch_size": 9,
+  "max_concurrent_simulations": 1,
+  "policy_status": "controlled_simulation",
+  "stop_on_error_count": 3,
+  "stop_on_invalid_field": true,
+  "stop_on_rate_limit": true
+}

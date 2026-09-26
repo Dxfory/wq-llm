@@ -349,6 +349,117 @@ def build_quality_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
     return {"card": card, "wave1": rows, "policy": policy}
 
 
+FAMILY_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_011_0001",
+        "role": "value_change",
+        "expression": "ts_zscore(earnings_yield_smartest_fy1, 60)",
+        "dataset": "other685",
+        "hypothesis": "A stock's own 60-day deviation in FY1 earnings yield, not the yield level, predicts return.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0002",
+        "role": "quality_change",
+        "expression": "ts_zscore(anl44_roa_best_eeps_cur_yr, 60)",
+        "dataset": "analyst44",
+        "hypothesis": "A stock's own 60-day deviation in the current-year ROA estimate predicts return.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0003",
+        "role": "short_interest_change",
+        "expression": "ts_delta(country_percentile_rank_shares_sold_metric, 20)",
+        "dataset": "shortinterest2",
+        "hypothesis": "A 20-day increase in relative short interest predicts worse subsequent returns.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0004",
+        "role": "skew_change",
+        "expression": "ts_delta(implied_volatility_skew_opint, 20)",
+        "dataset": "option4",
+        "hypothesis": "A 20-day change in put-versus-call implied-volatility skew predicts return.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0005",
+        "role": "sentiment_change",
+        "expression": "ts_zscore(scl12_sentiment, 20)",
+        "dataset": "socialmedia12",
+        "hypothesis": "Unusual sentiment versus the stock's own 20-day history predicts return.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0006",
+        "role": "institutional_buying_change",
+        "expression": "ts_zscore(count_institutional_buyers_security, 60)",
+        "dataset": "institutions6",
+        "hypothesis": "Unusual institutional buying versus the stock's own 60-day history predicts return.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0007",
+        "role": "short_horizon_return",
+        "expression": "rank(ts_mean(returns, 5))",
+        "dataset": "pv1",
+        "hypothesis": "The last five days of return continue or reverse. A large negative Sharpe is the reversal case.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0008",
+        "role": "medium_horizon_return",
+        "expression": "rank(ts_mean(returns, 60))",
+        "dataset": "pv1",
+        "hypothesis": "The last 60 days of return continue.",
+    },
+    {
+        "queue_id": "hypothesis_batch_011_0009",
+        "role": "volatility_level",
+        "expression": "rank(ts_std_dev(returns, 60))",
+        "dataset": "pv1",
+        "hypothesis": "Higher 60-day return volatility predicts worse subsequent returns.",
+    },
+)
+
+
+def build_family_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One expression for each untouched economic family. Rows do not gate each other."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in FAMILY_WAVE
+    ]
+    policy = _policy("usa_d1_family_wave_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_011",
+        "hypothesis_id": "usa_d1_family_wave_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "independence": "Each row is one family. A miss does not cancel the remaining rows.",
+        "held_rule": "No second field, decay, neutralization, or extra operator follows any row.",
+        "stop_rule": "Judge every completed row. Do not flip a sign unless Sharpe is at or below -1.",
+        "gate": dict(NEW_THESIS_GATE),
+        "return_drawdown_min": RETURN_DRAWDOWN_MIN,
+        "settings": _settings(),
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "dataset": spec["dataset"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in FAMILY_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
@@ -382,6 +493,34 @@ def judge_quality_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]
 
     allowed = set(quality_wave_expressions().values())
     if expression not in allowed:
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    decision = _judge_ranked_level(record, expression)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_stage_success"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "wave_row_closed"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
+def family_wave_expressions() -> Dict[str, str]:
+    return {spec["role"]: spec["expression"] for spec in FAMILY_WAVE}
+
+
+def judge_family_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    """Judge one family-wave row. Follow-ups stay closed."""
+
+    if expression not in set(family_wave_expressions().values()):
         decision = _decision("wrong_expression", {}, False, False)
         decision["followup_allowed"] = False
         decision["next_step"] = "simulation_incomplete"

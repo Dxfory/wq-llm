@@ -16,11 +16,13 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_revision_score_probe,
     build_roa_probe,
     build_surprise_probe,
+    build_family_wave,
     build_quality_wave,
     build_surprise_rank_probe,
     judge_decay_probe,
     judge_decay_stability,
     judge_neutralization_probe,
+    judge_family_row,
     judge_new_thesis,
     judge_quality_row,
     judge_revision_score,
@@ -375,6 +377,62 @@ def test_quality_wave_runs_three_independent_ranks():
     assert inverse["submit_allowed"] is False
     assert inverse["followup_allowed"] is False
     assert judge_quality_row(good, SURPRISE_EXPRESSION)["verdict"] == "wrong_expression"
+
+
+def test_family_wave_covers_one_expression_per_family():
+    bundle = build_family_wave(seed=1)
+    rows = bundle["wave1"]
+    expressions = [row["expression"] for row in rows]
+    assert expressions == [
+        "ts_zscore(earnings_yield_smartest_fy1, 60)",
+        "ts_zscore(anl44_roa_best_eeps_cur_yr, 60)",
+        "ts_delta(country_percentile_rank_shares_sold_metric, 20)",
+        "ts_delta(implied_volatility_skew_opint, 20)",
+        "ts_zscore(scl12_sentiment, 20)",
+        "ts_zscore(count_institutional_buyers_security, 60)",
+        "rank(ts_mean(returns, 5))",
+        "rank(ts_mean(returns, 60))",
+        "rank(ts_std_dev(returns, 60))",
+    ]
+    assert len(set(expressions)) == 9
+    assert bundle["policy"]["max_batch_size"] == 9
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    blocked_fragments = ("announcement", "event_", "timestamp", "ts_backfill", "group_", "trade_when")
+    for row in rows:
+        lowered = row["expression"].lower()
+        assert not any(fragment in lowered for fragment in blocked_fragments)
+        assert row["settings"]["decay"] == 0
+        assert row["settings"]["neutralization"] == "INDUSTRY"
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    good = _metrics(
+        expression=expressions[0],
+        sharpe=0.80,
+        fitness=0.40,
+        returns=0.05,
+        turnover=0.20,
+        long_count=900,
+        short_count=800,
+        drawdown=0.03,
+    )
+    passed = judge_family_row(good, expressions[0])
+    assert passed["verdict"] == "score_candidate"
+    assert passed["submit_allowed"] is False
+    assert passed["followup_allowed"] is False
+    missed = judge_family_row(
+        _metrics(expression=expressions[6], sharpe=0.20, fitness=0.05, returns=0.01, turnover=0.40, long_count=1000, short_count=1000, drawdown=0.05),
+        expressions[6],
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["next_step"] == "wave_row_closed"
+    inverse = judge_family_row(
+        _metrics(expression=expressions[8], sharpe=-1.2, fitness=-0.5, returns=-0.04, turnover=0.20, long_count=1000, short_count=900, drawdown=0.08),
+        expressions[8],
+    )
+    assert inverse["verdict"] == "inverse_candidate_needs_confirmation"
+    assert inverse["submit_allowed"] is False
+    assert judge_family_row(good, "rank(earnings_yield_smartest_fy1)")["verdict"] == "wrong_expression"
 
 
 def test_consultant_screen_does_not_submit():
