@@ -1,0 +1,58 @@
+[
+  {
+    "alpha_id": "blbzNre6",
+    "consultant_screen_pass": false,
+    "expression": "rank(country_percentile_rank_shares_sold_metric)",
+    "followup_allowed": false,
+    "metrics": {
+      "alpha_id": "blbzNre6",
+      "drawdown": 0.534,
+      "fitness": 0.2,
+      "long_count": 1444,
+      "margin": 0.002567,
+      "returns": 0.039,
+      "sharpe": 0.35,
+      "short_count": 1474,
+      "turnover": 0.0304
+    },
+    "needs_user_confirmation": false,
+    "next_step": "wave_row_closed",
+    "return_drawdown": 0.073,
+    "simulation_status": "simulation_succeeded",
+    "submit_allowed": false,
+    "verdict": "new_thesis_rejected"
+  },
+  {
+    "block_reason": "blocked keyword before simulation: announcement",
+    "error_message": "failed_to_submit_simulation",
+    "expression": "rank(pct_move_announcement_1)",
+    "followup_allowed": false,
+    "next_step": "field_blocked_before_simulation",
+    "simulation_status": "simulation_failed",
+    "submit_allowed": false,
+    "verdict": "simulation_blocked"
+  },
+  {
+    "alpha_id": "xA3Ge7Ew",
+    "consultant_screen_pass": false,
+    "expression": "rank(implied_volatility_skew_opint)",
+    "followup_allowed": false,
+    "metrics": {
+      "alpha_id": "xA3Ge7Ew",
+      "drawdown": 0.1183,
+      "fitness": -0.04,
+      "long_count": 1215,
+      "margin": -4.3e-05,
+      "returns": -0.0097,
+      "sharpe": -0.28,
+      "short_count": 1228,
+      "turnover": 0.4529
+    },
+    "needs_user_confirmation": false,
+    "next_step": "wave_row_closed",
+    "return_drawdown": -0.082,
+    "simulation_status": "simulation_succeeded",
+    "submit_allowed": false,
+    "verdict": "new_thesis_rejected"
+  }
+]
