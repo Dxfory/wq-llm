@@ -4,7 +4,16 @@ from pathlib import Path
 import pytest
 
 from generation_two.brain_miner.config import MinerConfig
-from generation_two.brain_miner.fastexpr import negate, substitute, to_source
+from generation_two.brain_miner.fastexpr import (
+    Call,
+    Number,
+    negate,
+    operator_count,
+    parse,
+    substitute,
+    to_source,
+    walk,
+)
 from generation_two.brain_miner.hypothesis_library import (
     DEFAULT_LIBRARY_DIR,
     enqueue_library,
@@ -27,6 +36,24 @@ CATALOG = (
     / "USA_1_TOP3000"
     / "fields"
 )
+ORIGINAL_DATASETS = {
+    "sustainable_profit",
+    "expected_move",
+    "board_network",
+    "insider_feats",
+    "quant_factor_lib",
+    "finnews_nlp_scores",
+}
+_LOOKBACK_OPS = {
+    "ts_rank",
+    "ts_zscore",
+    "ts_delta",
+    "ts_av_diff",
+    "ts_backfill",
+    "ts_mean",
+    "ts_std_dev",
+}
+_VECTOR_REDUCERS = ("vec_avg(X)", "vec_sum(X)", "vec_count(X)", "vec_stddev(X)")
 
 
 def _annotation(**overrides):
@@ -216,14 +243,48 @@ def test_shipped_usa_library_candidates_validate():
     assert library["universe"] == "TOP3000"
     assert library["delay"] == 1
     assert library["generated_by"] == "offline analyst"
-    assert 5 <= len(library["datasets"]) <= 6
+    assert ORIGINAL_DATASETS <= set(library["datasets"])
+    assert 7 <= len(library["datasets"]) - len(ORIGINAL_DATASETS) <= 9
     total = 0
     for dataset_id, block in library["datasets"].items():
         cached = json.loads((CATALOG / f"{dataset_id}.json").read_text(encoding="utf-8"))
         known = {item["id"]: item["type"] for item in cached["items"]}
+        coverage = {item["id"]: item.get("coverage") or 0 for item in cached["items"]}
         assert 4 <= len(block["hypotheses"]) <= 6
         for field_id, kind in block["field_types"].items():
             assert known[field_id] == kind
+        if dataset_id not in ORIGINAL_DATASETS:
+            assert any(
+                "group_rank(ts_rank(winsorize(ts_backfill(" in hypothesis["template"]
+                and 'densify(bucket(group_rank(cap, sector), range="0,1,0.1"))' in hypothesis["template"]
+                for hypothesis in block["hypotheses"]
+            )
+            for hypothesis in block["hypotheses"]:
+                assert 3 <= len(hypothesis["fields"]) <= 15
+                op_count = operator_count(parse(hypothesis["template"]))
+                assert 3 <= op_count <= 8, (dataset_id, hypothesis["name"], op_count)
+                settings = hypothesis["settings"]
+                assert settings["neutralization"] in {"INDUSTRY", "SUBINDUSTRY"}
+                assert 4 <= settings["decay"] <= 10
+                assert 0.05 <= float(settings["truncation"]) <= 0.08
+                vector_fields = [
+                    field_id
+                    for field_id in hypothesis["fields"]
+                    if block["field_types"][field_id] == "VECTOR"
+                ]
+                if vector_fields:
+                    assert any(reducer in hypothesis["template"] for reducer in _VECTOR_REDUCERS)
+                for field_id in hypothesis["fields"]:
+                    assert coverage[field_id] >= 0.4, (dataset_id, field_id, coverage[field_id])
+                for node in walk(parse(hypothesis["template"])):
+                    if isinstance(node, Call) and node.name in _LOOKBACK_OPS and len(node.args) >= 2:
+                        if isinstance(node.args[1], Number):
+                            assert 20 <= node.args[1].value <= 252, (
+                                dataset_id,
+                                hypothesis["name"],
+                                node.name,
+                                node.args[1].value,
+                            )
         validator = ExpressionValidator(field_types(library, dataset_id), max_operators=12)
         candidates = library_candidates(library, dataset_id)
         assert candidates
