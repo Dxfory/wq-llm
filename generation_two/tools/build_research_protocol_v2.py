@@ -270,6 +270,85 @@ def build_surprise_rank_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     return {"card": card, "wave1": [row], "policy": _policy("analyst_q1_predicted_surprise_rank_v1")}
 
 
+QUALITY_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_010_0001",
+        "role": "short_interest_level",
+        "field": "country_percentile_rank_shares_sold_metric",
+        "dataset": "shortinterest2",
+        "coverage": 0.9415,
+        "alpha_count": 12,
+        "hypothesis": "Stocks shorted more heavily than other US names have worse subsequent returns.",
+    },
+    {
+        "queue_id": "hypothesis_batch_010_0002",
+        "role": "earnings_announcement_drift",
+        "field": "pct_move_announcement_1",
+        "dataset": "earnings4",
+        "coverage": 0.9692,
+        "alpha_count": 11,
+        "hypothesis": "The most recent earnings-announcement return continues.",
+    },
+    {
+        "queue_id": "hypothesis_batch_010_0003",
+        "role": "implied_volatility_skew",
+        "field": "implied_volatility_skew_opint",
+        "dataset": "option4",
+        "coverage": 1.0,
+        "alpha_count": 8,
+        "hypothesis": "Richer downside implied volatility than at-the-money calls predicts subsequent returns.",
+    },
+)
+
+
+def build_quality_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Three independent rank probes. A miss on one does not cancel the others."""
+
+    created_at = _generated_at(seed)
+    rows = []
+    for spec in QUALITY_WAVE:
+        expression = f"rank({spec['field']})"
+        rows.append(
+            _row(
+                queue_id=spec["queue_id"],
+                expression=expression,
+                created_at=created_at,
+                settings=_settings(),
+                role=spec["role"],
+                reason=spec["hypothesis"],
+            )
+        )
+    policy = _policy("usa_d1_quality_wave_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_010",
+        "hypothesis_id": "usa_d1_quality_wave_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "independence": "Each row is a separate mechanism. A miss does not cancel the remaining rows.",
+        "held_rule": "No decay, neutralization, truncation, or second operator follows any row.",
+        "stop_rule": "Judge every row. A pass or an inverse Sharpe at or below -1 stops for review. Other misses close only that row.",
+        "gate": dict(NEW_THESIS_GATE),
+        "return_drawdown_min": RETURN_DRAWDOWN_MIN,
+        "settings": _settings(),
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": f"rank({spec['field']})",
+                "dataset": spec["dataset"],
+                "coverage": spec["coverage"],
+                "alpha_count": spec["alpha_count"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in QUALITY_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
@@ -292,6 +371,35 @@ def judge_earnings_yield(record: Dict[str, Any]) -> Dict[str, Any]:
 
 def judge_roa_estimate(record: Dict[str, Any]) -> Dict[str, Any]:
     return _judge_ranked_level(record, ROA_EXPRESSION)
+
+
+def quality_wave_expressions() -> Dict[str, str]:
+    return {spec["role"]: f"rank({spec['field']})" for spec in QUALITY_WAVE}
+
+
+def judge_quality_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    """Judge one pre-registered quality-wave row. Follow-ups stay closed."""
+
+    allowed = set(quality_wave_expressions().values())
+    if expression not in allowed:
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    decision = _judge_ranked_level(record, expression)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_stage_success"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "wave_row_closed"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
 
 
 def judge_surprise_rank(record: Dict[str, Any]) -> Dict[str, Any]:

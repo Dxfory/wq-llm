@@ -16,11 +16,13 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_revision_score_probe,
     build_roa_probe,
     build_surprise_probe,
+    build_quality_wave,
     build_surprise_rank_probe,
     judge_decay_probe,
     judge_decay_stability,
     judge_neutralization_probe,
     judge_new_thesis,
+    judge_quality_row,
     judge_revision_score,
     judge_surprise_rank,
 )
@@ -274,6 +276,105 @@ def test_surprise_rank_changes_only_the_shell_and_closes_on_a_miss():
     wrong = judge_surprise_rank(_metrics(expression=SURPRISE_EXPRESSION, sharpe=1.0, fitness=0.5, returns=0.04, drawdown=0.02))
     assert wrong["verdict"] == "wrong_expression"
     assert wrong["followup_allowed"] is False
+
+
+def test_quality_wave_runs_three_independent_ranks():
+    bundle = build_quality_wave(seed=1)
+    rows = bundle["wave1"]
+    assert len(rows) == 3
+    expressions = [row["expression"] for row in rows]
+    assert expressions == [
+        "rank(country_percentile_rank_shares_sold_metric)",
+        "rank(pct_move_announcement_1)",
+        "rank(implied_volatility_skew_opint)",
+    ]
+    assert len(set(expressions)) == 3
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert bundle["card"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["region"] == "USA"
+        assert row["settings"]["universe"] == "TOP3000"
+        assert row["settings"]["delay"] == 1
+        assert row["settings"]["neutralization"] == "INDUSTRY"
+        assert row["settings"]["decay"] == 0
+        assert row["settings"]["truncation"] == 0.08
+        assert row["settings"]["pasteurization"] == "On"
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+        mapped = map_simulation_settings(row["settings"])
+        assert mapped.neutralization == "INDUSTRY"
+        assert mapped.decay == 0
+        assert mapped.nanHandling == "OFF"
+        assert mapped.testPeriod == "P5Y0M0D"
+    blocked = "rank(vega_skew_value)"
+    assert blocked not in expressions
+
+    good = _metrics(
+        expression=expressions[0],
+        sharpe=0.70,
+        fitness=0.25,
+        returns=0.03,
+        turnover=0.20,
+        long_count=800,
+        short_count=700,
+        drawdown=0.02,
+    )
+    passed = judge_quality_row(good, expressions[0])
+    assert passed["verdict"] == "score_candidate"
+    assert passed["submit_allowed"] is False
+    assert passed["followup_allowed"] is False
+    assert passed["next_step"] == "stop_for_stage_success"
+    missed = judge_quality_row(
+        _metrics(
+            expression=expressions[1],
+            sharpe=0.40,
+            fitness=0.10,
+            returns=0.02,
+            turnover=0.20,
+            long_count=800,
+            short_count=700,
+            drawdown=0.10,
+        ),
+        expressions[1],
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["followup_allowed"] is False
+    assert missed["next_step"] == "wave_row_closed"
+    assert len(bundle["wave1"]) == 3
+    fragile = judge_quality_row(
+        _metrics(
+            expression=expressions[2],
+            sharpe=0.70,
+            fitness=0.30,
+            returns=0.05,
+            turnover=0.08,
+            long_count=900,
+            short_count=800,
+            drawdown=0.40,
+        ),
+        expressions[2],
+    )
+    assert fragile["verdict"] == "score_fragile_stop"
+    assert fragile["followup_allowed"] is False
+    inverse = judge_quality_row(
+        _metrics(
+            expression=expressions[2],
+            sharpe=-1.0,
+            fitness=-0.4,
+            returns=-0.04,
+            turnover=0.20,
+            long_count=800,
+            short_count=700,
+            drawdown=0.08,
+        ),
+        expressions[2],
+    )
+    assert inverse["verdict"] == "inverse_candidate_needs_confirmation"
+    assert inverse["submit_allowed"] is False
+    assert inverse["followup_allowed"] is False
+    assert judge_quality_row(good, SURPRISE_EXPRESSION)["verdict"] == "wrong_expression"
 
 
 def test_consultant_screen_does_not_submit():
