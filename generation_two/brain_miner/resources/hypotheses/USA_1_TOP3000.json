@@ -1,0 +1,2539 @@
+{
+  "region": "USA",
+  "universe": "TOP3000",
+  "delay": 1,
+  "generated_by": "offline analyst",
+  "datasets": {
+    "sustainable_profit": {
+      "summary": "Accounting factors that separate operating profitability, cash conversion, asset growth, and leverage from reported earnings. Signals are changes versus the firm or ranks versus peers, because raw profitability levels collide with crowded value factors.",
+      "field_types": {
+        "cash_flow_return_noa_change": "VECTOR",
+        "cash_flow_return_on_noa": "VECTOR",
+        "cash_flow_return_on_operating_assets": "VECTOR",
+        "cash_flow_to_debt_ratio": "VECTOR",
+        "cash_flow_to_operating_liabilities": "VECTOR",
+        "external_funding_noa_change": "VECTOR",
+        "external_funding_of_noa": "VECTOR",
+        "financial_expense_coverage_ratio": "VECTOR",
+        "gross_profitability_noa_change": "VECTOR",
+        "long_term_debt_to_net_capital": "VECTOR",
+        "negative_nonoperating_income_frequency": "VECTOR",
+        "negative_nopat_frequency": "VECTOR",
+        "negative_recurring_income_frequency": "VECTOR",
+        "negative_transitory_income_frequency": "VECTOR",
+        "net_borrowing_cost_ratio": "VECTOR",
+        "net_capital_growth_rate": "VECTOR",
+        "net_capital_per_share_growth": "VECTOR",
+        "net_debt_to_equity_ratio": "VECTOR",
+        "net_operating_assets_growth_rate": "VECTOR",
+        "net_operating_assets_per_share_growth": "VECTOR",
+        "new_debt_to_net_capital": "VECTOR",
+        "nopat_margin_change": "VECTOR",
+        "operating_asset_turnover_next_year": "VECTOR",
+        "operating_asset_turnover_next_year_change": "VECTOR",
+        "operating_asset_turnover_ratio": "VECTOR",
+        "operating_assets_growth_rate": "VECTOR",
+        "operating_assets_per_share_growth": "VECTOR",
+        "operating_assets_return_relative_volatility": "VECTOR",
+        "operating_liabilities_growth_rate": "VECTOR",
+        "operating_liabilities_per_share_growth": "VECTOR",
+        "operating_return_on_assets_change": "VECTOR",
+        "operating_return_on_assets_volatility": "VECTOR",
+        "operating_return_on_equity_change": "VECTOR",
+        "operating_return_on_invested_capital_change": "VECTOR",
+        "operating_return_on_noa_change": "VECTOR",
+        "operating_return_on_operating_assets_change": "VECTOR",
+        "operating_roa_relative_volatility": "VECTOR",
+        "operating_roe_volatility": "VECTOR",
+        "recurring_profit_margin_change": "VECTOR",
+        "recurring_return_on_assets_change": "VECTOR",
+        "recurring_return_on_assets_relative_volatility": "VECTOR",
+        "recurring_return_on_equity_change": "VECTOR",
+        "recurring_return_on_invested_capital_change": "VECTOR",
+        "recurring_roa_volatility": "VECTOR",
+        "recurring_roe_volatility": "VECTOR",
+        "recurring_rooa_relative_volatility": "VECTOR"
+      },
+      "annotations": {
+        "cash_flow_return_noa_change": {
+          "concept": "Year-over-year change in cash-flow return on net operating assets (CFO divided by NOA), percentage-point change",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "cash_flow_return_on_noa": {
+          "concept": "Cash flow from operating activities divided by Net Operating Assets (TTM ratio)",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "cash_flow_return_on_operating_assets": {
+          "concept": "Cash flow from operating activities divided by operating assets, ratio (TTM)",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "cash_flow_to_debt_ratio": {
+          "concept": "Operating cash flow divided by adjusted debt (CFO to debt), ratio, TTM",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "cash_flow_to_operating_liabilities": {
+          "concept": "Operating cash flow divided by operating liabilities (CFO / OL), ratio (TTM)",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "external_funding_noa_change": {
+          "concept": "Year-over-year change in External Financing divided by Net Operating Assets, percent YoY (level change)",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "external_funding_of_noa": {
+          "concept": "External financing divided by Net Operating Assets (External Finance / NOA), ratio (TTM)",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "financial_expense_coverage_ratio": {
+          "concept": "(NOPAT + Non-operating income) divided by net financial expense, ratio (TTM)",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "gross_profitability_noa_change": {
+          "concept": "Year-over-year change in gross profit divided by net operating assets, percentage-point change",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "long_term_debt_to_net_capital": {
+          "concept": "Long-term debt divided by net capital, ratio",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "negative_nonoperating_income_frequency": {
+          "concept": "Trailing frequency (percent of fiscal quarters) with negative non-operating income",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "negative_nopat_frequency": {
+          "concept": "Percentage or fraction of periods with negative NOPAT (frequency of NOPAT < 0)",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "negative_recurring_income_frequency": {
+          "concept": "Trailing frequency (percent of fiscal quarters) with negative recurring income",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "negative_transitory_income_frequency": {
+          "concept": "Percentage of periods with negative transitory income (frequency of negative transitory income), percent or fraction",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "net_borrowing_cost_ratio": {
+          "concept": "Net financial expense divided by net debt (net borrowing cost), trailing 12 months",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "net_capital_growth_rate": {
+          "concept": "Year-over-year growth in net capital, percent",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "net_capital_per_share_growth": {
+          "concept": "Year-over-year growth in net capital per share, percent",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "net_debt_to_equity_ratio": {
+          "concept": "Net Debt divided by Shareholders\u2019 Equity, ratio",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "net_operating_assets_growth_rate": {
+          "concept": "Year-over-year growth in Net Operating Assets, percent YoY",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "net_operating_assets_per_share_growth": {
+          "concept": "Year-over-year growth in Net Operating Assets per share, percent",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "new_debt_to_net_capital": {
+          "concept": "Net debt divided by net capital, ratio",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "nopat_margin_change": {
+          "concept": "Year-over-year change in NOPAT margin (NOPAT divided by Revenue), percentage points YoY",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_asset_turnover_next_year": {
+          "concept": "Labeled as next-fiscal-year revenue; excluded because the timing is not a clean point-in-time signal",
+          "unit": "other",
+          "update_frequency": "quarterly",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "operating_asset_turnover_next_year_change": {
+          "concept": "Year-over-year change in forward FY1 revenue; excluded as a possible lookahead marker",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "operating_asset_turnover_ratio": {
+          "concept": "Revenue divided by average operating assets (operating asset turnover), trailing 12 months",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_assets_growth_rate": {
+          "concept": "Year-over-year growth rate of operating assets, percent",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_assets_per_share_growth": {
+          "concept": "Year-over-year growth in Operating Assets per Share, percent YoY",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_assets_return_relative_volatility": {
+          "concept": "Relative volatility of ROOA = [SD(ROOA) / ABS(mean(ROOA))] divided by CFROA_VOL, unitless ratio",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_liabilities_growth_rate": {
+          "concept": "Year-over-year growth in operating liabilities, percent",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_liabilities_per_share_growth": {
+          "concept": "Year-over-year growth in operating liabilities per share, percent",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_return_on_assets_change": {
+          "concept": "Year-over-year change in operating ROA (NOPAT / Total assets), percentage points (YoY)",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_return_on_assets_volatility": {
+          "concept": "Standardized volatility of Operating ROA, computed as sample SD(Operating ROA) divided by ABS(mean(Operating ROA)), unitless",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_return_on_equity_change": {
+          "concept": "Year-over-year change in operating ROE (NOPAT / Total equity), percentage points (YoY)",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_return_on_invested_capital_change": {
+          "concept": "Year-over-year change in operating ROIC (NOPAT divided by invested capital), percentage-point change",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_return_on_noa_change": {
+          "concept": "Year-over-year change in Operating RNOA (NOPAT divided by Net Operating Assets), percentage points YoY",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_return_on_operating_assets_change": {
+          "concept": "Year-over-year change in NOPAT divided by Operating Assets (Operating ROOA), percentage points",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "operating_roa_relative_volatility": {
+          "concept": "Relative volatility of Operating ROA = SOPA_OPER_ROA_VOL / CFROA_VOL, unitless",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "operating_roe_volatility": {
+          "concept": "Volatility of operating ROE: standard deviation divided by absolute mean, unitless ratio over a trailing window",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "recurring_profit_margin_change": {
+          "concept": "Year-over-year change in recurring income margin (recurring income divided by revenue), percentage-point change",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "recurring_return_on_assets_change": {
+          "concept": "Year-over-year change in recurring ROA (Recurring income / Total assets), percentage points (YoY)",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "recurring_return_on_assets_relative_volatility": {
+          "concept": "Relative volatility of recurring ROA = SOPA_RECUR_ROA_VOL divided by CFROA_VOL, unitless ratio",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "recurring_return_on_equity_change": {
+          "concept": "Year-over-year change in recurring ROE (Recurring income / Total equity), percentage points (YoY)",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "recurring_return_on_invested_capital_change": {
+          "concept": "Year-over-year change in Recurring Return on Invested Capital, percentage points",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "recurring_roa_volatility": {
+          "concept": "Relative volatility of recurring ROA = SD(Recurring ROA) / ABS(mean(Recurring ROA)), unitless",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "recurring_roe_volatility": {
+          "concept": "Volatility of recurring ROE: standard deviation divided by absolute mean, unitless ratio over a trailing window",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "recurring_rooa_relative_volatility": {
+          "concept": "[SD(Recurring ROOA) / ABS(mean(Recurring ROOA))] divided by CFROA_VOL, unitless",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        }
+      },
+      "hypotheses": [
+        {
+          "name": "Profitability improvement versus history",
+          "rationale": "A year-over-year rise in operating profitability that is also extreme versus the firm's own trailing year is a cash-flow surprise, not a static value rank. Industry standardization removes the sector's accounting cycle so the residual is firm-specific.",
+          "template": "group_zscore(ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 252), industry)",
+          "fields": [
+            "operating_return_on_noa_change",
+            "operating_return_on_operating_assets_change",
+            "operating_return_on_invested_capital_change",
+            "operating_return_on_equity_change",
+            "operating_return_on_assets_change",
+            "nopat_margin_change",
+            "recurring_profit_margin_change",
+            "recurring_return_on_assets_change",
+            "recurring_return_on_equity_change",
+            "recurring_return_on_invested_capital_change",
+            "cash_flow_return_noa_change",
+            "gross_profitability_noa_change"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 10,
+            "neutralization": "STATISTICAL",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Earnings quality versus peers",
+          "rationale": "Cash returns on operating assets, coverage of financial expense, and asset turnover are earnings-quality ratios rather than a valuation multiple. Ranking them inside the subindustry after a within-firm time-series rank avoids the crowded gross-profitability level.",
+          "template": "group_rank(ts_rank(winsorize(ts_backfill(vec_avg(X), 120), std=4), 120), subindustry)",
+          "fields": [
+            "cash_flow_return_on_noa",
+            "cash_flow_return_on_operating_assets",
+            "cash_flow_to_debt_ratio",
+            "cash_flow_to_operating_liabilities",
+            "financial_expense_coverage_ratio",
+            "operating_asset_turnover_ratio"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 8,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Balance-sheet bloat",
+          "rationale": "Rapid growth in net operating assets and external financing is the accrual and overinvestment effect: the balance sheet expands ahead of sustainable cash flow. A reading that is high versus the firm's own history predicts lower subsequent returns as those accruals reverse.",
+          "template": "ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 252)",
+          "fields": [
+            "net_operating_assets_growth_rate",
+            "net_operating_assets_per_share_growth",
+            "operating_assets_growth_rate",
+            "operating_assets_per_share_growth",
+            "net_capital_growth_rate",
+            "net_capital_per_share_growth",
+            "external_funding_noa_change",
+            "operating_liabilities_growth_rate",
+            "operating_liabilities_per_share_growth",
+            "external_funding_of_noa"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 12,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Leverage buildup",
+          "rationale": "An increase in net debt and borrowing cost, rather than the long-run level of leverage, is the refinancing shock. Sector neutralization keeps a capital-intensive industry from looking uniformly risky.",
+          "template": "group_neutralize(ts_delta(winsorize(ts_backfill(vec_avg(X), 120), std=4), 120), sector)",
+          "fields": [
+            "net_debt_to_equity_ratio",
+            "long_term_debt_to_net_capital",
+            "new_debt_to_net_capital",
+            "net_borrowing_cost_ratio"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 8,
+            "neutralization": "SECTOR",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Earnings fragility",
+          "rationale": "Frequent losses and volatile operating returns mean the earnings stream is not persistent. Within an industry, the fragile earners are the names quality strategies are paid to avoid, which is distinct from ranking the level of profitability.",
+          "template": "group_neutralize(ts_rank(winsorize(ts_backfill(vec_avg(X), 120), std=4), 252), industry)",
+          "fields": [
+            "negative_nopat_frequency",
+            "negative_recurring_income_frequency",
+            "negative_nonoperating_income_frequency",
+            "negative_transitory_income_frequency",
+            "operating_return_on_assets_volatility",
+            "operating_roe_volatility",
+            "recurring_roa_volatility",
+            "recurring_roe_volatility",
+            "operating_roa_relative_volatility",
+            "recurring_return_on_assets_relative_volatility",
+            "operating_assets_return_relative_volatility",
+            "recurring_rooa_relative_volatility"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 10,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        }
+      ]
+    },
+    "expected_move": {
+      "summary": "Option-implied expected price moves and option trading activity across horizons. Percent-of-price moves are used so the signal is a risk price rather than a dollar amount that scales with the share price.",
+      "field_types": {
+        "daily_option_contracts_traded": "MATRIX",
+        "daily_option_contracts_traded_2": "MATRIX",
+        "daily_option_contracts_traded_3": "MATRIX",
+        "daily_option_contracts_traded_365": "MATRIX",
+        "daily_option_contracts_traded_4": "MATRIX",
+        "daily_option_contracts_traded_5": "MATRIX",
+        "daily_option_contracts_traded_6": "MATRIX",
+        "daily_option_contracts_traded_7": "MATRIX",
+        "daily_option_contracts_traded_8": "MATRIX",
+        "daily_option_contracts_traded_9": "MATRIX",
+        "gaussian_move_percent_2": "MATRIX",
+        "gaussian_move_percent_3": "MATRIX",
+        "gaussian_move_percent_6": "MATRIX",
+        "gaussian_move_percent_7": "MATRIX",
+        "gaussian_move_percent_8": "MATRIX",
+        "gaussian_move_percent_9": "MATRIX",
+        "straddle_move_percent": "MATRIX",
+        "straddle_move_percent_2": "MATRIX",
+        "straddle_move_percent_3": "MATRIX",
+        "straddle_move_percent_365": "MATRIX",
+        "straddle_move_percent_4": "MATRIX",
+        "straddle_move_percent_6": "MATRIX",
+        "straddle_move_percent_7": "MATRIX",
+        "straddle_move_percent_8": "MATRIX",
+        "straddle_move_percent_9": "MATRIX",
+        "straddle_strangle_move_percent": "MATRIX",
+        "straddle_strangle_move_percent_6": "MATRIX",
+        "straddle_strangle_move_percent_7": "MATRIX",
+        "straddle_strangle_move_percent_8": "MATRIX",
+        "upward_lognorm_move_percent": "MATRIX",
+        "upward_lognorm_move_percent_2": "MATRIX",
+        "upward_lognorm_move_percent_3": "MATRIX",
+        "upward_lognorm_move_percent_4": "MATRIX",
+        "upward_lognorm_move_percent_6": "MATRIX",
+        "upward_lognorm_move_percent_7": "MATRIX",
+        "upward_lognorm_move_percent_8": "MATRIX",
+        "upward_lognorm_move_percent_9": "MATRIX"
+      },
+      "annotations": {
+        "daily_option_contracts_traded": {
+          "concept": "Total number of option contracts traded in a day.",
+          "unit": "count",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_2": {
+          "concept": "Total number of option contracts traded in a day.",
+          "unit": "count",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_3": {
+          "concept": "Trailing 5-day notional option trading volume in USD, used for liquidity gating",
+          "unit": "currency_amount",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_365": {
+          "concept": "Trailing 5-day actual option notional volume in USD used for liquidity gating",
+          "unit": "currency_amount",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_4": {
+          "concept": "Trailing 5-day, as-of-date notional option volume in USD used for liquidity gating",
+          "unit": "currency_amount",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_5": {
+          "concept": "Total number of option contracts traded in a day.",
+          "unit": "count",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_6": {
+          "concept": "Total number of option contracts traded in a day.",
+          "unit": "count",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_7": {
+          "concept": "Total number of option contracts traded in a day.",
+          "unit": "count",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_8": {
+          "concept": "Total number of option contracts traded in a day.",
+          "unit": "count",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "daily_option_contracts_traded_9": {
+          "concept": "Trailing 5-day as-of-date total notional option trading volume, used for liquidity assessment at 91-day horizon",
+          "unit": "currency_amount",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "unknown"
+        },
+        "gaussian_move_percent_2": {
+          "concept": "Model-based expected absolute price move over 60 days expressed as a percentage of the current stock price",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "gaussian_move_percent_3": {
+          "concept": "Percent of spot price representing the absolute expected price move estimated from the model/surface over a 30-day horizon",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "gaussian_move_percent_6": {
+          "concept": "Expected move as percent of price based on normal distribution.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "gaussian_move_percent_7": {
+          "concept": "Expected move as percent of price based on normal distribution.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "gaussian_move_percent_8": {
+          "concept": "Expected move as percent of price based on normal distribution.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "gaussian_move_percent_9": {
+          "concept": "Model-derived expected absolute price move over 91 days expressed as a percentage of the current stock price",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent": {
+          "concept": "Expected move as percent of price from straddle strategy.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_2": {
+          "concept": "Expected move as percent of price from straddle strategy.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_3": {
+          "concept": "Percent of spot price represented by the market-observed ATM straddle mid price implied move over the 30-day horizon",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_365": {
+          "concept": "Expected price move implied by the market ATM straddle price over the 365-day horizon, expressed as a percentage of spot",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_4": {
+          "concept": "Expected price move implied by the market ATM straddle mid price over a 182-day horizon, expressed as a percentage of the spot price",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_6": {
+          "concept": "Expected move as percent of price from straddle strategy.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_7": {
+          "concept": "Expected move as percent of price from straddle strategy.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_8": {
+          "concept": "Expected move as percent of price from straddle strategy.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_move_percent_9": {
+          "concept": "Market-observed implied price move from ATM option straddle expressed as a percent of the current stock price over a 91-day horizon",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_strangle_move_percent": {
+          "concept": "Combined straddle and strangle expected move as percent of price.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_strangle_move_percent_6": {
+          "concept": "Combined straddle and strangle expected move as percent of price.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_strangle_move_percent_7": {
+          "concept": "Combined straddle and strangle expected move as percent of price.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "straddle_strangle_move_percent_8": {
+          "concept": "Combined straddle and strangle expected move as percent of price.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent": {
+          "concept": "Expected upward move as percent of price using log-normal model.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_2": {
+          "concept": "Model-implied upward price move as a percentage of the current stock price, based on a lognormal distribution over a 60-day horizon",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_3": {
+          "concept": "Percent of spot price representing the model-implied expected upward price move over a 30-day horizon for US stocks, based on a lognormal model",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_4": {
+          "concept": "Percent of spot representing the model-implied lognormal upward expected price move over the 182-day horizon",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_6": {
+          "concept": "Expected upward move as percent of price using log-normal model.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_7": {
+          "concept": "Expected upward move as percent of price using log-normal model.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_8": {
+          "concept": "Expected upward move as percent of price using log-normal model.",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upward_lognorm_move_percent_9": {
+          "concept": "Lognormal model-implied up-move over 91 days expressed as a percentage of the current stock price",
+          "unit": "percent",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        }
+      },
+      "hypotheses": [
+        {
+          "name": "Elevated implied move",
+          "rationale": "Stocks whose options-implied expected move is high versus their own recent history are the high-implied-volatility names that have historically underperformed. Neutralizing the industry volatility regime keeps the bet from collapsing into a sector low-volatility factor.",
+          "template": "group_neutralize(ts_zscore(winsorize(ts_backfill(X, 120), std=4), 66), industry)",
+          "fields": [
+            "gaussian_move_percent_2",
+            "gaussian_move_percent_3",
+            "gaussian_move_percent_6",
+            "gaussian_move_percent_7",
+            "gaussian_move_percent_8",
+            "gaussian_move_percent_9",
+            "straddle_move_percent",
+            "straddle_move_percent_3",
+            "straddle_move_percent_7",
+            "straddle_move_percent_8",
+            "straddle_strangle_move_percent",
+            "straddle_strangle_move_percent_7"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 6,
+            "neutralization": "MARKET",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Implied-move jump",
+          "rationale": "The information is the abrupt rise in the market's expected move, not the sticky level of volatility that production low-volatility alphas already trade. A 20-day increase prices new jump risk that has tended to be followed by weaker equity returns.",
+          "template": "ts_delta(winsorize(ts_backfill(X, 120), std=4), 20)",
+          "fields": [
+            "straddle_move_percent",
+            "straddle_move_percent_3",
+            "straddle_move_percent_6",
+            "straddle_move_percent_7",
+            "straddle_move_percent_8",
+            "gaussian_move_percent_3",
+            "gaussian_move_percent_7",
+            "straddle_strangle_move_percent_6",
+            "straddle_strangle_move_percent_7",
+            "straddle_strangle_move_percent_8"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 4,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.05
+          }
+        },
+        {
+          "name": "Subindustry straddle richness",
+          "rationale": "Within a subindustry, the name with the richest at-the-money straddle is where option sellers demand the most compensation for a jump. That cross-sectional richness is an option-market price of risk, not a rank of past realized volatility.",
+          "template": "group_rank(ts_scale(winsorize(ts_backfill(X, 120), std=4), 120), subindustry)",
+          "fields": [
+            "straddle_move_percent",
+            "straddle_move_percent_2",
+            "straddle_move_percent_3",
+            "straddle_move_percent_4",
+            "straddle_move_percent_6",
+            "straddle_move_percent_7",
+            "straddle_move_percent_8",
+            "straddle_move_percent_9",
+            "straddle_move_percent_365"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 6,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Upside tail richness",
+          "rationale": "A fat upside tail in the lognormal expected move is lottery skew: investors overpay for the right tail. When that upside percent is extreme versus the stock's own history, subsequent returns have tended to be poor.",
+          "template": "ts_zscore(winsorize(ts_backfill(X, 120), std=4), 120)",
+          "fields": [
+            "upward_lognorm_move_percent",
+            "upward_lognorm_move_percent_2",
+            "upward_lognorm_move_percent_3",
+            "upward_lognorm_move_percent_4",
+            "upward_lognorm_move_percent_6",
+            "upward_lognorm_move_percent_7",
+            "upward_lognorm_move_percent_8",
+            "upward_lognorm_move_percent_9"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 6,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Abnormal option activity",
+          "rationale": "A spike in option trading versus the stock's own history, and only on days when the stock itself is in the top of its own volume range, captures attention and informed positioning. Unsigned volume does not identify buys versus sells, so the sign is left for the backtest.",
+          "template": "trade_when(ts_rank(volume, 20) > 0.8, ts_zscore(winsorize(ts_backfill(X, 120), std=4), 22), -1)",
+          "fields": [
+            "daily_option_contracts_traded",
+            "daily_option_contracts_traded_2",
+            "daily_option_contracts_traded_5",
+            "daily_option_contracts_traded_6",
+            "daily_option_contracts_traded_7",
+            "daily_option_contracts_traded_8",
+            "daily_option_contracts_traded_3",
+            "daily_option_contracts_traded_4",
+            "daily_option_contracts_traded_9",
+            "daily_option_contracts_traded_365"
+          ],
+          "expected_sign": "unknown",
+          "settings": {
+            "decay": 4,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.05
+          }
+        }
+      ]
+    },
+    "board_network": {
+      "summary": "Director-network structure: brokerage centrality, connection quality, board busyness, and core influence. Board data move slowly, so the useful content is a change versus the firm's own history or a size-bucketed peer rank.",
+      "field_types": {
+        "board_member_count": "MATRIX",
+        "count_connected_companies": "MATRIX",
+        "count_external_board_connections": "MATRIX",
+        "mean_connected_company_market_value": "MATRIX",
+        "mean_connection_significance_score": "MATRIX",
+        "mean_connection_significance_weighted_by_market_value": "MATRIX",
+        "network_authority_centrality_metric": "MATRIX",
+        "network_betweenness_centrality_metric": "MATRIX",
+        "network_constraint_redundancy_metric": "MATRIX",
+        "network_eigenvector_centrality_metric": "MATRIX",
+        "network_hub_centrality_metric": "MATRIX",
+        "network_inward_coreness_metric": "MATRIX",
+        "network_outward_coreness_metric": "MATRIX",
+        "network_pagerank_centrality_metric": "MATRIX",
+        "overall_board_network_strength_score": "MATRIX",
+        "total_board_network_links": "MATRIX",
+        "total_company_market_value": "MATRIX"
+      },
+      "annotations": {
+        "board_member_count": {
+          "concept": "Number of board members at the company",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "count_connected_companies": {
+          "concept": "Number of distinct companies connected via shared board members",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "count_external_board_connections": {
+          "concept": "Number of unique external board members connected via the company\u2019s board members",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "mean_connected_company_market_value": {
+          "concept": "Average market capitalization of companies connected via shared board members",
+          "unit": "currency_amount",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "mean_connection_significance_score": {
+          "concept": "Average Importance of the connected people",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "mean_connection_significance_weighted_by_market_value": {
+          "concept": "Average Importance scaled by Market Cap of external company",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_authority_centrality_metric": {
+          "concept": "Authority Score in the resulting Director Network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_betweenness_centrality_metric": {
+          "concept": "Betweenness centrality score in the director network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_constraint_redundancy_metric": {
+          "concept": "Burt\u2019s constraint score (structural holes measure) in the director network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "network_eigenvector_centrality_metric": {
+          "concept": "Eigenvector centrality score in the director network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_hub_centrality_metric": {
+          "concept": "Hub Score in the resulting Director Network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_inward_coreness_metric": {
+          "concept": "(In) Score in the resulting Director Network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_outward_coreness_metric": {
+          "concept": "(Out) Score in the resulting Director Network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "network_pagerank_centrality_metric": {
+          "concept": "PageRank centrality score in the director network",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "overall_board_network_strength_score": {
+          "concept": "QES BoardNet Score",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "total_board_network_links": {
+          "concept": "Total number of connections, allowing multiple connections to the same person via different board members",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_company_market_value": {
+          "concept": "Company market capitalization; a size control already available as cap, not a board-network signal",
+          "unit": "currency_amount",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        }
+      },
+      "hypotheses": [
+        {
+          "name": "Brokerage centrality change",
+          "rationale": "An increase in betweenness, eigenvector centrality, or PageRank means newly connected directors import information the firm did not have. The change versus the firm's own year, ranked inside the sector, is the governance event; the sticky level of a large network is closer to size.",
+          "template": "group_zscore(ts_delta(winsorize(ts_backfill(X, 120), std=4), 252), sector)",
+          "fields": [
+            "network_betweenness_centrality_metric",
+            "network_eigenvector_centrality_metric",
+            "network_pagerank_centrality_metric",
+            "network_authority_centrality_metric",
+            "network_hub_centrality_metric",
+            "overall_board_network_strength_score"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 12,
+            "neutralization": "SECTOR",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Connection quality rank",
+          "rationale": "Boards tied to more important people and larger firms have better access to information and capital. A high rank of that tie quality versus the firm's own history is a slow governance signal rather than a news or value factor.",
+          "template": "ts_rank(winsorize(ts_backfill(X, 120), std=4), 252)",
+          "fields": [
+            "mean_connection_significance_score",
+            "mean_connection_significance_weighted_by_market_value",
+            "mean_connected_company_market_value",
+            "network_authority_centrality_metric",
+            "network_hub_centrality_metric",
+            "overall_board_network_strength_score"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 12,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Weak monitoring structure",
+          "rationale": "Busy directors, an oversized board, and a high Burt constraint weaken monitoring: external seats dilute attention and redundant ties bring less new information. Industry neutralization keeps that governance drag from collapsing into a large-cap effect.",
+          "template": "group_neutralize(ts_zscore(winsorize(ts_backfill(X, 120), std=4), 252), industry)",
+          "fields": [
+            "count_connected_companies",
+            "count_external_board_connections",
+            "total_board_network_links",
+            "board_member_count",
+            "network_constraint_redundancy_metric"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 12,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Core influence versus history",
+          "rationale": "In-coreness and out-coreness measure how deeply the board sits in the core of the director network, and the composite strength score summarizes that access. A rise versus the firm's own baseline is a move toward more influential directors, which is a resources effect rather than a busy-board effect.",
+          "template": "ts_av_diff(winsorize(ts_backfill(X, 120), std=4), 252)",
+          "fields": [
+            "network_inward_coreness_metric",
+            "network_outward_coreness_metric",
+            "overall_board_network_strength_score"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 12,
+            "neutralization": "SECTOR",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Size-bucketed brokerage",
+          "rationale": "Raw network scores scale with company size, so brokerage is ranked inside a size bucket within the sector. The residual is closer to an information advantage and is built to hold up in the large-cap sub-universe.",
+          "template": "group_rank(winsorize(ts_backfill(X, 120), std=4), densify(bucket(group_rank(cap, sector), range=\"0,1,0.1\")))",
+          "fields": [
+            "network_betweenness_centrality_metric",
+            "network_eigenvector_centrality_metric",
+            "network_pagerank_centrality_metric",
+            "network_authority_centrality_metric",
+            "network_hub_centrality_metric",
+            "overall_board_network_strength_score"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 10,
+            "neutralization": "SECTOR",
+            "truncation": 0.08
+          }
+        }
+      ]
+    },
+    "insider_feats": {
+      "summary": "Insider purchase and sale intensity, emphasizing buy/sell ratios of senior insiders rather than raw share counts. Abnormal buying versus the firm's own history is the information event; routine selling is isolated with a within-firm z-score.",
+      "field_types": {
+        "buy_sell_ratio_all_20d_filled": "VECTOR",
+        "buy_sell_ratio_all_250d_filled": "VECTOR",
+        "buy_sell_ratio_all_60d_filled": "VECTOR",
+        "buy_sell_ratio_top20_20d_filled_2": "VECTOR",
+        "buy_sell_ratio_top20_250d_filled": "VECTOR",
+        "buy_sell_ratio_top20_60d_filled": "VECTOR",
+        "buy_sell_ratio_top5_20d_filled": "VECTOR",
+        "buy_sell_ratio_top5_250d_filled": "VECTOR",
+        "buy_sell_ratio_top5_60d_filled": "VECTOR",
+        "buy_sell_tx_count_ratio_all_20d_filled": "VECTOR",
+        "buy_sell_tx_count_ratio_all_250d": "VECTOR",
+        "buy_sell_tx_count_ratio_all_250d_filled": "VECTOR",
+        "buy_sell_tx_count_ratio_all_60d_filled": "VECTOR",
+        "buy_sell_tx_count_ratio_top20_250d": "VECTOR",
+        "buy_sell_tx_count_ratio_top20_60d": "VECTOR",
+        "buy_sell_tx_count_ratio_top5_250d": "VECTOR",
+        "buy_to_sell_ratio_all_20d": "VECTOR",
+        "buy_to_sell_ratio_all_250d": "VECTOR",
+        "buy_to_sell_ratio_all_60d": "VECTOR",
+        "buy_to_sell_ratio_top20_60d": "VECTOR",
+        "buy_to_sell_ratio_top5_250d": "VECTOR",
+        "insider_buy_to_sell_transaction_ratio_lookback_60": "VECTOR",
+        "top20_buy_to_sell_txn_ratio_lookback_60_filled": "VECTOR",
+        "top20_sale_tx_count_250d": "VECTOR",
+        "top20_sale_tx_count_60d": "VECTOR",
+        "top5_insider_sale_transaction_count_lookback_250": "VECTOR",
+        "top5_insider_sale_volume_lookback_250": "VECTOR",
+        "total_insider_sale_count_20d": "VECTOR",
+        "total_insider_sale_transaction_count_lookback_60": "VECTOR",
+        "total_insider_sale_volume_lookback_20": "VECTOR",
+        "total_sale_tx_count_10d": "VECTOR",
+        "total_sale_tx_count_250d": "VECTOR",
+        "total_sale_tx_count_60d": "VECTOR"
+      },
+      "annotations": {
+        "buy_sell_ratio_all_20d_filled": {
+          "concept": "Ratio of purchases to sales for all insiders over 20 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_all_250d_filled": {
+          "concept": "Ratio of purchases to sales for all insiders over 250 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_all_60d_filled": {
+          "concept": "Ratio of purchases to sales for all insiders over 60 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_top20_20d_filled_2": {
+          "concept": "Ratio of purchases to sales for the top 20 insiders over 20 days, with missing data filled (alternate calculation).",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_top20_250d_filled": {
+          "concept": "Ratio of purchases to sales for the top 20 insiders over 250 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_top20_60d_filled": {
+          "concept": "Ratio of purchases to sales for the top 20 insiders over 60 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_top5_20d_filled": {
+          "concept": "Ratio of purchases to sales for the top 5 insiders over 20 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_top5_250d_filled": {
+          "concept": "Ratio of purchases to sales for the top 5 insiders over 250 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_ratio_top5_60d_filled": {
+          "concept": "Ratio of purchases to sales for the top 5 insiders over 60 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_all_20d_filled": {
+          "concept": "Ratio of purchase to sale transaction counts for all insiders over 20 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_all_250d": {
+          "concept": "Ratio of purchase to sale transaction counts for all insiders over 250 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_all_250d_filled": {
+          "concept": "Ratio of purchase to sale transaction counts for all insiders over 250 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_all_60d_filled": {
+          "concept": "Ratio of purchase to sale transaction counts for all insiders over 60 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_top20_250d": {
+          "concept": "Ratio of purchase to sale transaction counts for the top 20 insiders over 250 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_top20_60d": {
+          "concept": "Ratio of purchase to sale transaction counts for the top 20 insiders over 60 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_sell_tx_count_ratio_top5_250d": {
+          "concept": "Ratio of purchase to sale transaction counts for the top 5 insiders over 250 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_to_sell_ratio_all_20d": {
+          "concept": "Ratio of insider purchases to sales for all insiders over the last 20 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_to_sell_ratio_all_250d": {
+          "concept": "Ratio of insider purchases to sales for all insiders over the last 250 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_to_sell_ratio_all_60d": {
+          "concept": "Ratio of insider purchases to sales for all insiders over the last 60 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_to_sell_ratio_top20_60d": {
+          "concept": "Ratio of purchases to sales for the top 20 insiders over the past 60 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "buy_to_sell_ratio_top5_250d": {
+          "concept": "Ratio of purchases to sales for the top 5 insiders over the past 250 days.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "insider_buy_to_sell_transaction_ratio_lookback_60": {
+          "concept": "Ratio of insider purchase to sale transactions over a 60-day period.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "top20_buy_to_sell_txn_ratio_lookback_60_filled": {
+          "concept": "Ratio of purchase to sale transactions by top 20 insiders over 60 days, with missing data filled.",
+          "unit": "ratio",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "top20_sale_tx_count_250d": {
+          "concept": "Number of sale transactions by the top 20 insiders over the last 250 days.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "top20_sale_tx_count_60d": {
+          "concept": "Number of sale transactions by the top 20 insiders over the last 60 days.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "top5_insider_sale_transaction_count_lookback_250": {
+          "concept": "Number of sale transactions by top 5 insiders over a 250-day period.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "top5_insider_sale_volume_lookback_250": {
+          "concept": "Total shares sold by top 5 insiders over a 250-day period.",
+          "unit": "volume",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_insider_sale_count_20d": {
+          "concept": "Total number of insider sale transactions over the past 20 days.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_insider_sale_transaction_count_lookback_60": {
+          "concept": "Total number of insider sale transactions over a 60-day period.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_insider_sale_volume_lookback_20": {
+          "concept": "Total shares sold by all insiders over a 20-day period.",
+          "unit": "volume",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_sale_tx_count_10d": {
+          "concept": "Total number of insider sale transactions over the past 10 days.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_sale_tx_count_250d": {
+          "concept": "Total number of insider sale transactions over the past 250 days.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "total_sale_tx_count_60d": {
+          "concept": "Total number of insider sale transactions over the past 60 days.",
+          "unit": "count",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        }
+      },
+      "hypotheses": [
+        {
+          "name": "Senior insider buy tilt",
+          "rationale": "Purchases by the top insiders are more informative than routine sales by the broad insider population. A buy/sell ratio that is high versus the firm's own recent history, then versus industry peers, is abnormal buying rather than a static insider-sentiment level.",
+          "template": "group_zscore(ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 66), industry)",
+          "fields": [
+            "buy_sell_ratio_top5_20d_filled",
+            "buy_sell_ratio_top5_60d_filled",
+            "buy_sell_ratio_top5_250d_filled",
+            "buy_sell_ratio_top20_20d_filled_2",
+            "buy_sell_ratio_top20_60d_filled",
+            "buy_sell_ratio_top20_250d_filled",
+            "buy_to_sell_ratio_top20_60d",
+            "buy_to_sell_ratio_top5_250d",
+            "buy_sell_tx_count_ratio_top20_60d",
+            "buy_sell_tx_count_ratio_top20_250d",
+            "buy_sell_tx_count_ratio_top5_250d",
+            "top20_buy_to_sell_txn_ratio_lookback_60_filled"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 8,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Buy-tilt shift",
+          "rationale": "The information is the shift toward buying over the last month, not the long-run mix of insider trades. A rise in the buy/sell ratio means insiders have become more willing to buy than they were recently.",
+          "template": "ts_delta(winsorize(ts_backfill(vec_avg(X), 120), std=4), 20)",
+          "fields": [
+            "buy_sell_ratio_all_20d_filled",
+            "buy_sell_ratio_all_60d_filled",
+            "buy_sell_ratio_top5_20d_filled",
+            "buy_sell_ratio_top5_60d_filled",
+            "buy_sell_ratio_top20_20d_filled_2",
+            "buy_sell_ratio_top20_60d_filled",
+            "buy_to_sell_ratio_all_20d",
+            "buy_to_sell_ratio_all_60d",
+            "buy_sell_tx_count_ratio_all_20d_filled",
+            "buy_sell_tx_count_ratio_all_60d_filled"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 6,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Peer insider buy mix",
+          "rationale": "Comparing the all-insider buy/sell mix inside the subindustry asks whether this firm's insiders are more constructive than peer firms' insiders. That is a different bet from the usual time-series insider screen.",
+          "template": "group_rank(ts_rank(winsorize(ts_backfill(vec_avg(X), 120), std=4), 120), subindustry)",
+          "fields": [
+            "buy_sell_ratio_all_60d_filled",
+            "buy_sell_ratio_all_250d_filled",
+            "buy_sell_ratio_all_20d_filled",
+            "buy_to_sell_ratio_all_60d",
+            "buy_to_sell_ratio_all_250d",
+            "buy_to_sell_ratio_all_20d",
+            "buy_sell_tx_count_ratio_all_250d",
+            "buy_sell_tx_count_ratio_all_250d_filled",
+            "buy_sell_tx_count_ratio_all_60d_filled",
+            "insider_buy_to_sell_transaction_ratio_lookback_60"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 8,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Abnormal insider selling",
+          "rationale": "Clustered selling measured against the firm's own history is supply from informed holders, while routine compensation sales are absorbed by the within-firm z-score. Sector neutralization removes industries that are simply in a selling season.",
+          "template": "group_neutralize(ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 66), sector)",
+          "fields": [
+            "total_sale_tx_count_250d",
+            "total_sale_tx_count_60d",
+            "total_sale_tx_count_10d",
+            "total_insider_sale_count_20d",
+            "total_insider_sale_transaction_count_lookback_60",
+            "top20_sale_tx_count_250d",
+            "top20_sale_tx_count_60d",
+            "top5_insider_sale_transaction_count_lookback_250",
+            "total_insider_sale_volume_lookback_20",
+            "top5_insider_sale_volume_lookback_250"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 8,
+            "neutralization": "SECTOR",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Volume-gated insider rank",
+          "rationale": "Insider ratios update on filings and then sit still, so an ungated rank churns when the cross-section reshuffles. Taking the position only when stock volume exceeds average daily volume keeps turnover down without changing the economic bet.",
+          "template": "trade_when(volume > adv20, ts_rank(winsorize(ts_backfill(vec_avg(X), 120), std=4), 66), -1)",
+          "fields": [
+            "buy_sell_ratio_all_60d_filled",
+            "buy_sell_ratio_all_250d_filled",
+            "buy_sell_ratio_top5_60d_filled",
+            "buy_sell_ratio_top20_60d_filled",
+            "buy_sell_tx_count_ratio_all_60d_filled",
+            "buy_sell_tx_count_ratio_all_250d_filled",
+            "buy_to_sell_ratio_all_60d",
+            "insider_buy_to_sell_transaction_ratio_lookback_60"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 10,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.05
+          }
+        }
+      ]
+    },
+    "quant_factor_lib": {
+      "summary": "Interpretable credit-distress models, capital-structure ratios, and disclosure-quality text from calls and filings. Binary filing indicators and market capitalization are annotated as non-signals.",
+      "field_types": {
+        "qfl_cassie_convention_cng_longdebt_equity": "VECTOR",
+        "qfl_cassie_convention_current_ratio": "VECTOR",
+        "qfl_cassie_convention_debt_capital": "VECTOR",
+        "qfl_cassie_convention_debt_equity": "VECTOR",
+        "qfl_cassie_convention_debt_mktcapital": "VECTOR",
+        "qfl_cassie_convention_longdebt_capital": "VECTOR",
+        "qfl_cassie_convention_longdebt_equity": "VECTOR",
+        "qfl_cassie_convention_ocf_currliab": "VECTOR",
+        "qfl_cassie_convention_quick_ratio": "VECTOR",
+        "qfl_cassie_mktcap": "VECTOR",
+        "qfl_cassie_model_altman_zscore": "VECTOR",
+        "qfl_cassie_model_chs_default": "VECTOR",
+        "qfl_cassie_model_merton": "VECTOR",
+        "qfl_cassie_model_ohlson_oscore": "VECTOR",
+        "qfl_cassie_qes_alter_distance_insolvency_1y": "VECTOR",
+        "qfl_cassie_qes_alter_extreme_insolvency_stress_1y": "VECTOR",
+        "qfl_cassie_qes_alter_extreme_insolvency_stress_9m": "VECTOR",
+        "qfl_cassie_qes_alter_growth_shortterm_debt": "VECTOR",
+        "qfl_cassie_qes_alter_insolvency_stress_1y": "VECTOR",
+        "qfl_cassie_qes_alter_insolvency_stress_2y": "VECTOR",
+        "qfl_cassie_qes_alter_insolvency_stress_9m": "VECTOR",
+        "qfl_cassie_qes_alter_moderate_insolvency_stress_1y": "VECTOR",
+        "qfl_cassie_qes_alter_moderate_insolvency_stress_2y": "VECTOR",
+        "qfl_cassie_qes_alter_moderate_insolvency_stress_9m": "VECTOR",
+        "qfl_cassie_qes_alter_short_longterm_debt_ratio": "VECTOR",
+        "qfl_cassie_qes_alter_shortterm_debt_ratio": "VECTOR",
+        "qfl_mna_us_b": "VECTOR",
+        "qfl_mna_us_f_3": "VECTOR",
+        "qfl_mna_us_f_4": "VECTOR",
+        "qfl_mna_us_f_8_k": "VECTOR",
+        "qfl_mna_us_f_sc_13d": "VECTOR",
+        "qfl_mna_us_ma": "VECTOR",
+        "qfl_mna_us_other": "VECTOR",
+        "qfl_nlp_calltranscript_global_dist_cos_mgmt_qa": "VECTOR",
+        "qfl_nlp_calltranscript_global_pre_ceo_read_cl": "VECTOR",
+        "qfl_nlp_calltranscript_global_pre_ceo_read_dc": "VECTOR",
+        "qfl_nlp_calltranscript_global_pre_ceo_read_fog": "VECTOR",
+        "qfl_nlp_calltranscript_global_qa_ceo_read_cl": "VECTOR",
+        "qfl_nlp_calltranscript_global_qa_ceo_read_dc": "VECTOR",
+        "qfl_nlp_calltranscript_global_qa_ceo_read_fog": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qqoq_1_1_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qqoq_3_1_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qqoq_4_1_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_1_1_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_1a_2_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_3_1_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_4_1_similarity": "VECTOR",
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_6_2_similarity": "VECTOR",
+        "qfl_nlp_edgar_8k_read_cl": "VECTOR",
+        "qfl_nlp_edgar_8k_read_dc": "VECTOR",
+        "qfl_nlp_edgar_8k_read_fog": "VECTOR"
+      },
+      "annotations": {
+        "qfl_cassie_convention_cng_longdebt_equity": {
+          "concept": "Change in the ratio of long-term debt to equity over a period.",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_convention_current_ratio": {
+          "concept": "Current ratio measuring a company's ability to pay short-term liabilities.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_cassie_convention_debt_capital": {
+          "concept": "Ratio of total debt to total capital for a company.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_convention_debt_equity": {
+          "concept": "Ratio of total debt to total equity for a company.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_convention_debt_mktcapital": {
+          "concept": "Ratio of total debt to market capitalization.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_convention_longdebt_capital": {
+          "concept": "Ratio of long-term debt to total capital.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_convention_longdebt_equity": {
+          "concept": "Ratio of long-term debt to equity for a company.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_convention_ocf_currliab": {
+          "concept": "Ratio of operating cash flow to current liabilities.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_cassie_convention_quick_ratio": {
+          "concept": "Quick ratio measuring a company's ability to meet short-term obligations.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_cassie_mktcap": {
+          "concept": "Market capitalization; a size control, not a credit-model signal",
+          "unit": "currency_amount",
+          "update_frequency": "daily",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_cassie_model_altman_zscore": {
+          "concept": "Altman Z-Score indicating probability of bankruptcy.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_cassie_model_chs_default": {
+          "concept": "Score from the CHS model predicting likelihood of default.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_model_merton": {
+          "concept": "Distance to default as estimated by the Merton model.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_cassie_model_ohlson_oscore": {
+          "concept": "Ohlson O-Score indicating probability of default or bankruptcy.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_distance_insolvency_1y": {
+          "concept": "Distance to insolvency threshold projected one year ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_cassie_qes_alter_extreme_insolvency_stress_1y": {
+          "concept": "Score indicating extreme insolvency risk projected one year ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_extreme_insolvency_stress_9m": {
+          "concept": "Score indicating extreme insolvency risk projected nine months ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_growth_shortterm_debt": {
+          "concept": "Growth rate of short-term debt over a specified period.",
+          "unit": "percent",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_insolvency_stress_1y": {
+          "concept": "Score indicating the level of insolvency risk projected one year ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_insolvency_stress_2y": {
+          "concept": "Score indicating the level of insolvency risk projected two years ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_insolvency_stress_9m": {
+          "concept": "Score indicating the level of insolvency risk projected nine months ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_moderate_insolvency_stress_1y": {
+          "concept": "Score indicating moderate insolvency risk projected one year ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_moderate_insolvency_stress_2y": {
+          "concept": "Score indicating moderate insolvency risk projected two years ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_moderate_insolvency_stress_9m": {
+          "concept": "Score indicating moderate insolvency risk projected nine months ahead.",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_short_longterm_debt_ratio": {
+          "concept": "Ratio of short-term debt to long-term debt.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_cassie_qes_alter_shortterm_debt_ratio": {
+          "concept": "Ratio of short-term debt to total debt.",
+          "unit": "ratio",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_mna_us_b": {
+          "concept": "Indicator for the presence of a bankruptcy-related filing.",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_mna_us_f_3": {
+          "concept": "Indicator for the presence of an initial insider ownership filing (Form 3).",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_mna_us_f_4": {
+          "concept": "Indicator for the presence of an insider transaction filing (Form 4).",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_mna_us_f_8_k": {
+          "concept": "Indicator for the presence of a material event filing (Form 8-K).",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_mna_us_f_sc_13d": {
+          "concept": "Indicator for the presence of an active ownership filing (Schedule 13D).",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_mna_us_ma": {
+          "concept": "Indicator for the occurrence of a merger or acquisition event.",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_mna_us_other": {
+          "concept": "Indicator for the presence of other types of filings or events.",
+          "unit": "categorical",
+          "update_frequency": "irregular",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "qfl_nlp_calltranscript_global_dist_cos_mgmt_qa": {
+          "concept": "Cosine distance measuring similarity between management presentation and Q&A sections.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_calltranscript_global_pre_ceo_read_cl": {
+          "concept": "Readability score of CEO presentations using the Coleman-Liau index.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_calltranscript_global_pre_ceo_read_dc": {
+          "concept": "Readability score of CEO presentations using the Dale-Chall formula.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_calltranscript_global_pre_ceo_read_fog": {
+          "concept": "Readability score of CEO presentations based on the FOG index.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_calltranscript_global_qa_ceo_read_cl": {
+          "concept": "Readability score of CEO Q&A responses using the Coleman-Liau index.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_calltranscript_global_qa_ceo_read_dc": {
+          "concept": "Readability score of CEO Q&A responses using the Dale-Chall formula.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_calltranscript_global_qa_ceo_read_fog": {
+          "concept": "Readability score of CEO responses in Q&A based on the FOG index.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qqoq_1_1_similarity": {
+          "concept": "Quarter-over-quarter text similarity score for section 1, subsection 1.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qqoq_3_1_similarity": {
+          "concept": "Quarter-over-quarter text similarity score for section 3, subsection 1.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qqoq_4_1_similarity": {
+          "concept": "Quarter-over-quarter text similarity score for section 4, subsection 1.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_1_1_similarity": {
+          "concept": "Year-over-year text similarity score for section 1, subsection 1.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_1a_2_similarity": {
+          "concept": "Year-over-year text similarity score for section 1A, subsection 2.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_3_1_similarity": {
+          "concept": "Year-over-year text similarity score for section 3, subsection 1.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_4_1_similarity": {
+          "concept": "Year-over-year text similarity score for section 4, subsection 1.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_10_edgar_raw_10_qyoy_6_2_similarity": {
+          "concept": "Year-over-year text similarity score for section 6, subsection 2.",
+          "unit": "score",
+          "update_frequency": "quarterly",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "qfl_nlp_edgar_8k_read_cl": {
+          "concept": "Readability score of the filing section using the Coleman-Liau index.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_edgar_8k_read_dc": {
+          "concept": "Readability score of 8-K filing section using the Dale-Chall formula.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "qfl_nlp_edgar_8k_read_fog": {
+          "concept": "Readability score of the filing section based on the FOG index.",
+          "unit": "score",
+          "update_frequency": "irregular",
+          "signal_candidate": true,
+          "direction": "negative"
+        }
+      },
+      "hypotheses": [
+        {
+          "name": "Balance-sheet safety",
+          "rationale": "Altman Z, Merton distance to default, and short-term liquidity measure whether the firm can service obligations, not whether it is cheap. A safety reading that is high versus the firm's own year and versus industry peers is distress avoidance rather than a plain value rank.",
+          "template": "group_zscore(ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 252), industry)",
+          "fields": [
+            "qfl_cassie_model_altman_zscore",
+            "qfl_cassie_convention_current_ratio",
+            "qfl_cassie_convention_quick_ratio",
+            "qfl_cassie_convention_ocf_currliab",
+            "qfl_cassie_model_merton",
+            "qfl_cassie_qes_alter_distance_insolvency_1y"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 10,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Insolvency stress",
+          "rationale": "CHS default probability, Ohlson O-score, and the insolvency-stress term structure are direct distress probabilities. Ranking an elevated reading inside the sector isolates firms whose credit risk is worse than peers, which predicts lower equity returns.",
+          "template": "group_neutralize(ts_rank(winsorize(ts_backfill(vec_avg(X), 120), std=4), 120), sector)",
+          "fields": [
+            "qfl_cassie_model_ohlson_oscore",
+            "qfl_cassie_model_chs_default",
+            "qfl_cassie_qes_alter_insolvency_stress_9m",
+            "qfl_cassie_qes_alter_insolvency_stress_1y",
+            "qfl_cassie_qes_alter_insolvency_stress_2y",
+            "qfl_cassie_qes_alter_moderate_insolvency_stress_9m",
+            "qfl_cassie_qes_alter_moderate_insolvency_stress_1y",
+            "qfl_cassie_qes_alter_moderate_insolvency_stress_2y",
+            "qfl_cassie_qes_alter_extreme_insolvency_stress_9m",
+            "qfl_cassie_qes_alter_extreme_insolvency_stress_1y"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 8,
+            "neutralization": "SECTOR",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Leverage and short debt",
+          "rationale": "Higher leverage and a shift toward short-term debt raise refinancing risk. A reading that is extreme versus the firm's own history is the build-up, which is the part of capital structure that is not already a static value or size factor.",
+          "template": "ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 252)",
+          "fields": [
+            "qfl_cassie_convention_debt_capital",
+            "qfl_cassie_convention_debt_equity",
+            "qfl_cassie_convention_debt_mktcapital",
+            "qfl_cassie_convention_longdebt_capital",
+            "qfl_cassie_convention_longdebt_equity",
+            "qfl_cassie_qes_alter_short_longterm_debt_ratio",
+            "qfl_cassie_qes_alter_shortterm_debt_ratio",
+            "qfl_cassie_convention_cng_longdebt_equity",
+            "qfl_cassie_qes_alter_growth_shortterm_debt"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 10,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Safety improvement",
+          "rationale": "An improvement in distance to default or liquidity over the last quarter means the firm has moved away from the default boundary. The change is the news; the level of credit quality is slower and more crowded.",
+          "template": "ts_delta(winsorize(ts_backfill(vec_avg(X), 120), std=4), 66)",
+          "fields": [
+            "qfl_cassie_model_altman_zscore",
+            "qfl_cassie_convention_current_ratio",
+            "qfl_cassie_convention_quick_ratio",
+            "qfl_cassie_convention_ocf_currliab",
+            "qfl_cassie_model_merton",
+            "qfl_cassie_qes_alter_distance_insolvency_1y"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 8,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Disclosure obfuscation",
+          "rationale": "Harder-to-read prepared remarks, Q&A, and 8-Ks, and a large gap between the management script and the answers, are obfuscation rather than tone. When that complexity is high versus the firm's own baseline and versus industry peers, subsequent returns have tended to be weaker.",
+          "template": "group_zscore(ts_av_diff(winsorize(ts_backfill(vec_avg(X), 120), std=4), 120), industry)",
+          "fields": [
+            "qfl_nlp_calltranscript_global_dist_cos_mgmt_qa",
+            "qfl_nlp_calltranscript_global_pre_ceo_read_fog",
+            "qfl_nlp_calltranscript_global_pre_ceo_read_dc",
+            "qfl_nlp_calltranscript_global_pre_ceo_read_cl",
+            "qfl_nlp_calltranscript_global_qa_ceo_read_fog",
+            "qfl_nlp_calltranscript_global_qa_ceo_read_dc",
+            "qfl_nlp_calltranscript_global_qa_ceo_read_cl",
+            "qfl_nlp_edgar_8k_read_fog",
+            "qfl_nlp_edgar_8k_read_dc",
+            "qfl_nlp_edgar_8k_read_cl"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 8,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.08
+          }
+        },
+        {
+          "name": "Filing-text stability",
+          "rationale": "Similarity of 10-Q language is high when disclosure is stable, and sharp rewrites have been linked to new, often unfavorable, information. A high similarity z-score goes long stable filings and short the rewrites, which is not a sentiment dictionary.",
+          "template": "ts_zscore(winsorize(ts_backfill(vec_avg(X), 120), std=4), 252)",
+          "fields": [
+            "qfl_nlp_edgar_10_edgar_raw_10_qqoq_1_1_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qqoq_3_1_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qqoq_4_1_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qyoy_1_1_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qyoy_1a_2_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qyoy_3_1_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qyoy_4_1_similarity",
+            "qfl_nlp_edgar_10_edgar_raw_10_qyoy_6_2_similarity"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 12,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.08
+          }
+        }
+      ]
+    },
+    "finnews_nlp_scores": {
+      "summary": "Transformer sentiment on Dow Jones stories, including confidence bounds and cross-story dispersion. Hypotheses use surprises, disagreement, and confidence-weighted tails so they do not repeat an average news-sentiment level.",
+      "field_types": {
+        "average_negative_sentiment_score_1": "MATRIX",
+        "average_negative_sentiment_score_2": "MATRIX",
+        "average_negative_sentiment_score_3": "MATRIX",
+        "average_negative_sentiment_score_4": "MATRIX",
+        "average_negative_sentiment_score_5": "MATRIX",
+        "average_neutral_sentiment_score_1": "MATRIX",
+        "lower_confidence_positive_sentiment_1": "MATRIX",
+        "lower_confidence_positive_sentiment_2": "MATRIX",
+        "lower_confidence_positive_sentiment_3": "MATRIX",
+        "lower_confidence_positive_sentiment_4": "MATRIX",
+        "lower_confidence_positive_sentiment_5": "MATRIX",
+        "maximum_negative_sentiment_score_2": "MATRIX",
+        "maximum_negative_sentiment_score_3": "MATRIX",
+        "maximum_negative_sentiment_score_4": "MATRIX",
+        "maximum_negative_sentiment_score_5": "MATRIX",
+        "maximum_negative_sentiment_score_6": "MATRIX",
+        "maximum_neutral_sentiment_score_1": "MATRIX",
+        "median_negative_sentiment_score_1": "MATRIX",
+        "median_negative_sentiment_score_2": "MATRIX",
+        "median_negative_sentiment_score_3": "MATRIX",
+        "median_negative_sentiment_score_4": "MATRIX",
+        "median_negative_sentiment_score_5": "MATRIX",
+        "median_neutral_sentiment_score_1": "MATRIX",
+        "minimum_positive_sentiment_score_2": "MATRIX",
+        "minimum_positive_sentiment_score_3": "MATRIX",
+        "minimum_positive_sentiment_score_4": "MATRIX",
+        "minimum_positive_sentiment_score_5": "MATRIX",
+        "minimum_positive_sentiment_score_6": "MATRIX",
+        "stddev_negative_sentiment_score_1": "MATRIX",
+        "stddev_negative_sentiment_score_2": "MATRIX",
+        "stddev_negative_sentiment_score_3": "MATRIX",
+        "stddev_negative_sentiment_score_4": "MATRIX",
+        "stddev_negative_sentiment_score_5": "MATRIX",
+        "stddev_positive_sentiment_score_2": "MATRIX",
+        "stddev_positive_sentiment_score_3": "MATRIX",
+        "stddev_positive_sentiment_score_4": "MATRIX",
+        "stddev_positive_sentiment_score_5": "MATRIX",
+        "stddev_positive_sentiment_score_6": "MATRIX",
+        "upper_confidence_negative_sentiment_1": "MATRIX",
+        "upper_confidence_negative_sentiment_2": "MATRIX",
+        "upper_confidence_negative_sentiment_3": "MATRIX",
+        "upper_confidence_negative_sentiment_4": "MATRIX",
+        "upper_confidence_negative_sentiment_5": "MATRIX"
+      },
+      "annotations": {
+        "average_negative_sentiment_score_1": {
+          "concept": "Average (mean) negative sentiment score across all mapped Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "average_negative_sentiment_score_2": {
+          "concept": "Average (mean) negative sentiment polarity score across Dow Jones Newswires stories linked to the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "average_negative_sentiment_score_3": {
+          "concept": "Mean negative polarity score across Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "average_negative_sentiment_score_4": {
+          "concept": "Mean negative sentiment (polarity) score across stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "average_negative_sentiment_score_5": {
+          "concept": "Average negative sentiment score (0\u20131) across Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "average_neutral_sentiment_score_1": {
+          "concept": "Average (mean) neutral sentiment score across all mapped Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "lower_confidence_positive_sentiment_1": {
+          "concept": "Lower 95% confidence bound for the daily mean positive sentiment score (polarity in [0,1]) across Dow Jones Newswires stories linked to the stock",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "lower_confidence_positive_sentiment_2": {
+          "concept": "Lower 95% confidence bound for the mean positive sentiment polarity score for the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "lower_confidence_positive_sentiment_3": {
+          "concept": "Lower 95% confidence bound for the mean positive polarity score for the stock that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "lower_confidence_positive_sentiment_4": {
+          "concept": "Lower bound of the 95% confidence interval for the mean positive sentiment (polarity) score across stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "lower_confidence_positive_sentiment_5": {
+          "concept": "Lower 95% confidence bound for the mean positive sentiment score (0\u20131) for a given stock and day, computed from Dow Jones Newswires stories linked to the stock",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "maximum_negative_sentiment_score_2": {
+          "concept": "Maximum negative sentiment polarity score among Dow Jones Newswires stories linked to the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "maximum_negative_sentiment_score_3": {
+          "concept": "Maximum negative polarity score among those stories for the stock that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "maximum_negative_sentiment_score_4": {
+          "concept": "Maximum negative sentiment (polarity) score among stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "maximum_negative_sentiment_score_5": {
+          "concept": "Maximum negative sentiment score (0\u20131) observed among Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "maximum_negative_sentiment_score_6": {
+          "concept": "Maximum negative sentiment score observed among Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "maximum_neutral_sentiment_score_1": {
+          "concept": "Maximum neutral sentiment score observed among Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "median_negative_sentiment_score_1": {
+          "concept": "Median of negative sentiment scores across all mapped Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "median_negative_sentiment_score_2": {
+          "concept": "Median negative sentiment polarity score across Dow Jones Newswires stories linked to the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "median_negative_sentiment_score_3": {
+          "concept": "Median of negative polarity scores across Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "median_negative_sentiment_score_4": {
+          "concept": "Median of negative sentiment (polarity) scores across stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "median_negative_sentiment_score_5": {
+          "concept": "Median negative sentiment score (0\u20131) across Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "median_neutral_sentiment_score_1": {
+          "concept": "Median of neutral sentiment scores across all mapped Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": false,
+          "direction": "unknown"
+        },
+        "minimum_positive_sentiment_score_2": {
+          "concept": "Minimum positive sentiment polarity score among Dow Jones Newswires stories linked to the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "minimum_positive_sentiment_score_3": {
+          "concept": "Minimum positive polarity score among those stories for the stock that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "minimum_positive_sentiment_score_4": {
+          "concept": "Minimum positive sentiment (polarity) score among stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "minimum_positive_sentiment_score_5": {
+          "concept": "Minimum positive sentiment score (0\u20131) observed among Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "minimum_positive_sentiment_score_6": {
+          "concept": "Minimum positive sentiment score observed among Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "positive"
+        },
+        "stddev_negative_sentiment_score_1": {
+          "concept": "Standard deviation of negative sentiment scores across Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_negative_sentiment_score_2": {
+          "concept": "Standard deviation of negative sentiment polarity scores across Dow Jones Newswires stories linked to the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_negative_sentiment_score_3": {
+          "concept": "Standard deviation of negative polarity scores across those stories for the stock that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_negative_sentiment_score_4": {
+          "concept": "Standard deviation of negative sentiment (polarity) scores across stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_negative_sentiment_score_5": {
+          "concept": "Standard deviation of negative sentiment scores (0\u20131) across Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_positive_sentiment_score_2": {
+          "concept": "Standard deviation of positive sentiment polarity scores across Dow Jones Newswires stories linked to the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_positive_sentiment_score_3": {
+          "concept": "Standard deviation of positive polarity scores across those stories for the stock that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_positive_sentiment_score_4": {
+          "concept": "Standard deviation of positive sentiment (polarity) scores across stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_positive_sentiment_score_5": {
+          "concept": "Standard deviation of positive sentiment scores (0\u20131) across Dow Jones Newswires stories linked to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "stddev_positive_sentiment_score_6": {
+          "concept": "Standard deviation of positive sentiment scores across Dow Jones Newswires stories for the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upper_confidence_negative_sentiment_1": {
+          "concept": "Upper 95% confidence bound for the daily mean negative sentiment score (polarity in [0,1]) across Dow Jones Newswires stories linked to the stock",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upper_confidence_negative_sentiment_2": {
+          "concept": "Upper 95% confidence bound for the mean negative sentiment polarity score for the stock on that day (GLOBAL, variant 2, D1)",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upper_confidence_negative_sentiment_3": {
+          "concept": "Upper 95% confidence bound for the mean negative polarity score for the stock that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upper_confidence_negative_sentiment_4": {
+          "concept": "Upper bound of the 95% confidence interval for the mean negative sentiment (polarity) score across stories mapped to the stock on that day",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        },
+        "upper_confidence_negative_sentiment_5": {
+          "concept": "Upper 95% confidence bound for the mean negative sentiment score (0\u20131) for a given stock and day, computed from Dow Jones Newswires stories",
+          "unit": "score",
+          "update_frequency": "daily",
+          "signal_candidate": true,
+          "direction": "negative"
+        }
+      },
+      "hypotheses": [
+        {
+          "name": "Cross-story disagreement",
+          "rationale": "Disagreement across the day's Dow Jones stories is uncertainty, not a bullish or bearish polarity. When that cross-story dispersion is high versus the stock's own baseline, returns have tended to be lower, and this is not the average sentiment already mined from deep-learning news scores.",
+          "template": "group_neutralize(ts_zscore(winsorize(ts_backfill(X, 120), std=4), 20), subindustry)",
+          "fields": [
+            "stddev_positive_sentiment_score_2",
+            "stddev_positive_sentiment_score_3",
+            "stddev_positive_sentiment_score_4",
+            "stddev_positive_sentiment_score_5",
+            "stddev_positive_sentiment_score_6",
+            "stddev_negative_sentiment_score_1",
+            "stddev_negative_sentiment_score_2",
+            "stddev_negative_sentiment_score_3",
+            "stddev_negative_sentiment_score_4",
+            "stddev_negative_sentiment_score_5"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 4,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.05
+          }
+        },
+        {
+          "name": "Confident positive surprise",
+          "rationale": "The lower confidence bound of positive polarity rises only when the model is sure the day's news is favorable. A smoothed 20-day increase in that bound is a confidence-weighted surprise rather than the raw sentiment level that collides with production news alphas.",
+          "template": "ts_decay_linear(ts_delta(winsorize(ts_backfill(X, 120), std=4), 20), 20)",
+          "fields": [
+            "lower_confidence_positive_sentiment_1",
+            "lower_confidence_positive_sentiment_2",
+            "lower_confidence_positive_sentiment_3",
+            "lower_confidence_positive_sentiment_4",
+            "lower_confidence_positive_sentiment_5"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 4,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.05
+          }
+        },
+        {
+          "name": "Left-tail news shock",
+          "rationale": "The upper confidence bound on negative polarity and the single most negative story capture a left-tail news shock. When that tail is elevated versus the stock's own three-week baseline, the information is bad news that has not been reduced to a generic positive-minus-negative score.",
+          "template": "ts_av_diff(winsorize(ts_backfill(X, 120), std=4), 20)",
+          "fields": [
+            "upper_confidence_negative_sentiment_1",
+            "upper_confidence_negative_sentiment_2",
+            "upper_confidence_negative_sentiment_3",
+            "upper_confidence_negative_sentiment_4",
+            "upper_confidence_negative_sentiment_5",
+            "maximum_negative_sentiment_score_2",
+            "maximum_negative_sentiment_score_3",
+            "maximum_negative_sentiment_score_4",
+            "maximum_negative_sentiment_score_5",
+            "maximum_negative_sentiment_score_6"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 4,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.05
+          }
+        },
+        {
+          "name": "Firm-specific negativity innovation",
+          "rationale": "A rise in negative story polarity that is large versus industry peers is firm-specific bad news. Differencing removes the persistent tone of the company's coverage, which is the crowded part of news sentiment.",
+          "template": "group_zscore(ts_delta(winsorize(ts_backfill(X, 120), std=4), 20), industry)",
+          "fields": [
+            "average_negative_sentiment_score_1",
+            "average_negative_sentiment_score_2",
+            "average_negative_sentiment_score_3",
+            "average_negative_sentiment_score_4",
+            "average_negative_sentiment_score_5",
+            "median_negative_sentiment_score_1",
+            "median_negative_sentiment_score_2",
+            "median_negative_sentiment_score_3",
+            "median_negative_sentiment_score_4",
+            "median_negative_sentiment_score_5"
+          ],
+          "expected_sign": "negative",
+          "settings": {
+            "decay": 4,
+            "neutralization": "INDUSTRY",
+            "truncation": 0.05
+          }
+        },
+        {
+          "name": "Agreed positive tone on active days",
+          "rationale": "When even the least positive story is upbeat, the day's coverage agrees rather than being one bullish article. Trading that agreement only on high-volume days cuts turnover and avoids the plain average-sentiment expression.",
+          "template": "trade_when(volume > adv20, ts_zscore(winsorize(ts_backfill(X, 120), std=4), 22), -1)",
+          "fields": [
+            "minimum_positive_sentiment_score_2",
+            "minimum_positive_sentiment_score_3",
+            "minimum_positive_sentiment_score_4",
+            "minimum_positive_sentiment_score_5",
+            "minimum_positive_sentiment_score_6"
+          ],
+          "expected_sign": "positive",
+          "settings": {
+            "decay": 5,
+            "neutralization": "SUBINDUSTRY",
+            "truncation": 0.05
+          }
+        }
+      ]
+    }
+  }
+}
