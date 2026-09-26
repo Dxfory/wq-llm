@@ -137,8 +137,31 @@ class Pipeline:
         seeded = set(self.store.kv_get("seeded_datasets", []) or [])
         seeded.add(dataset_id)
         self.store.kv_set("seeded_datasets", sorted(seeded))
-        logger.info("seeded %s: %d fields, %d probe candidates", dataset_id, len(fields), added)
-        return added
+        library_added = self.enqueue_library_for(dataset_id)
+        logger.info("seeded %s: %d fields, %d probe candidates, %d library candidates", dataset_id, len(fields), added, library_added)
+        return added + library_added
+
+    def enqueue_library_for(self, dataset_id: str | None = None) -> int:
+        """Enqueue offline-researched hypothesis templates for one dataset (or all) if a library exists."""
+        try:
+            from .hypothesis_library import enqueue_library, library_path, load_library
+        except ImportError:
+            return 0
+        s = self.config.base_settings
+        path = library_path(s.region, s.delay, s.universe)
+        if not path.exists():
+            return 0
+        try:
+            library = load_library(path)
+        except ValueError as exc:
+            logger.warning("hypothesis library %s is invalid: %s", path, exc)
+            return 0
+        datasets = library.get("datasets") or {}
+        targets = [dataset_id] if dataset_id else list(datasets)
+        targets = [d for d in targets if d in datasets]
+        if not targets:
+            return 0
+        return sum(enqueue_library(self, library, targets).values())
 
     def auto_seed(
         self,

@@ -64,7 +64,7 @@ GROUP_OPS: tuple[str, ...] = ("group_rank", "group_zscore", "group_neutralize")
 TRADE_WHEN_EVENTS: tuple[tuple[str, str], ...] = (
     ("volume_spike", "volume > adv20"),
     ("volume_peak_5", "ts_arg_max(volume, 5) < 1"),
-    ("big_move", "abs(returns) > 0.02"),
+    ("big_move", "ts_rank(abs(returns), 60) > 0.9"),
     ("vol_regime", "ts_std_dev(returns, 20) > ts_std_dev(returns, 120)"),
 )
 

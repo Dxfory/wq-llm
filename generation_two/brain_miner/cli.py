@@ -101,6 +101,15 @@ def _pipeline(args: argparse.Namespace, config: MinerConfig, client: BrainClient
     return store, Pipeline(store, config, catalog=catalog), catalog
 
 
+def cmd_library(args: argparse.Namespace, config: MinerConfig) -> int:
+    store, pipeline, _ = _pipeline(args, config, None)
+    datasets = args.datasets or [None]
+    total = sum(pipeline.enqueue_library_for(d) for d in datasets)
+    print(f"enqueued {total} hypothesis-library candidates")
+    store.close()
+    return 0
+
+
 def cmd_replay(args: argparse.Namespace, config: MinerConfig) -> int:
     store, pipeline, _ = _pipeline(args, config, None)
     added = pipeline.replay(since_id=args.since_id)
@@ -272,6 +281,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("research", help="run LLM field annotation and hypothesis templates for one dataset")
     p.add_argument("dataset")
+    p = sub.add_parser("library", help="enqueue offline hypothesis-library templates (all datasets or the given ones)")
+    p.add_argument("datasets", nargs="*")
 
     p = sub.add_parser("report")
     p.add_argument("--json", action="store_true")
@@ -292,6 +303,7 @@ COMMANDS = {
     "run": cmd_run,
     "research": cmd_research,
     "replay": cmd_replay,
+    "library": cmd_library,
     "report": cmd_report,
     "status": cmd_status,
     "check": cmd_check,
