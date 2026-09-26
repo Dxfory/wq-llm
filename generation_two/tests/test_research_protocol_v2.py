@@ -11,6 +11,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     SURPRISE_RANK_EXPRESSION,
     build_carrier_wave,
     build_cluster_break_wave,
+    build_cluster_neutral_wave,
     build_decay_probe,
     build_gap_close_wave,
     build_neutralization_probe,
@@ -29,7 +30,9 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_quality_wave,
     build_surprise_rank_probe,
     judge_accruals,
+    judge_asset_turnover,
     judge_decay_probe,
+    judge_pe_blend_statistical,
     judge_goodwill,
     judge_pe_goodwill,
     judge_pe_rerate,
@@ -1093,6 +1096,82 @@ def test_cluster_break_wave_uses_one_window_and_one_weight():
         )["verdict"]
         == "wrong_expression"
     )
+
+
+def test_cluster_neutral_wave_changes_one_setting():
+    bundle = build_cluster_neutral_wave(seed=1)
+    rows = bundle["wave1"]
+    assert [row["expression"] for row in rows] == [
+        "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))",
+        "rank(mdl31_ass_tvr_last_qtr)",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["STATISTICAL", "INDUSTRY"]
+    assert bundle["policy"]["max_batch_size"] == 2
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["decay"] == 0
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    lost = judge_pe_blend_statistical(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "STATISTICAL", "decay": 0},
+            sharpe=1.40,
+            fitness=1.20,
+            returns=0.08,
+            turnover=0.12,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.05,
+        )
+    )
+    assert lost["verdict"] == "pe_blend_statistical_closed"
+    assert lost["submit_allowed"] is False
+    screened = judge_pe_blend_statistical(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "STATISTICAL", "decay": 0},
+            sharpe=1.70,
+            fitness=1.20,
+            returns=0.08,
+            turnover=0.12,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.05,
+        )
+    )
+    assert screened["verdict"] == "pe_blend_statistical_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
+    assert (
+        judge_pe_blend_statistical(
+            _metrics(
+                expression=rows[0]["expression"],
+                settings={"neutralization": "INDUSTRY", "decay": 0},
+                sharpe=1.70,
+                fitness=1.20,
+                returns=0.08,
+                turnover=0.12,
+            )
+        )["verdict"]
+        == "wrong_neutralization"
+    )
+    missed = judge_asset_turnover(
+        _metrics(
+            expression=rows[1]["expression"],
+            sharpe=0.30,
+            fitness=0.10,
+            returns=0.02,
+            turnover=0.05,
+            long_count=800,
+            short_count=700,
+            drawdown=0.20,
+        )
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["next_step"] == "asset_turnover_closed"
+    assert missed["submit_allowed"] is False
 
 
 def test_consultant_screen_does_not_submit():

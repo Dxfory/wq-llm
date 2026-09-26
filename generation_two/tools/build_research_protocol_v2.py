@@ -1717,8 +1717,13 @@ def build_cluster_break_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
     return {"card": card, "wave1": rows, "policy": policy}
 
 
-def _judge_pe_screen(record: Dict[str, Any], expression: str, label: str) -> Dict[str, Any]:
-    decision = _scoped_probe(record, expression=expression, neutralization="INDUSTRY", decay=0)
+def _judge_pe_screen(
+    record: Dict[str, Any],
+    expression: str,
+    label: str,
+    neutralization: str = "INDUSTRY",
+) -> Dict[str, Any]:
+    decision = _scoped_probe(record, expression=expression, neutralization=neutralization, decay=0)
     if decision is not None:
         return decision
     sharpe = float(record["sharpe"])
@@ -1775,6 +1780,94 @@ def judge_goodwill(record: Dict[str, Any]) -> Dict[str, Any]:
     elif verdict in ("new_thesis_rejected", "score_fragile_stop", "wrong_expression"):
         decision["needs_user_confirmation"] = False
         decision["next_step"] = "goodwill_closed" if verdict != "wrong_expression" else "simulation_incomplete"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
+ASSET_TURNOVER_EXPRESSION = "rank(mdl31_ass_tvr_last_qtr)"
+NEUTRAL_CLUSTER_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_021_0001",
+        "role": "pe_blend_statistical",
+        "expression": PE_CARRIER_EXPRESSION,
+        "neutralization": "STATISTICAL",
+        "hypothesis": "The industry P/E blend passes every hard check except cluster 1.05. Statistical neutralization is the one setting that has raised cluster on a related book.",
+    },
+    {
+        "queue_id": "hypothesis_batch_021_0002",
+        "role": "asset_turnover_level",
+        "expression": ASSET_TURNOVER_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "Last-quarter revenue over assets is an efficiency level with few existing alphas.",
+    },
+)
+
+
+def build_cluster_neutral_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One statistical neutralization and one efficiency rank. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in NEUTRAL_CLUSTER_WAVE
+    ]
+    policy = _policy("usa_d1_cluster_neutral_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_021",
+        "hypothesis_id": "usa_d1_cluster_neutral_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "One neutralization on the passing blend. No decay, second weight, or submission follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in NEUTRAL_CLUSTER_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_pe_blend_statistical(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Statistical neutralization must keep Sharpe and Fitness. Submit stays off."""
+
+    return _judge_pe_screen(record, PE_CARRIER_EXPRESSION, "pe_blend_statistical", neutralization="STATISTICAL")
+
+
+def judge_asset_turnover(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the asset-turnover rank. Submit stays off."""
+
+    decision = _judge_ranked_level(record, ASSET_TURNOVER_EXPRESSION)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop", "wrong_expression"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "asset_turnover_closed" if verdict != "wrong_expression" else "simulation_incomplete"
     else:
         decision["next_step"] = "simulation_incomplete"
     return decision
