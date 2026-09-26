@@ -404,3 +404,28 @@ def test_pending_prod_correlation_allows_limited_reprobes(setup):
         assert pipeline.apply_correlation(checked) == 0
     assert not pipeline.wants_corr_probe(row)
     assert not pipeline.is_crowded(row)
+
+
+def test_auto_seed_prefers_under_represented_categories(setup):
+    config, store, _ = setup
+
+    class CatCatalog(FakeCatalog):
+        CATS = {"m1": "model", "m2": "model", "f1": "fundamental"}
+
+        def dataset(self, dataset_id):
+            return {"id": dataset_id, "category": {"id": self.CATS.get(dataset_id, "")}}
+
+        def ranked_datasets(self, **kwargs):
+            exclude = set(kwargs.get("exclude") or ())
+
+            class Score:
+                def __init__(self, dataset_id, category):
+                    self.dataset_id, self.category = dataset_id, category
+
+            return [Score(d, c) for d, c in (("m2", "model"), ("f1", "fundamental")) if d not in exclude]
+
+    fields = [{"id": f"fld_{d}", "type": "MATRIX", "dataset": d, "coverage": 0.9} for d in ("m1", "m2", "f1")]
+    pipeline = Pipeline(store, config, catalog=CatCatalog(fields))
+    pipeline.seed_dataset("m1")
+    assert pipeline.auto_seed() == "f1"
+    assert pipeline.auto_seed() == "m2"

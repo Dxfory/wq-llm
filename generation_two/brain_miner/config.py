@@ -76,6 +76,7 @@ class MinerConfig:
     max_expansions_per_field: int = 40
     max_followups_per_field: int = 60
     auto_seed_min_pending: int = 60
+    min_active_datasets: int = 3
     auto_seed_fields_per_dataset: int = 60
     report_every_seconds: float = 600.0
     thresholds: Thresholds = field(default_factory=Thresholds)

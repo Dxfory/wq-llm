@@ -299,9 +299,12 @@ class MiningRunner:
 
         self._llm_executor.submit(task)
 
-    def _pending_probes(self) -> int:
-        rows = self.store.query("SELECT COUNT(*) AS n FROM experiments WHERE status = 'pending' AND origin = 'probe'")
-        return int(rows[0]["n"]) if rows else 0
+    def _pending_probes(self) -> tuple[int, int]:
+        rows = self.store.query(
+            "SELECT COUNT(*) AS n, COUNT(DISTINCT dataset_id) AS d FROM experiments "
+            "WHERE status = 'pending' AND origin IN ('probe', 'library')"
+        )
+        return (int(rows[0]["n"]), int(rows[0]["d"])) if rows else (0, 0)
 
     def write_report(self) -> Path:
         report = build_report(self.store)
@@ -353,7 +356,8 @@ class MiningRunner:
                     break
                 if auto_seed and not out_of_budget and now - self._last_seed_check >= 60.0:
                     self._last_seed_check = now
-                    if self._pending_probes() < self.config.auto_seed_min_pending:
+                    probes, active = self._pending_probes()
+                    if probes < self.config.auto_seed_min_pending or active < self.config.min_active_datasets:
                         seeded = self.pipeline.auto_seed(categories=seed_categories)
                         if seeded:
                             self._research_dataset(seeded)

@@ -172,8 +172,15 @@ class Pipeline:
     ) -> str | None:
         if self.catalog is None:
             return None
-        seeded = set(self.store.kv_get("seeded_datasets", []) or []) | set(exclude)
-        for ds in self.catalog.ranked_datasets(categories=categories, exclude=seeded):
+        seeded_list = list(self.store.kv_get("seeded_datasets", []) or [])
+        seeded = set(seeded_list) | set(exclude)
+        ranked = list(self.catalog.ranked_datasets(categories=categories, exclude=seeded))
+        category_counts: dict[str, int] = {}
+        for ds_id in seeded_list:
+            cat = self._dataset_category(ds_id)
+            category_counts[cat] = category_counts.get(cat, 0) + 1
+        ranked.sort(key=lambda ds: category_counts.get(getattr(ds, "category", ""), 0))
+        for ds in ranked:
             added = self.seed_dataset(ds.dataset_id, max_fields=max_fields or self.config.auto_seed_fields_per_dataset)
             if added:
                 return ds.dataset_id
@@ -236,6 +243,11 @@ class Pipeline:
         for row in self.store.query("SELECT * FROM experiments WHERE checked_at IS NOT NULL AND prod_corr IS NOT NULL"):
             skipped += self.apply_correlation(row)
         return skipped
+
+    def _dataset_category(self, dataset_id: str) -> str:
+        info = self.catalog.dataset(dataset_id) if self.catalog is not None and hasattr(self.catalog, "dataset") else None
+        category = (info or {}).get("category")
+        return str(category.get("id") if isinstance(category, dict) else category or "")
 
     def reward(self, row: Mapping[str, Any]) -> float:
         if row.get("status") != "done":
