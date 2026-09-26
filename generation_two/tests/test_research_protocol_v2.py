@@ -1,0 +1,163 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from generation_two.tools.build_research_protocol_v2 import (
+    LEVEL_EXPRESSION,
+    REVISION_EXPRESSION,
+    SURPRISE_EXPRESSION,
+    build_decay_probe,
+    build_neutralization_probe,
+    build_revision_probe,
+    build_surprise_probe,
+    judge_decay_probe,
+    judge_decay_stability,
+    judge_neutralization_probe,
+    judge_new_thesis,
+)
+from generation_two.tools.run_controlled_simulation_queue import map_simulation_settings, validate_queue_row
+
+
+def _metrics(**overrides):
+    record = {
+        "expression": LEVEL_EXPRESSION,
+        "simulation_status": "simulation_succeeded",
+        "settings": {"decay": 4, "neutralization": "INDUSTRY"},
+        "sharpe": 0.58,
+        "fitness": 0.18,
+        "returns": 0.0207,
+        "turnover": 0.35,
+        "long_count": 400,
+        "short_count": 400,
+    }
+    record.update(overrides)
+    return record
+
+
+def test_decay_queue_changes_only_decay():
+    bundle = build_decay_probe(seed=1)
+    row = bundle["wave1"][0]
+    assert len(bundle["wave1"]) == 1
+    assert row["expression"] == LEVEL_EXPRESSION
+    assert row["settings"]["decay"] == 4
+    assert row["settings"]["neutralization"] == "INDUSTRY"
+    assert row["auto_submit_allowed"] is False
+    assert bundle["policy"]["max_batch_size"] == 1
+    assert validate_queue_row(row) == []
+    mapped = map_simulation_settings(row["settings"])
+    assert mapped.decay == 4
+    assert mapped.neutralization == "INDUSTRY"
+    assert mapped.nanHandling == "OFF"
+    assert mapped.testPeriod == "P5Y0M0D"
+
+
+def test_decay_gate_separates_helpful_harmful_and_underpowered():
+    helpful = judge_decay_probe(_metrics(sharpe=0.55, fitness=0.18, turnover=0.35))
+    assert helpful["verdict"] == "decay_improved"
+    assert helpful["escalate_decay_8"] is False
+    assert helpful["submit_allowed"] is False
+
+    harmful = judge_decay_probe(_metrics(sharpe=0.50, fitness=0.20, turnover=0.20))
+    assert harmful["verdict"] == "decay_harmful_stop"
+    assert harmful["escalate_decay_8"] is False
+
+    weak = judge_decay_probe(_metrics(sharpe=0.57, fitness=0.14, turnover=0.40))
+    assert weak["verdict"] == "decay_underpowered"
+    assert weak["escalate_decay_8"] is True
+    assert weak["submit_allowed"] is False
+
+    boundary = judge_decay_probe(_metrics(sharpe=0.53, fitness=0.18, turnover=0.3618))
+    assert boundary["verdict"] == "decay_improved"
+
+
+def test_decay_8_stays_closed_after_harm_and_uses_the_same_gate():
+    blocked = judge_decay_stability({"decay_verdict": "decay_harmful_stop"}, _metrics(settings={"decay": 8}, sharpe=0.70, fitness=0.30, turnover=0.20))
+    assert blocked["verdict"] == "decay_8_not_released"
+    released = judge_decay_stability(
+        {"decay_verdict": "decay_underpowered"},
+        _metrics(settings={"decay": 8}, sharpe=0.55, fitness=0.18, turnover=0.30),
+    )
+    assert released["verdict"] == "decay_effect_supported"
+    assert released["submit_allowed"] is False
+    missed = judge_decay_stability(
+        {"decay_verdict": "decay_underpowered"},
+        _metrics(settings={"decay": 8}, sharpe=0.58, fitness=0.14, turnover=0.30),
+    )
+    assert missed["verdict"] == "decay_8_no_improvement"
+
+
+def test_neutralization_requires_a_sharpe_increase():
+    row = build_neutralization_probe(seed=1)["wave1"][0]
+    assert row["expression"] == LEVEL_EXPRESSION
+    assert row["settings"]["neutralization"] == "SUBINDUSTRY"
+    assert row["settings"]["decay"] == 0
+    passed = judge_neutralization_probe(_metrics(sharpe=0.68, fitness=0.13, turnover=0.40))
+    assert passed["verdict"] == "neutralization_improved"
+    missed = judge_neutralization_probe(_metrics(sharpe=0.67, fitness=0.20, turnover=0.20))
+    assert missed["verdict"] == "neutralization_no_improvement"
+    assert missed["submit_allowed"] is False
+
+
+def test_new_theses_use_absolute_gates_and_reject_imbalance():
+    revision = build_revision_probe(seed=1)["wave1"][0]
+    surprise = build_surprise_probe(seed=1)["wave1"][0]
+    assert revision["expression"] == REVISION_EXPRESSION
+    assert surprise["expression"] == SURPRISE_EXPRESSION
+    assert revision["settings"]["decay"] == 0
+    good = _metrics(
+        expression=REVISION_EXPRESSION,
+        sharpe=0.70,
+        fitness=0.25,
+        returns=0.03,
+        turnover=0.20,
+        long_count=500,
+        short_count=250,
+    )
+    assert judge_new_thesis(good, REVISION_EXPRESSION)["verdict"] == "new_thesis_candidate"
+    assert judge_new_thesis(good, REVISION_EXPRESSION)["submit_allowed"] is False
+    imbalanced = dict(good)
+    imbalanced["short_count"] = 100
+    assert judge_new_thesis(imbalanced, REVISION_EXPRESSION)["verdict"] == "new_thesis_rejected"
+    low_sharpe = dict(good)
+    low_sharpe["sharpe"] = 0.69
+    assert judge_new_thesis(low_sharpe, REVISION_EXPRESSION)["verdict"] == "new_thesis_rejected"
+    assert judge_new_thesis(good, SURPRISE_EXPRESSION)["verdict"] == "wrong_expression"
+
+
+def test_consultant_screen_does_not_submit():
+    record = _metrics(sharpe=1.70, fitness=1.20, returns=0.08, turnover=0.20)
+    verdict = judge_decay_probe(record)
+    assert verdict["consultant_screen_pass"] is True
+    assert verdict["submit_allowed"] is False
+    assert verdict["verdict"] == "decay_improved"
+
+
+def test_cli_writes_one_decay_row(tmp_path):
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "generation_two/tools/build_research_protocol_v2.py",
+            "--card",
+            str(tmp_path / "card.json"),
+            "--queue",
+            str(tmp_path / "queue.jsonl"),
+            "--policy",
+            str(tmp_path / "policy.json"),
+            "--summary",
+            str(tmp_path / "summary.md"),
+            "--seed",
+            "1",
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0, completed.stderr
+    rows = [json.loads(line) for line in (tmp_path / "queue.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 1
+    assert rows[0]["settings"]["decay"] == 4
+    assert "Submit Alpha: disabled" in completed.stdout
+    source = Path("generation_two/tools/build_research_protocol_v2.py").read_text(encoding="utf-8")
+    assert "simulator_tester" not in source
+    assert "credential" not in source

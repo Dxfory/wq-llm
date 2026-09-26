@@ -1,0 +1,437 @@
+"""Pre-registered follow-ups after the failed 66-day lookback.
+
+Each runnable queue changes one factor. Later probes stay in code until the
+previous gate passes. This module does not simulate, submit, or read a database.
+"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+from typing import Any, Dict, Optional, Sequence
+
+
+ROOT = Path(__file__).resolve().parents[2]
+FIELD = "anl10_cpsfq1_smart_ests_v1_2357"
+SURPRISE_FIELD = "anl10_cpsfq1_pred_surps_v2_2364"
+LEVEL_EXPRESSION = f"ts_zscore({FIELD}, 20)"
+REVISION_EXPRESSION = f"ts_delta({FIELD}, 20)"
+SURPRISE_EXPRESSION = f"ts_zscore({SURPRISE_FIELD}, 20)"
+
+BASELINE_METRICS = {
+    "alpha_id": "xA3Gg3xq",
+    "expression": LEVEL_EXPRESSION,
+    "sharpe": 0.58,
+    "fitness": 0.13,
+    "returns": 0.0207,
+    "turnover": 0.4118,
+}
+
+DECAY_HELPFUL = {
+    "min_fitness_delta": 0.05,
+    "min_sharpe_delta": -0.05,
+    "min_turnover_drop": 0.05,
+}
+DECAY_HARM = {"max_sharpe_delta_before_stop": -0.05}
+NEUTRALIZATION_HELPFUL = {"min_sharpe_delta": 0.10, "min_fitness_delta": 0.0}
+NEW_THESIS_GATE = {
+    "sharpe_gte": 0.70,
+    "fitness_gte": 0.25,
+    "returns_gte": 0.03,
+    "turnover_gt": 0.01,
+    "turnover_lt": 0.70,
+    "min_side_ratio": 0.5,
+}
+CONSULTANT_SCREEN = {"sharpe_gt": 1.58, "fitness_gt": 1.0, "turnover_gt": 0.01, "turnover_lt": 0.70}
+COMPARISON_EPSILON = 1e-9
+
+BASE_SETTINGS = {
+    "language": "Fast Expression",
+    "instrument_type": "Equity",
+    "region": "USA",
+    "universe": "TOP3000",
+    "delay": 1,
+    "neutralization": "INDUSTRY",
+    "decay": 0,
+    "pasteurization": "On",
+    "truncation": 0.08,
+}
+
+DEFAULTS = {
+    "card": ROOT / "generation_two" / "memory" / "hypothesis_batch_002.json",
+    "queue": ROOT / "generation_two" / "memory" / "hypothesis_batch_002_queue.jsonl",
+    "policy": ROOT / "generation_two" / "memory" / "hypothesis_batch_002_policy.json",
+    "summary": ROOT / "generation_two" / "reports" / "hypothesis_batch_002.md",
+}
+
+
+def build_decay_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Return the single decay=4 probe. Decay 8 is not queued."""
+
+    created_at = _generated_at(seed)
+    row = _row(
+        queue_id="hypothesis_batch_002_0001",
+        expression=LEVEL_EXPRESSION,
+        created_at=created_at,
+        settings=_settings(decay=4),
+        role="decay_4",
+        reason="Decay 4 only. Same expression and neutralization as the replicated baseline.",
+    )
+    card = {
+        "batch_id": "hypothesis_batch_002",
+        "hypothesis_id": "analyst_q1_cps_decay_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "single_variable": "decay",
+        "baseline": dict(BASELINE_METRICS),
+        "probe_decay": 4,
+        "held_decay": 8,
+        "held_rule": "Queue decay 8 only when decay 4 is underpowered: Sharpe delta >= -0.05 and the helpful gate misses.",
+        "stop_rule": "If Sharpe delta < -0.05, stop. Do not try decay 2, 5, 6, 8, or 10.",
+        "helpful_gate": dict(DECAY_HELPFUL),
+        "settings": _settings(decay=4),
+        "auto_submit_allowed": False,
+    }
+    policy = _policy("analyst_q1_cps_decay_v1")
+    return {"card": card, "wave1": [row], "policy": policy}
+
+
+def build_neutralization_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    row = _row(
+        queue_id="hypothesis_batch_003_0001",
+        expression=LEVEL_EXPRESSION,
+        created_at=_generated_at(seed),
+        settings=_settings(neutralization="SUBINDUSTRY"),
+        role="neutralization_subindustry",
+        reason="SUBINDUSTRY only. Decay stays 0.",
+    )
+    return {"wave1": [row], "policy": _policy("analyst_q1_cps_neutralization_v1")}
+
+
+def build_revision_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    row = _row(
+        queue_id="hypothesis_batch_004_0001",
+        expression=REVISION_EXPRESSION,
+        created_at=_generated_at(seed),
+        settings=_settings(),
+        role="revision_delta_20",
+        reason="New thesis: 20-day change in the same Q1 cash-per-share estimate. Decay stays 0.",
+    )
+    return {"wave1": [row], "policy": _policy("analyst_q1_cps_revision_v1")}
+
+
+def build_surprise_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    row = _row(
+        queue_id="hypothesis_batch_005_0001",
+        expression=SURPRISE_EXPRESSION,
+        created_at=_generated_at(seed),
+        settings=_settings(),
+        role="surprise_level_20",
+        reason="New thesis: 20-day z-score of predicted Q1 cash-per-share surprise. Decay stays 0.",
+    )
+    return {"wave1": [row], "policy": _policy("analyst_q1_cps_surprise_v1")}
+
+
+def judge_decay_probe(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Classify decay 4. Submit Alpha stays off in every branch."""
+
+    if not isinstance(record, dict):
+        return _decision("not_simulated", {}, False, False)
+    if str(record.get("simulation_status") or "") != "simulation_succeeded":
+        status = "simulation_incomplete" if str(record.get("simulation_status") or "") == "simulation_failed" else "not_simulated"
+        return _decision(status, {}, False, False)
+    if str(record.get("expression") or LEVEL_EXPRESSION) not in ("", LEVEL_EXPRESSION):
+        return _decision("wrong_expression", {}, False, False)
+    if _int_or_none(_settings_value(record, "decay")) not in (None, 4):
+        return _decision("wrong_decay", {}, False, False)
+    deltas = _deltas(record)
+    if _missing_core(record):
+        return _decision("metrics_unreadable", deltas, False, False)
+    harmful = float(deltas["sharpe_delta"]) < DECAY_HARM["max_sharpe_delta_before_stop"] - COMPARISON_EPSILON
+    helpful = _helpful_decay(deltas)
+    if harmful:
+        verdict = "decay_harmful_stop"
+        escalate = False
+    elif helpful:
+        verdict = "decay_improved"
+        escalate = False
+    else:
+        verdict = "decay_underpowered"
+        escalate = True
+    return _decision(verdict, deltas, helpful, _consultant(record), escalate_decay_8=escalate)
+
+
+def judge_decay_stability(baseline: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, Any]:
+    """Decay 8 is allowed only after decay 4 was helpful or underpowered."""
+
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        return _decision("simulation_incomplete", {}, False, False)
+    if _int_or_none(_settings_value(record, "decay")) not in (None, 8):
+        return _decision("wrong_decay", {}, False, False)
+    parent = str(baseline.get("decay_verdict") or "")
+    if parent not in ("decay_improved", "decay_underpowered"):
+        return _decision("decay_8_not_released", {}, False, False)
+    deltas = _deltas(record)
+    if _missing_core(record):
+        return _decision("metrics_unreadable", deltas, False, False)
+    passed = _helpful_decay(deltas)
+    verdict = "decay_effect_supported" if passed else "decay_8_no_improvement"
+    return _decision(verdict, deltas, passed, _consultant(record), escalate_decay_8=False)
+
+
+def judge_neutralization_probe(record: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        return _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
+    if str(record.get("expression") or "") not in ("", LEVEL_EXPRESSION):
+        return _decision("wrong_expression", {}, False, False)
+    deltas = _deltas(record)
+    if _missing_core(record):
+        return _decision("metrics_unreadable", deltas, False, False)
+    passed = (
+        float(deltas["sharpe_delta"]) + COMPARISON_EPSILON >= NEUTRALIZATION_HELPFUL["min_sharpe_delta"]
+        and float(deltas["fitness_delta"]) + COMPARISON_EPSILON >= NEUTRALIZATION_HELPFUL["min_fitness_delta"]
+        and float(deltas["probe_returns"]) > 0
+        and float(deltas["probe_sharpe"]) > 0
+    )
+    return _decision("neutralization_improved" if passed else "neutralization_no_improvement", deltas, passed, _consultant(record))
+
+
+def judge_new_thesis(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        return _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
+    if str(record.get("expression") or "") != expression:
+        return _decision("wrong_expression", {}, False, False)
+    if _missing_core(record) or _float_or_none(record.get("long_count")) is None or _float_or_none(record.get("short_count")) is None:
+        return _decision("metrics_unreadable", _deltas(record) if not _missing_core(record) else {}, False, False)
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    returns = float(record["returns"])
+    turnover = float(record["turnover"])
+    long_count = float(record["long_count"])
+    short_count = float(record["short_count"])
+    side_ratio = min(long_count, short_count) / max(long_count, short_count) if max(long_count, short_count) else 0.0
+    passed = (
+        sharpe + COMPARISON_EPSILON >= NEW_THESIS_GATE["sharpe_gte"]
+        and fitness + COMPARISON_EPSILON >= NEW_THESIS_GATE["fitness_gte"]
+        and returns + COMPARISON_EPSILON >= NEW_THESIS_GATE["returns_gte"]
+        and NEW_THESIS_GATE["turnover_gt"] < turnover < NEW_THESIS_GATE["turnover_lt"]
+        and long_count > 0
+        and short_count > 0
+        and side_ratio + COMPARISON_EPSILON >= NEW_THESIS_GATE["min_side_ratio"]
+    )
+    verdict = "new_thesis_candidate" if passed else "new_thesis_rejected"
+    return _decision(verdict, {"side_ratio": side_ratio}, passed, _consultant(record))
+
+
+def render_markdown(bundle: Dict[str, Any]) -> str:
+    card = bundle["card"]
+    lines = [
+        "# Hypothesis Batch 002",
+        "",
+        f"- hypothesis_id: {card['hypothesis_id']}",
+        "- runnable simulations: 1",
+        "- auto_submit_allowed: false",
+        "",
+        "## Probe",
+        "",
+        f"- expression: `{LEVEL_EXPRESSION}`",
+        "- decay: 4",
+        "- neutralization: INDUSTRY",
+        "",
+        "## Gates",
+        "",
+        "- helpful: fitness delta >= 0.05, Sharpe delta >= -0.05, turnover drop >= 0.05, Sharpe > 0, returns > 0",
+        "- harmful: Sharpe delta < -0.05 stops the decay line",
+        "- otherwise decay 4 is underpowered and decay 8 may run once under the same helpful gate",
+        "- decay 2, 5, 6, and 10 are not part of this protocol",
+        "",
+        "## Later protocols, not queued",
+        "",
+        "- SUBINDUSTRY only if the decay line stops. Pass: Sharpe delta >= 0.10 and fitness delta >= 0.",
+        f"- `{REVISION_EXPRESSION}` absolute gate: Sharpe >= 0.70, Fitness >= 0.25, returns >= 0.03, turnover strictly between 1% and 70%, long/short ratio >= 0.5.",
+        f"- `{SURPRISE_EXPRESSION}` uses that same absolute gate.",
+        "- Consultant screen remains record-only: Sharpe > 1.58, Fitness > 1, turnover strictly between 1% and 70%.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_bundle(bundle: Dict[str, Any], paths: Dict[str, Path]) -> None:
+    _write_json(paths["card"], {"card": bundle["card"], "policy": bundle["policy"]})
+    _write_jsonl(paths["queue"], bundle["wave1"])
+    _write_json(paths["policy"], bundle["policy"])
+    _write_text(paths["summary"], render_markdown(bundle))
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Write the decay=4 research probe.")
+    parser.add_argument("--card", default=str(DEFAULTS["card"]))
+    parser.add_argument("--queue", default=str(DEFAULTS["queue"]))
+    parser.add_argument("--policy", default=str(DEFAULTS["policy"]))
+    parser.add_argument("--summary", default=str(DEFAULTS["summary"]))
+    parser.add_argument("--seed", type=int, default=1)
+    args = parser.parse_args(argv)
+    bundle = build_decay_probe(seed=args.seed)
+    write_bundle(
+        bundle,
+        {"card": Path(args.card), "queue": Path(args.queue), "policy": Path(args.policy), "summary": Path(args.summary)},
+    )
+    print("Submit Alpha: disabled")
+    print("Runnable simulations: 1")
+    return 0
+
+
+def _helpful_decay(deltas: Dict[str, float]) -> bool:
+    return (
+        float(deltas["fitness_delta"]) + COMPARISON_EPSILON >= DECAY_HELPFUL["min_fitness_delta"]
+        and float(deltas["sharpe_delta"]) + COMPARISON_EPSILON >= DECAY_HELPFUL["min_sharpe_delta"]
+        and float(deltas["turnover_drop"]) + COMPARISON_EPSILON >= DECAY_HELPFUL["min_turnover_drop"]
+        and float(deltas["probe_sharpe"]) > 0
+        and float(deltas["probe_returns"]) > 0
+    )
+
+
+def _deltas(record: Dict[str, Any]) -> Dict[str, Optional[float]]:
+    sharpe = _float_or_none(record.get("sharpe"))
+    fitness = _float_or_none(record.get("fitness"))
+    returns = _float_or_none(record.get("returns"))
+    turnover = _float_or_none(record.get("turnover"))
+    return {
+        "sharpe_delta": None if sharpe is None else sharpe - BASELINE_METRICS["sharpe"],
+        "fitness_delta": None if fitness is None else fitness - BASELINE_METRICS["fitness"],
+        "returns_delta": None if returns is None else returns - BASELINE_METRICS["returns"],
+        "turnover_drop": None if turnover is None else BASELINE_METRICS["turnover"] - turnover,
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_returns": returns,
+        "probe_turnover": turnover,
+    }
+
+
+def _decision(
+    verdict: str,
+    deltas: Dict[str, Optional[float]],
+    passed: bool,
+    consultant_screen_pass: bool,
+    escalate_decay_8: bool = False,
+) -> Dict[str, Any]:
+    return {
+        "verdict": verdict,
+        "probe_pass": passed,
+        "submit_allowed": False,
+        "auto_submit_allowed": False,
+        "escalate_decay_8": escalate_decay_8,
+        "consultant_screen_pass": consultant_screen_pass,
+        "deltas": deltas,
+    }
+
+
+def _consultant(record: Dict[str, Any]) -> bool:
+    sharpe = _float_or_none(record.get("sharpe"))
+    fitness = _float_or_none(record.get("fitness"))
+    turnover = _float_or_none(record.get("turnover"))
+    if sharpe is None or fitness is None or turnover is None:
+        return False
+    return (
+        sharpe > CONSULTANT_SCREEN["sharpe_gt"]
+        and fitness > CONSULTANT_SCREEN["fitness_gt"]
+        and CONSULTANT_SCREEN["turnover_gt"] < turnover < CONSULTANT_SCREEN["turnover_lt"]
+    )
+
+
+def _missing_core(record: Dict[str, Any]) -> bool:
+    return any(_float_or_none(record.get(name)) is None for name in ("sharpe", "fitness", "returns", "turnover"))
+
+
+def _settings_value(record: Dict[str, Any], key: str) -> Any:
+    settings = record.get("settings")
+    if isinstance(settings, dict) and key in settings:
+        return settings.get(key)
+    return record.get(key)
+
+
+def _settings(**overrides: Any) -> Dict[str, Any]:
+    settings = dict(BASE_SETTINGS)
+    settings.update(overrides)
+    return settings
+
+
+def _policy(hypothesis_id: str) -> Dict[str, Any]:
+    return {
+        "policy_status": "controlled_simulation",
+        "hypothesis_id": hypothesis_id,
+        "auto_simulate_allowed": False,
+        "auto_submit_allowed": False,
+        "max_concurrent_simulations": 1,
+        "max_batch_size": 1,
+        "stop_on_rate_limit": True,
+        "stop_on_invalid_field": True,
+        "stop_on_error_count": 3,
+        "manual_review_required_before_submit": True,
+    }
+
+
+def _row(queue_id: str, expression: str, created_at: str, settings: Dict[str, Any], role: str, reason: str) -> Dict[str, Any]:
+    return {
+        "auto_simulate_allowed": False,
+        "auto_submit_allowed": False,
+        "expression": expression,
+        "hypothesis_id": role,
+        "manual_review_required_before_submit": True,
+        "queue_id": queue_id,
+        "queued_at": created_at,
+        "reason": reason,
+        "role": role,
+        "safe_queue_id": queue_id,
+        "settings": settings,
+        "status": "pending_simulation",
+        "submitted_alpha": False,
+    }
+
+
+def _generated_at(seed: Optional[int]) -> str:
+    if seed is not None:
+        return "1970-01-01T00:00:00+00:00"
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _float_or_none(value: Any) -> Optional[float]:
+    try:
+        if value is None or value == "":
+            return None
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _int_or_none(value: Any) -> Optional[int]:
+    number = _float_or_none(value)
+    if number is None:
+        return None
+    return int(number)
+
+
+def _write_json(path: Path, payload: Dict[str, Any]) -> None:
+    _atomic(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
+
+
+def _write_jsonl(path: Path, rows: Sequence[Dict[str, Any]]) -> None:
+    _atomic(path, "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+
+
+def _write_text(path: Path, text: str) -> None:
+    _atomic(path, text if text.endswith("\n") else text + "\n")
+
+
+def _atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(text, encoding="utf-8", newline="\n")
+    os.replace(temporary, path)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
