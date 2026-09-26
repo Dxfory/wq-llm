@@ -63,6 +63,7 @@ tmux new -s miner 'HOURS=24 CONCURRENCY=5 generation_two/scripts/run_brain_miner
 tmux new -s miner-top1000 'CONCURRENCY=3 generation_two/scripts/run_brain_miner_forever.sh --universe TOP1000 --data-dir generation_two/brain_miner/data/usa_top1000'
 ```
 
+- **每日模拟上限**：BRAIN 对每个账号按美东自然日限制模拟次数（实测约 5000 次/天），超过后当天无法再模拟，你手动操作也不行。每个进程默认每天最多启动 3000 次，用 `--daily-budget` 调整（守护脚本里写 `RUN_ARGS="--daily-budget 2400"`）。多个进程的预算加起来要低于上限，并给手动操作留余量。平台提示剩余额度少于 500 时，引擎也会自动暂停到次日。暂停状态存在库里，重启后仍然有效。
 - **监控**：`report` 看通过率和候选榜，`status` 看队列，日志在 `data/logs/miner.log`，每 10 分钟也会写一次 `data/report.md`。日志里出现 `SUBMITTABLE` 就表示有可提交的 alpha，确认后用 `submit <alpha_id> --confirm` 提交。
 
 ## 调参
