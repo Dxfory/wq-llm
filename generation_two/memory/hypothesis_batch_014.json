@@ -1,0 +1,62 @@
+{
+  "card": {
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_014",
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "gate": {
+      "min_fitness_delta": 0.05,
+      "sharpe_gt": 1.58
+    },
+    "held_rule": "Decay 8, 2, 5, 6, and 10 are not queued. No neutralization change and no submission follow this row.",
+    "hypothesis_id": "usa_d1_statistical_reversal_decay_v1",
+    "parent": {
+      "alpha_id": "Vkaz6EJb",
+      "cluster_sharpe": 1.43,
+      "decay": 0,
+      "drawdown": 0.0552,
+      "expression": "rank(-ts_mean(returns, 5))",
+      "fitness": 0.67,
+      "low_2y_sharpe": 1.46,
+      "low_fitness": 0.67,
+      "low_sharpe_result": "PASS",
+      "neutralization": "STATISTICAL",
+      "returns": 0.0797,
+      "sharpe": 1.92,
+      "turnover": 0.6496
+    },
+    "probes": [
+      {
+        "decay": 4,
+        "expression": "rank(-ts_mean(returns, 5))",
+        "hypothesis": "Decay 4 lowers the 65% turnover enough to raise Fitness without giving back the Sharpe pass.",
+        "neutralization": "STATISTICAL",
+        "role": "statistical_reversal_decay_4"
+      }
+    ],
+    "seed": 1,
+    "settings": {
+      "decay": 4,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "STATISTICAL",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    }
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "cooldown_seconds_between_runs": 5,
+    "hypothesis_id": "usa_d1_statistical_reversal_decay_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 1,
+    "max_concurrent_simulations": 1,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}

@@ -770,6 +770,132 @@ def judge_gap_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
     return decision
 
 
+STATISTICAL_REVERSAL = {
+    "alpha_id": "Vkaz6EJb",
+    "expression": "rank(-ts_mean(returns, 5))",
+    "neutralization": "STATISTICAL",
+    "decay": 0,
+    "sharpe": 1.92,
+    "fitness": 0.67,
+    "returns": 0.0797,
+    "turnover": 0.6496,
+    "drawdown": 0.0552,
+    "low_sharpe_result": "PASS",
+    "low_fitness": 0.67,
+    "low_2y_sharpe": 1.46,
+    "cluster_sharpe": 1.43,
+}
+STATISTICAL_DECAY_GATE = {"min_fitness_delta": 0.05, "sharpe_gt": 1.58}
+
+
+def build_statistical_decay(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One decay change on the statistical five-day reversal. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    expression = STATISTICAL_REVERSAL["expression"]
+    row = _row(
+        queue_id="hypothesis_batch_014_0001",
+        expression=expression,
+        created_at=created_at,
+        settings=_settings(neutralization="STATISTICAL", decay=4),
+        role="statistical_reversal_decay_4",
+        reason="Decay 4 is the one turnover test. It must keep Sharpe above 1.58 and raise Fitness.",
+    )
+    policy = _policy("usa_d1_statistical_reversal_decay_v1")
+    policy["max_batch_size"] = 1
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_014",
+        "hypothesis_id": "usa_d1_statistical_reversal_decay_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "parent": dict(STATISTICAL_REVERSAL),
+        "gate": dict(STATISTICAL_DECAY_GATE),
+        "held_rule": "Decay 8, 2, 5, 6, and 10 are not queued. No neutralization change and no submission follow this row.",
+        "settings": _settings(neutralization="STATISTICAL", decay=4),
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": "statistical_reversal_decay_4",
+                "expression": expression,
+                "neutralization": "STATISTICAL",
+                "decay": 4,
+                "hypothesis": "Decay 4 lowers the 65% turnover enough to raise Fitness without giving back the Sharpe pass.",
+            }
+        ],
+    }
+    return {"card": card, "wave1": [row], "policy": policy}
+
+
+def judge_statistical_decay(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Decay 4 must keep the Sharpe pass and raise Fitness. Submit stays off."""
+
+    expression = STATISTICAL_REVERSAL["expression"]
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        decision = _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["escalate_decay_8"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if str(record.get("expression") or "") != expression:
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    neutralization = _settings_value(record, "neutralization")
+    if neutralization is not None and str(neutralization).upper() != "STATISTICAL":
+        decision = _decision("wrong_neutralization", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if _int_or_none(_settings_value(record, "decay")) not in (None, 4):
+        decision = _decision("wrong_decay", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    sharpe = _float_or_none(record.get("sharpe"))
+    fitness = _float_or_none(record.get("fitness"))
+    returns = _float_or_none(record.get("returns"))
+    turnover = _float_or_none(record.get("turnover"))
+    if sharpe is None or fitness is None or returns is None or turnover is None:
+        decision = _decision("metrics_unreadable", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    deltas = {
+        "sharpe_delta": sharpe - STATISTICAL_REVERSAL["sharpe"],
+        "fitness_delta": fitness - STATISTICAL_REVERSAL["fitness"],
+        "turnover_drop": STATISTICAL_REVERSAL["turnover"] - turnover,
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_returns": returns,
+        "probe_turnover": turnover,
+    }
+    consultant = _consultant(record)
+    decision = _decision("decay_underpowered", deltas, False, consultant, escalate_decay_8=False)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = "decay_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if sharpe <= STATISTICAL_DECAY_GATE["sharpe_gt"]:
+        decision["verdict"] = "decay_lost_sharpe_pass"
+        decision["next_step"] = "decay_line_closed"
+        return decision
+    if deltas["fitness_delta"] + COMPARISON_EPSILON < STATISTICAL_DECAY_GATE["min_fitness_delta"]:
+        decision["verdict"] = "decay_underpowered"
+        decision["next_step"] = "decay_line_closed"
+        return decision
+    decision["verdict"] = "decay_improved"
+    decision["probe_pass"] = True
+    decision["next_step"] = "read_platform_checks"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",

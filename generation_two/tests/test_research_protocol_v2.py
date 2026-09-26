@@ -19,6 +19,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_check_wave,
     build_gap_wave,
     build_family_wave,
+    build_statistical_decay,
     build_quality_wave,
     build_surprise_rank_probe,
     judge_decay_probe,
@@ -28,6 +29,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_gap_row,
     judge_new_thesis,
     judge_reversal_statistical,
+    judge_statistical_decay,
     judge_quality_row,
     judge_revision_score,
     judge_surprise_rank,
@@ -594,6 +596,47 @@ def test_gap_wave_attacks_the_reversal_consultant_gap():
         _metrics(expression=expressions[0], sharpe=1.2, fitness=0.5, returns=0.08, turnover=0.3, long_count=1000, short_count=900, drawdown=0.04),
         expressions[0],
     )["verdict"] == "wrong_expression"
+
+
+def test_statistical_decay_must_keep_the_sharpe_pass():
+    bundle = build_statistical_decay(seed=1)
+    row = bundle["wave1"][0]
+    assert row["expression"] == "rank(-ts_mean(returns, 5))"
+    assert row["settings"]["decay"] == 4
+    assert row["settings"]["neutralization"] == "STATISTICAL"
+    assert row["settings"]["region"] == "USA"
+    assert row["auto_submit_allowed"] is False
+    assert bundle["policy"]["max_batch_size"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert validate_queue_row(row) == []
+    lost = judge_statistical_decay(
+        _metrics(expression=row["expression"], settings={"neutralization": "STATISTICAL", "decay": 4}, sharpe=1.50, fitness=0.90, returns=0.08, turnover=0.40, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert lost["verdict"] == "decay_lost_sharpe_pass"
+    assert lost["escalate_decay_8"] is False
+    assert lost["submit_allowed"] is False
+    assert lost["next_step"] == "decay_line_closed"
+    quiet = judge_statistical_decay(
+        _metrics(expression=row["expression"], settings={"neutralization": "STATISTICAL", "decay": 4}, sharpe=1.80, fitness=0.70, returns=0.08, turnover=0.50, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert quiet["verdict"] == "decay_underpowered"
+    assert quiet["escalate_decay_8"] is False
+    assert quiet["submit_allowed"] is False
+    improved = judge_statistical_decay(
+        _metrics(expression=row["expression"], settings={"neutralization": "STATISTICAL", "decay": 4}, sharpe=1.80, fitness=0.80, returns=0.08, turnover=0.40, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert improved["verdict"] == "decay_improved"
+    assert improved["consultant_screen_pass"] is False
+    assert improved["submit_allowed"] is False
+    screened = judge_statistical_decay(
+        _metrics(expression=row["expression"], settings={"neutralization": "STATISTICAL", "decay": 4}, sharpe=1.80, fitness=1.05, returns=0.08, turnover=0.40, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert screened["verdict"] == "decay_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
+    assert judge_statistical_decay(
+        _metrics(expression=row["expression"], settings={"neutralization": "STATISTICAL", "decay": 8}, sharpe=1.80, fitness=1.05, returns=0.08, turnover=0.40)
+    )["verdict"] == "wrong_decay"
 
 
 def test_consultant_screen_does_not_submit():
