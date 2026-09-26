@@ -460,6 +460,136 @@ def build_family_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
     return {"card": card, "wave1": rows, "policy": policy}
 
 
+YIELD_Z60_PARENT = {
+    "alpha_id": "88jJnGQz",
+    "expression": "ts_zscore(earnings_yield_smartest_fy1, 60)",
+    "sharpe": 1.12,
+    "fitness": 0.51,
+    "returns": 0.0524,
+    "turnover": 0.2538,
+    "drawdown": 0.0909,
+    "return_drawdown": 0.5765,
+}
+RANK_WRAPPER_GATE = {
+    "min_sharpe": 1.02,
+    "min_fitness": 0.40,
+    "min_return_drawdown": 0.68,
+}
+REVERSAL_PARENT = {
+    "alpha_id": "P02zpNrW",
+    "expression": "rank(ts_mean(returns, 5))",
+    "sharpe": -1.32,
+    "fitness": -0.61,
+    "returns": -0.128,
+    "turnover": 0.5971,
+    "drawdown": 1.2979,
+}
+
+CHECK_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_012_0001",
+        "role": "yield_z60_rank_wrapper",
+        "expression": "rank(ts_zscore(earnings_yield_smartest_fy1, 60))",
+        "hypothesis": "Cross-sectional rank of the 60-day earnings-yield z-score improves return over drawdown without giving back the Sharpe.",
+    },
+    {
+        "queue_id": "hypothesis_batch_012_0002",
+        "role": "five_day_reversal",
+        "expression": "rank(-ts_mean(returns, 5))",
+        "hypothesis": "The measured five-day return is an inverse. Recent years are the negative leg, so the reversed sign is the reversal test.",
+    },
+    {
+        "queue_id": "hypothesis_batch_012_0003",
+        "role": "yield_z20",
+        "expression": "ts_zscore(earnings_yield_smartest_fy1, 20)",
+        "hypothesis": "A 20-day earnings-yield deviation responds to 2022-2023, where the 60-day window faded.",
+    },
+)
+
+
+def build_check_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Three probes aimed at the platform check gaps. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in CHECK_WAVE
+    ]
+    policy = _policy("usa_d1_check_gap_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_012",
+        "hypothesis_id": "usa_d1_check_gap_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "yield_parent": dict(YIELD_Z60_PARENT),
+        "reversal_parent": dict(REVERSAL_PARENT),
+        "rank_wrapper_gate": dict(RANK_WRAPPER_GATE),
+        "platform_gaps": {
+            "LOW_SHARPE": {"value": 1.12, "limit": 1.58, "result": "WARNING"},
+            "LOW_FITNESS": {"value": 0.51, "limit": 1.0, "result": "WARNING"},
+            "LOW_2Y_SHARPE": {"value": 0.42, "limit": 1.58, "result": "WARNING"},
+        },
+        "held_rule": "No decay, neutralization, or submission follows this wave.",
+        "settings": _settings(),
+        "auto_submit_allowed": False,
+        "probes": [
+            {"role": spec["role"], "expression": spec["expression"], "hypothesis": spec["hypothesis"]}
+            for spec in CHECK_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_yield_rank_wrapper(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Rank wrapper must keep most of the Sharpe and raise return over drawdown."""
+
+    expression = "rank(ts_zscore(earnings_yield_smartest_fy1, 60))"
+    decision = _judge_ranked_level(record, expression)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision["verdict"] != "score_candidate":
+        if decision["verdict"] in ("new_thesis_rejected", "score_fragile_stop"):
+            decision["next_step"] = "rank_wrapper_closed"
+        else:
+            decision["next_step"] = "simulation_incomplete"
+        return decision
+    drawdown = _float_or_none(record.get("drawdown"))
+    returns = _float_or_none(record.get("returns"))
+    sharpe = _float_or_none(record.get("sharpe"))
+    fitness = _float_or_none(record.get("fitness"))
+    ratio = None if drawdown is None or drawdown <= 0 or returns is None else returns / drawdown
+    improved = (
+        sharpe is not None
+        and fitness is not None
+        and ratio is not None
+        and sharpe + COMPARISON_EPSILON >= RANK_WRAPPER_GATE["min_sharpe"]
+        and fitness + COMPARISON_EPSILON >= RANK_WRAPPER_GATE["min_fitness"]
+        and ratio + COMPARISON_EPSILON >= RANK_WRAPPER_GATE["min_return_drawdown"]
+    )
+    decision["deltas"] = dict(decision.get("deltas") or {})
+    decision["deltas"]["return_drawdown"] = ratio
+    if not improved:
+        decision["verdict"] = "rank_wrapper_no_improvement"
+        decision["probe_pass"] = False
+        decision["next_step"] = "rank_wrapper_closed"
+        return decision
+    decision["verdict"] = "rank_wrapper_improved"
+    decision["probe_pass"] = True
+    decision["needs_user_confirmation"] = True
+    decision["next_step"] = "stop_for_platform_checks"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",

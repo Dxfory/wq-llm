@@ -16,6 +16,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_revision_score_probe,
     build_roa_probe,
     build_surprise_probe,
+    build_check_wave,
     build_family_wave,
     build_quality_wave,
     build_surprise_rank_probe,
@@ -27,6 +28,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_quality_row,
     judge_revision_score,
     judge_surprise_rank,
+    judge_yield_rank_wrapper,
 )
 from generation_two.tools.run_controlled_simulation_queue import map_simulation_settings, validate_queue_row
 
@@ -433,6 +435,90 @@ def test_family_wave_covers_one_expression_per_family():
     assert inverse["verdict"] == "inverse_candidate_needs_confirmation"
     assert inverse["submit_allowed"] is False
     assert judge_family_row(good, "rank(earnings_yield_smartest_fy1)")["verdict"] == "wrong_expression"
+
+
+def test_check_wave_targets_the_platform_gaps():
+    bundle = build_check_wave(seed=1)
+    rows = bundle["wave1"]
+    expressions = [row["expression"] for row in rows]
+    assert expressions == [
+        "rank(ts_zscore(earnings_yield_smartest_fy1, 60))",
+        "rank(-ts_mean(returns, 5))",
+        "ts_zscore(earnings_yield_smartest_fy1, 20)",
+    ]
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert bundle["policy"]["cooldown_seconds_between_runs"] == 5
+    assert bundle["card"]["auto_submit_allowed"] is False
+    assert bundle["card"]["held_rule"] == "No decay, neutralization, or submission follows this wave."
+    blocked_fragments = ("announcement", "event_", "timestamp", "ts_backfill", "group_", "trade_when")
+    for row in rows:
+        lowered = row["expression"].lower()
+        assert not any(fragment in lowered for fragment in blocked_fragments)
+        assert row["settings"]["decay"] == 0
+        assert row["settings"]["neutralization"] == "INDUSTRY"
+        assert row["settings"]["region"] == "USA"
+        assert row["settings"]["universe"] == "TOP3000"
+        assert row["settings"]["delay"] == 1
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    wrapper = expressions[0]
+    improved = judge_yield_rank_wrapper(
+        _metrics(
+            expression=wrapper,
+            sharpe=1.20,
+            fitness=0.55,
+            returns=0.06,
+            turnover=0.20,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert improved["verdict"] == "rank_wrapper_improved"
+    assert improved["probe_pass"] is True
+    assert improved["submit_allowed"] is False
+    assert improved["followup_allowed"] is False
+    assert improved["needs_user_confirmation"] is True
+    assert improved["next_step"] == "stop_for_platform_checks"
+    no_improvement = judge_yield_rank_wrapper(
+        _metrics(
+            expression=wrapper,
+            sharpe=1.00,
+            fitness=0.45,
+            returns=0.05,
+            turnover=0.20,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert no_improvement["verdict"] == "rank_wrapper_no_improvement"
+    assert no_improvement["probe_pass"] is False
+    assert no_improvement["submit_allowed"] is False
+    assert no_improvement["next_step"] == "rank_wrapper_closed"
+    fragile = judge_yield_rank_wrapper(
+        _metrics(
+            expression=wrapper,
+            sharpe=1.12,
+            fitness=0.51,
+            returns=0.0524,
+            turnover=0.2538,
+            long_count=1455,
+            short_count=1483,
+            drawdown=0.0909,
+        )
+    )
+    assert fragile["verdict"] == "score_fragile_stop"
+    assert fragile["submit_allowed"] is False
+    assert fragile["followup_allowed"] is False
+    assert fragile["next_step"] == "rank_wrapper_closed"
+    wrong = judge_yield_rank_wrapper(
+        _metrics(expression="rank(earnings_yield_smartest_fy1)", sharpe=1.20, fitness=0.55, returns=0.06, turnover=0.20, long_count=1000, short_count=900, drawdown=0.04)
+    )
+    assert wrong["verdict"] == "wrong_expression"
+    assert wrong["submit_allowed"] is False
 
 
 def test_consultant_screen_does_not_submit():
