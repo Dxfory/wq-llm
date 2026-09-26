@@ -11,6 +11,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     SURPRISE_RANK_EXPRESSION,
     build_carrier_wave,
     build_decay_probe,
+    build_gap_close_wave,
     build_neutralization_probe,
     build_revision_probe,
     build_earnings_yield_probe,
@@ -26,8 +27,11 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_value_wave,
     build_quality_wave,
     build_surprise_rank_probe,
+    judge_accruals,
     judge_decay_probe,
     judge_decay_stability,
+    judge_fast_factors_reversal,
+    judge_pe_carrier,
     judge_reversal_blend,
     judge_shareholder_yield,
     judge_ts_rank_reversal,
@@ -871,6 +875,128 @@ def test_carrier_wave_keeps_one_weight_and_one_new_family():
     assert wrong["verdict"] == "wrong_expression"
     assert wrong["next_step"] == "simulation_incomplete"
     assert wrong["submit_allowed"] is False
+
+
+def test_gap_close_wave_changes_one_variable_per_row():
+    bundle = build_gap_close_wave(seed=1)
+    rows = bundle["wave1"]
+    assert [row["expression"] for row in rows] == [
+        "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))",
+        "rank(-ts_mean(returns, 5))",
+        "rank(-accruals_percentage_earnings)",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["INDUSTRY", "FAST_FACTORS", "INDUSTRY"]
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    for row in rows:
+        assert row["settings"]["decay"] == 0
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    lost = judge_pe_carrier(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "INDUSTRY", "decay": 0},
+            sharpe=1.80,
+            fitness=0.90,
+            returns=0.08,
+            turnover=0.10,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert lost["verdict"] == "pe_carrier_lost_fitness"
+    assert lost["submit_allowed"] is False
+    assert lost["next_step"] == "pe_carrier_closed"
+    missed = judge_pe_carrier(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "INDUSTRY", "decay": 0},
+            sharpe=1.55,
+            fitness=1.10,
+            returns=0.08,
+            turnover=0.10,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert missed["verdict"] == "pe_carrier_missed_sharpe"
+    assert missed["submit_allowed"] is False
+    screened = judge_pe_carrier(
+        _metrics(
+            expression=rows[0]["expression"],
+            settings={"neutralization": "INDUSTRY", "decay": 0},
+            sharpe=1.70,
+            fitness=1.10,
+            returns=0.08,
+            turnover=0.10,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert screened["verdict"] == "pe_carrier_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
+    assert (
+        judge_pe_carrier(
+            _metrics(
+                expression="rank(-diff_current_vs_hist_pe_ratio)",
+                settings={"neutralization": "INDUSTRY", "decay": 0},
+                sharpe=1.70,
+                fitness=1.10,
+                returns=0.08,
+                turnover=0.10,
+            )
+        )["verdict"]
+        == "wrong_expression"
+    )
+    quiet = judge_fast_factors_reversal(
+        _metrics(
+            expression=rows[1]["expression"],
+            settings={"neutralization": "FAST_FACTORS", "decay": 0},
+            sharpe=1.50,
+            fitness=0.90,
+            returns=0.08,
+            turnover=0.40,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.04,
+        )
+    )
+    assert quiet["verdict"] == "fast_factors_lost_sharpe_pass"
+    assert quiet["submit_allowed"] is False
+    assert quiet["next_step"] == "fast_factors_line_closed"
+    assert (
+        judge_fast_factors_reversal(
+            _metrics(
+                expression=rows[1]["expression"],
+                settings={"neutralization": "INDUSTRY", "decay": 0},
+                sharpe=1.90,
+                fitness=1.05,
+                returns=0.08,
+                turnover=0.40,
+            )
+        )["verdict"]
+        == "wrong_neutralization"
+    )
+    closed = judge_accruals(
+        _metrics(
+            expression=rows[2]["expression"],
+            sharpe=0.30,
+            fitness=0.10,
+            returns=0.02,
+            turnover=0.05,
+            long_count=800,
+            short_count=700,
+            drawdown=0.20,
+        )
+    )
+    assert closed["verdict"] == "new_thesis_rejected"
+    assert closed["next_step"] == "accruals_closed"
+    assert closed["submit_allowed"] is False
 
 
 def test_consultant_screen_does_not_submit():

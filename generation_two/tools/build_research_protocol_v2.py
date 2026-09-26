@@ -1469,8 +1469,13 @@ def judge_shareholder_yield(record: Dict[str, Any]) -> Dict[str, Any]:
     return decision
 
 
-def _judge_against_reversal(record: Dict[str, Any], expression: str, label: str) -> Dict[str, Any]:
-    decision = _scoped_probe(record, expression=expression, neutralization="STATISTICAL", decay=0)
+def _judge_against_reversal(
+    record: Dict[str, Any],
+    expression: str,
+    label: str,
+    neutralization: str = "STATISTICAL",
+) -> Dict[str, Any]:
+    decision = _scoped_probe(record, expression=expression, neutralization=neutralization, decay=0)
     if decision is not None:
         return decision
     sharpe = float(record["sharpe"])
@@ -1505,6 +1510,143 @@ def _judge_against_reversal(record: Dict[str, Any], expression: str, label: str)
     decision["verdict"] = f"{label}_improved"
     decision["probe_pass"] = True
     decision["next_step"] = "read_platform_checks"
+    return decision
+
+
+PE_CARRIER_EXPRESSION = "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))"
+ACCRUALS_EXPRESSION = "rank(-accruals_percentage_earnings)"
+CLOSE_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_019_0001",
+        "role": "pe_carrier_blend",
+        "expression": PE_CARRIER_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "Own-history P/E already passes Fitness and two-year Sharpe. A 0.10 five-day reversal is the one overlay aimed at the 1.49 Sharpe.",
+    },
+    {
+        "queue_id": "hypothesis_batch_019_0002",
+        "role": "fast_factors_reversal",
+        "expression": STATISTICAL_REVERSAL["expression"],
+        "neutralization": "FAST_FACTORS",
+        "hypothesis": "FAST_FACTORS is the neutralization not yet run on the five-day reversal. It is the one settings change aimed at the remaining cluster gap.",
+    },
+    {
+        "queue_id": "hypothesis_batch_019_0003",
+        "role": "accruals_level",
+        "expression": ACCRUALS_EXPRESSION,
+        "neutralization": "INDUSTRY",
+        "hypothesis": "Earnings with a high accruals share are lower quality. The rank is the level, with no lookback.",
+    },
+)
+
+
+def build_gap_close_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One P/E-carrier blend, one FAST_FACTORS reversal, and one accruals rank. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in CLOSE_WAVE
+    ]
+    policy = _policy("usa_d1_gap_close_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_019",
+        "hypothesis_id": "usa_d1_gap_close_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "The blend weight stays 0.10. No second neutralization, decay, or submission follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in CLOSE_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_pe_carrier(record: Dict[str, Any]) -> Dict[str, Any]:
+    """The P/E carrier must keep Fitness above 1 and clear Sharpe 1.58. Submit stays off."""
+
+    decision = _scoped_probe(record, expression=PE_CARRIER_EXPRESSION, neutralization="INDUSTRY", decay=0)
+    if decision is not None:
+        return decision
+    sharpe = float(record["sharpe"])
+    fitness = float(record["fitness"])
+    deltas = {
+        "sharpe_delta": sharpe - PE_HISTORY["sharpe"],
+        "fitness_delta": fitness - PE_HISTORY["fitness"],
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+    }
+    consultant = _consultant(record)
+    decision = _decision("pe_carrier_closed", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant and sharpe > CONSULTANT_SCREEN["sharpe_gt"] and fitness > CONSULTANT_SCREEN["fitness_gt"]:
+        decision["verdict"] = "pe_carrier_consultant_screen"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if fitness <= CONSULTANT_SCREEN["fitness_gt"]:
+        decision["verdict"] = "pe_carrier_lost_fitness"
+        decision["next_step"] = "pe_carrier_closed"
+        return decision
+    if sharpe <= CONSULTANT_SCREEN["sharpe_gt"] or not _turnover_legal(record):
+        decision["verdict"] = "pe_carrier_missed_sharpe"
+        decision["next_step"] = "pe_carrier_closed"
+        return decision
+    decision["next_step"] = "pe_carrier_closed"
+    return decision
+
+
+def judge_fast_factors_reversal(record: Dict[str, Any]) -> Dict[str, Any]:
+    """FAST_FACTORS must keep the Sharpe pass and raise Fitness. Submit stays off."""
+
+    return _judge_against_reversal(
+        record,
+        STATISTICAL_REVERSAL["expression"],
+        "fast_factors",
+        neutralization="FAST_FACTORS",
+    )
+
+
+def judge_accruals(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the accruals rank. Submit stays off."""
+
+    decision = _judge_ranked_level(record, ACCRUALS_EXPRESSION)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop", "wrong_expression"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "accruals_closed" if verdict != "wrong_expression" else "simulation_incomplete"
+    else:
+        decision["next_step"] = "simulation_incomplete"
     return decision
 
 
