@@ -17,6 +17,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_roa_probe,
     build_surprise_probe,
     build_check_wave,
+    build_gap_wave,
     build_family_wave,
     build_quality_wave,
     build_surprise_rank_probe,
@@ -24,7 +25,9 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_decay_stability,
     judge_neutralization_probe,
     judge_family_row,
+    judge_gap_row,
     judge_new_thesis,
+    judge_reversal_statistical,
     judge_quality_row,
     judge_revision_score,
     judge_surprise_rank,
@@ -519,6 +522,78 @@ def test_check_wave_targets_the_platform_gaps():
     )
     assert wrong["verdict"] == "wrong_expression"
     assert wrong["submit_allowed"] is False
+
+
+def test_gap_wave_attacks_the_reversal_consultant_gap():
+    bundle = build_gap_wave(seed=1)
+    rows = bundle["wave1"]
+    expressions = [row["expression"] for row in rows]
+    assert expressions == [
+        "rank(-ts_mean(returns, 5))",
+        "rank(-ts_mean(returns, 20))",
+        "rank(-ts_mean(returns, 5)) + 0.10 * rank(ts_zscore(earnings_yield_smartest_fy1, 60))",
+    ]
+    assert [row["settings"]["neutralization"] for row in rows] == ["STATISTICAL", "INDUSTRY", "INDUSTRY"]
+    assert bundle["policy"]["max_batch_size"] == 3
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert bundle["card"]["auto_submit_allowed"] is False
+    blocked_fragments = ("announcement", "event_", "timestamp", "ts_backfill", "group_", "trade_when")
+    for row in rows:
+        lowered = row["expression"].lower()
+        assert not any(fragment in lowered for fragment in blocked_fragments)
+        assert row["settings"]["decay"] == 0
+        assert row["settings"]["region"] == "USA"
+        assert row["auto_submit_allowed"] is False
+        assert validate_queue_row(row) == []
+    harmful = judge_reversal_statistical(
+        _metrics(expression=expressions[0], settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.20, fitness=0.40, returns=0.08, turnover=0.40, long_count=1000, short_count=900, drawdown=0.05)
+    )
+    assert harmful["verdict"] == "neutralization_harmful_stop"
+    assert harmful["submit_allowed"] is False
+    assert harmful["followup_allowed"] is False
+    assert harmful["next_step"] == "neutralization_line_closed"
+    quiet = judge_reversal_statistical(
+        _metrics(expression=expressions[0], settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.35, fitness=0.70, returns=0.10, turnover=0.40, long_count=1000, short_count=900, drawdown=0.05)
+    )
+    assert quiet["verdict"] == "neutralization_no_improvement"
+    assert quiet["submit_allowed"] is False
+    improved = judge_reversal_statistical(
+        _metrics(expression=expressions[0], settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.50, fitness=0.61, returns=0.10, turnover=0.40, long_count=1000, short_count=900, drawdown=0.05)
+    )
+    assert improved["verdict"] == "neutralization_improved"
+    assert improved["consultant_screen_pass"] is False
+    assert improved["submit_allowed"] is False
+    assert improved["next_step"] == "read_platform_checks"
+    screened = judge_reversal_statistical(
+        _metrics(expression=expressions[0], settings={"neutralization": "STATISTICAL", "decay": 0}, sharpe=1.70, fitness=1.10, returns=0.10, turnover=0.40, long_count=1000, short_count=900, drawdown=0.05)
+    )
+    assert screened["verdict"] == "consultant_screen_pass"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
+    assert screened["next_step"] == "stop_for_platform_checks"
+    assert judge_reversal_statistical(
+        _metrics(expression=expressions[0], settings={"neutralization": "INDUSTRY", "decay": 0}, sharpe=1.70, fitness=1.10, returns=0.10, turnover=0.40)
+    )["verdict"] == "wrong_neutralization"
+    assert judge_reversal_statistical(_metrics(expression=expressions[1], sharpe=1.70, fitness=1.10, returns=0.10, turnover=0.40))["verdict"] == "wrong_expression"
+    local = judge_gap_row(
+        _metrics(expression=expressions[1], sharpe=1.20, fitness=0.55, returns=0.08, turnover=0.25, long_count=1000, short_count=900, drawdown=0.05),
+        expressions[1],
+    )
+    assert local["verdict"] == "score_candidate"
+    assert local["consultant_screen_pass"] is False
+    assert local["submit_allowed"] is False
+    assert local["next_step"] == "local_candidate_not_consultant"
+    missed = judge_gap_row(
+        _metrics(expression=expressions[2], sharpe=0.40, fitness=0.10, returns=0.02, turnover=0.30, long_count=1000, short_count=900, drawdown=0.08),
+        expressions[2],
+    )
+    assert missed["verdict"] == "new_thesis_rejected"
+    assert missed["next_step"] == "gap_row_closed"
+    assert judge_gap_row(
+        _metrics(expression=expressions[0], sharpe=1.2, fitness=0.5, returns=0.08, turnover=0.3, long_count=1000, short_count=900, drawdown=0.04),
+        expressions[0],
+    )["verdict"] == "wrong_expression"
 
 
 def test_consultant_screen_does_not_submit():

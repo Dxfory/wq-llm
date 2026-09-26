@@ -590,6 +590,186 @@ def judge_yield_rank_wrapper(record: Dict[str, Any]) -> Dict[str, Any]:
     return decision
 
 
+REVERSAL_MEASURED = {
+    "alpha_id": "GrbzGzm3",
+    "expression": "rank(-ts_mean(returns, 5))",
+    "sharpe": 1.32,
+    "fitness": 0.61,
+    "returns": 0.128,
+    "turnover": 0.5971,
+    "drawdown": 0.1115,
+    "return_drawdown": 1.148,
+    "low_2y_sharpe": 1.86,
+    "risk_neutralized_sharpe": 3.86,
+}
+GAP_WAVE = (
+    {
+        "queue_id": "hypothesis_batch_013_0001",
+        "role": "reversal_statistical_neutralization",
+        "expression": "rank(-ts_mean(returns, 5))",
+        "neutralization": "STATISTICAL",
+        "hypothesis": "The five-day reversal checks at Sharpe 1.32 while its risk-neutralized Sharpe is 3.86. Statistical neutralization is the one settings change aimed at that gap.",
+    },
+    {
+        "queue_id": "hypothesis_batch_013_0002",
+        "role": "twenty_day_reversal",
+        "expression": "rank(-ts_mean(returns, 20))",
+        "neutralization": "INDUSTRY",
+        "hypothesis": "A 20-day reversal keeps the recent-year sign and lowers the turnover that holds Fitness at 0.61.",
+    },
+    {
+        "queue_id": "hypothesis_batch_013_0003",
+        "role": "reversal_yield_blend",
+        "expression": "rank(-ts_mean(returns, 5)) + 0.10 * rank(ts_zscore(earnings_yield_smartest_fy1, 60))",
+        "neutralization": "INDUSTRY",
+        "hypothesis": "The reversal is strong in 2022-2023 and the 60-day earnings-yield z-score is strong in 2016-2017 and 2019-2021. A 0.10 yield rank is the one conservative overlay.",
+    },
+)
+
+
+def build_gap_wave(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """Three probes aimed at the five-day reversal's remaining consultant gaps."""
+
+    created_at = _generated_at(seed)
+    rows = [
+        _row(
+            queue_id=spec["queue_id"],
+            expression=spec["expression"],
+            created_at=created_at,
+            settings=_settings(neutralization=spec["neutralization"]),
+            role=spec["role"],
+            reason=spec["hypothesis"],
+        )
+        for spec in GAP_WAVE
+    ]
+    policy = _policy("usa_d1_reversal_gap_v1")
+    policy["max_batch_size"] = len(rows)
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_013",
+        "hypothesis_id": "usa_d1_reversal_gap_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "reversal_parent": dict(REVERSAL_MEASURED),
+        "held_rule": "One neutralization, one horizon, and one 0.10 blend. No second weight, decay, or submission follows.",
+        "settings_default": _settings(),
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": spec["role"],
+                "expression": spec["expression"],
+                "neutralization": spec["neutralization"],
+                "hypothesis": spec["hypothesis"],
+            }
+            for spec in GAP_WAVE
+        ],
+    }
+    return {"card": card, "wave1": rows, "policy": policy}
+
+
+def judge_reversal_statistical(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Statistical neutralization must beat the measured five-day reversal. Submit stays off."""
+
+    expression = REVERSAL_MEASURED["expression"]
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        decision = _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if str(record.get("expression") or "") != expression:
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    neutralization = _settings_value(record, "neutralization")
+    if neutralization is not None and str(neutralization).upper() != "STATISTICAL":
+        decision = _decision("wrong_neutralization", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    if _int_or_none(_settings_value(record, "decay")) not in (None, 0):
+        decision = _decision("wrong_decay", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    sharpe = _float_or_none(record.get("sharpe"))
+    fitness = _float_or_none(record.get("fitness"))
+    returns = _float_or_none(record.get("returns"))
+    if sharpe is None or fitness is None or returns is None:
+        decision = _decision("metrics_unreadable", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    deltas = {
+        "sharpe_delta": sharpe - REVERSAL_MEASURED["sharpe"],
+        "fitness_delta": fitness - REVERSAL_MEASURED["fitness"],
+        "probe_sharpe": sharpe,
+        "probe_fitness": fitness,
+        "probe_returns": returns,
+    }
+    consultant = _consultant(record)
+    decision = _decision("neutralization_no_improvement", deltas, False, consultant)
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if consultant:
+        decision["verdict"] = "consultant_screen_pass"
+        decision["probe_pass"] = True
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if deltas["sharpe_delta"] < DECAY_HARM["max_sharpe_delta_before_stop"] - COMPARISON_EPSILON:
+        decision["verdict"] = "neutralization_harmful_stop"
+        decision["next_step"] = "neutralization_line_closed"
+        return decision
+    improved = (
+        deltas["sharpe_delta"] + COMPARISON_EPSILON >= NEUTRALIZATION_HELPFUL["min_sharpe_delta"]
+        and deltas["fitness_delta"] + COMPARISON_EPSILON >= NEUTRALIZATION_HELPFUL["min_fitness_delta"]
+        and returns > 0
+        and sharpe > 0
+    )
+    if improved:
+        decision["verdict"] = "neutralization_improved"
+        decision["probe_pass"] = True
+        decision["next_step"] = "read_platform_checks"
+        return decision
+    decision["next_step"] = "neutralization_line_closed"
+    return decision
+
+
+def gap_wave_expressions() -> Dict[str, str]:
+    return {spec["role"]: spec["expression"] for spec in GAP_WAVE if spec["role"] != "reversal_statistical_neutralization"}
+
+
+def judge_gap_row(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
+    """Judge the horizon row or the single 0.10 blend. Submit stays off."""
+
+    if expression not in set(gap_wave_expressions().values()):
+        decision = _decision("wrong_expression", {}, False, False)
+        decision["followup_allowed"] = False
+        decision["next_step"] = "simulation_incomplete"
+        return decision
+    decision = _judge_ranked_level(record, expression)
+    verdict = str(decision.get("verdict") or "")
+    decision["followup_allowed"] = False
+    decision["submit_allowed"] = False
+    if decision.get("consultant_screen_pass"):
+        decision["needs_user_confirmation"] = True
+        decision["next_step"] = "stop_for_platform_checks"
+        return decision
+    if verdict == "score_candidate":
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "local_candidate_not_consultant"
+    elif verdict == "inverse_candidate_needs_confirmation":
+        decision["next_step"] = "stop_for_confirmation"
+    elif verdict in ("new_thesis_rejected", "score_fragile_stop"):
+        decision["needs_user_confirmation"] = False
+        decision["next_step"] = "gap_row_closed"
+    else:
+        decision["next_step"] = "simulation_incomplete"
+    return decision
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
