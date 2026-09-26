@@ -1,0 +1,133 @@
+{
+  "card": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "batch_id": "hypothesis_batch_001",
+    "catalog_count": 12,
+    "created_at": "1970-01-01T00:00:00+00:00",
+    "economic_thesis": "Quarterly analyst estimate level and surprise persist over a medium horizon after subindustry neutralization. Longer lookbacks are used because short windows on these fields produced turnover too high for fitness.",
+    "fields": [
+      "anl10_cpsfq1_smart_ests_v1_2357",
+      "anl10_cpsfq1_smart_ests_v0_2372",
+      "anl10_cpsfq1_pred_surps_v2_2364"
+    ],
+    "held_count": 2,
+    "held_rows": [
+      {
+        "auto_simulate_allowed": false,
+        "auto_submit_allowed": false,
+        "expression": "rank(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 66))",
+        "field": "anl10_cpsfq1_pred_surps_v2_2364",
+        "hypothesis_id": "analyst_quarterly_medium_horizon_v1",
+        "lookback": 66,
+        "manual_review_required_before_submit": true,
+        "operator": "ts_rank",
+        "queue_id": "hypothesis_batch_001_0011",
+        "queued_at": "1970-01-01T00:00:00+00:00",
+        "reason": "Frozen analyst-quarterly hypothesis. Submit Alpha remains disabled.",
+        "role": "probe",
+        "safe_queue_id": "hypothesis_batch_001_0011",
+        "settings": {
+          "decay": 6,
+          "delay": 1,
+          "instrument_type": "Equity",
+          "language": "Fast Expression",
+          "neutralization": "SUBINDUSTRY",
+          "pasteurization": "On",
+          "region": "USA",
+          "truncation": 0.08,
+          "universe": "TOP3000"
+        },
+        "source_alpha_id": "analyst_quarterly_medium_horizon_v1",
+        "status": "held_until_wave_1_passes",
+        "submitted_alpha": false,
+        "wave": 2
+      },
+      {
+        "auto_simulate_allowed": false,
+        "auto_submit_allowed": false,
+        "expression": "rank(ts_rank(anl10_cpsfq1_pred_surps_v2_2364, 126))",
+        "field": "anl10_cpsfq1_pred_surps_v2_2364",
+        "hypothesis_id": "analyst_quarterly_medium_horizon_v1",
+        "lookback": 126,
+        "manual_review_required_before_submit": true,
+        "operator": "ts_rank",
+        "queue_id": "hypothesis_batch_001_0012",
+        "queued_at": "1970-01-01T00:00:00+00:00",
+        "reason": "Frozen analyst-quarterly hypothesis. Submit Alpha remains disabled.",
+        "role": "probe",
+        "safe_queue_id": "hypothesis_batch_001_0012",
+        "settings": {
+          "decay": 6,
+          "delay": 1,
+          "instrument_type": "Equity",
+          "language": "Fast Expression",
+          "neutralization": "SUBINDUSTRY",
+          "pasteurization": "On",
+          "region": "USA",
+          "truncation": 0.08,
+          "universe": "TOP3000"
+        },
+        "source_alpha_id": "analyst_quarterly_medium_horizon_v1",
+        "status": "held_until_wave_1_passes",
+        "submitted_alpha": false,
+        "wave": 2
+      }
+    ],
+    "hypothesis_id": "analyst_quarterly_medium_horizon_v1",
+    "lookbacks": [
+      66,
+      126
+    ],
+    "operators": [
+      "rank",
+      "ts_rank",
+      "ts_zscore"
+    ],
+    "promotion_bar": {
+      "fitness_min": 1.0,
+      "sharpe_min": 1.25,
+      "submit_allowed": false,
+      "turnover_max": 0.4,
+      "turnover_min": 0.05
+    },
+    "runner_limits": {
+      "max_batch_size": 10,
+      "max_concurrent_simulations": 2,
+      "reason": "Existing controlled runner refuses batches above 10 and concurrency above 2."
+    },
+    "seed": 1,
+    "settings": {
+      "decay": 6,
+      "delay": 1,
+      "instrument_type": "Equity",
+      "language": "Fast Expression",
+      "neutralization": "SUBINDUSTRY",
+      "pasteurization": "On",
+      "region": "USA",
+      "truncation": 0.08,
+      "universe": "TOP3000"
+    },
+    "smoke_expression": "rank(ts_zscore(anl10_cpsfq1_smart_ests_v1_2357, 66))",
+    "stop_rules": [
+      "Stop wave 1 if the smoke row reports an invalid or inaccessible field.",
+      "Stop wave 1 after 3 simulation errors or a rate limit.",
+      "Do not release held rows unless every wave-1 row finished and at least one passed the promotion bar.",
+      "A rate limit or any simulation failure keeps wave 2 held, even if another row passed.",
+      "Do not submit any row from this batch."
+    ],
+    "wave1_count": 10
+  },
+  "policy": {
+    "auto_simulate_allowed": false,
+    "auto_submit_allowed": false,
+    "hypothesis_id": "analyst_quarterly_medium_horizon_v1",
+    "manual_review_required_before_submit": true,
+    "max_batch_size": 10,
+    "max_concurrent_simulations": 2,
+    "policy_status": "controlled_simulation",
+    "stop_on_error_count": 3,
+    "stop_on_invalid_field": true,
+    "stop_on_rate_limit": true
+  }
+}
