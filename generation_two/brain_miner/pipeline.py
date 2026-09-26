@@ -214,6 +214,12 @@ class Pipeline:
         checks = row.get("submit_checks") or []
         prod = next((c for c in checks if c.get("name") == "PROD_CORRELATION"), None)
         if prod is None or prod.get("value") is None:
+            for f in row.get("fields") or []:
+                attempts_key = self._field_key("corr_probe_attempts", row, f)
+                attempts = int(self.store.kv_get(attempts_key) or 0) + 1
+                self.store.kv_set(attempts_key, attempts)
+                if attempts < 3:
+                    self.store.kv_set(self._field_key("corr_probe", row, f), None)
             return 0
         limit = float(prod.get("limit") or 0.7)
         skipped = 0
@@ -222,6 +228,13 @@ class Pipeline:
             if prod.get("result") == "FAIL" or float(prod["value"]) > limit:
                 self.store.kv_set(self._field_key("crowded", row, f), True)
                 skipped += self.store.skip_pending_with_field(f, f"crowded: PROD_CORRELATION {prod['value']}")
+        return skipped
+
+    def reapply_correlations(self) -> int:
+        """Apply stored PROD_CORRELATION results (e.g. checks recorded before pruning existed)."""
+        skipped = 0
+        for row in self.store.query("SELECT * FROM experiments WHERE checked_at IS NOT NULL AND prod_corr IS NOT NULL"):
+            skipped += self.apply_correlation(row)
         return skipped
 
     def reward(self, row: Mapping[str, Any]) -> float:

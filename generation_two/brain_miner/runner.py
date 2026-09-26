@@ -326,6 +326,9 @@ class MiningRunner:
         rescored = self.store.rescore()
         if rescored:
             logger.info("rescored pass flags for %d experiments", rescored)
+        pruned = self.pipeline.reapply_correlations()
+        if pruned:
+            logger.info("skipped %d pending candidates of crowded fields", pruned)
         self._resume_running()
         if self.researcher is not None:
             for dataset_id in self.store.kv_get("seeded_datasets", []) or []:

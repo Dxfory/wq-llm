@@ -383,3 +383,24 @@ def test_runner_auto_seeds_when_probe_queue_is_low_even_with_other_pending(setup
     runner.run(max_simulations=10, auto_seed=True)
     runner.shutdown(wait=True)
     assert "ds1" in (store.kv_get("seeded_datasets") or [])
+
+
+def test_pending_prod_correlation_allows_limited_reprobes(setup):
+    _, store, pipeline = setup
+    gid = store.add_candidate(
+        "group_rank(rank(winsorize(ts_backfill(fld_alpha, 120), std=4)), industry)",
+        pipeline.base_settings(),
+        expr_hash="h-pending",
+        stage=2,
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="group",
+    )
+    row = _done(store, pipeline, gid, sharpe=1.4, fitness=0.6)
+    for attempt in range(3):
+        assert pipeline.wants_corr_probe(row) == (attempt < 3)
+        pipeline.mark_corr_probe(row)
+        checked = store.record_submit_check(gid, [{"name": "PROD_CORRELATION", "result": "PENDING"}])
+        assert pipeline.apply_correlation(checked) == 0
+    assert not pipeline.wants_corr_probe(row)
+    assert not pipeline.is_crowded(row)

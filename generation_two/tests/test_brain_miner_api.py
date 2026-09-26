@@ -172,3 +172,12 @@ def test_sim_settings_payload_defaults():
     assert payload["settings"]["instrumentType"] == "EQUITY"
     assert payload["settings"]["decay"] == 4
     assert "bogus" not in payload["settings"]
+
+
+def test_check_alpha_repolls_pending_correlations():
+    pending = {"is": {"checks": [{"name": "PROD_CORRELATION", "result": "PENDING"}, {"name": "LOW_SHARPE", "result": "PASS"}]}}
+    done = {"is": {"checks": [{"name": "PROD_CORRELATION", "result": "PASS", "value": 0.41}, {"name": "LOW_SHARPE", "result": "PASS"}]}}
+    client, _, sleeps = make_client({("GET", "/alphas/A1/check"): [FakeResponse(200, pending), FakeResponse(200, done)]})
+    checks = client.check_alpha("A1", pending_wait=7.0)
+    assert checks[0]["value"] == 0.41
+    assert sleeps == [7.0]

@@ -231,9 +231,21 @@ class BrainClient:
     def get_alpha(self, alpha_id: str) -> dict[str, Any]:
         return self.get_json(f"/alphas/{alpha_id}")
 
-    def check_alpha(self, alpha_id: str, *, timeout: float = 900.0) -> list[dict[str, Any]]:
-        data = self.poll(f"/alphas/{alpha_id}/check", timeout=timeout)
-        return list(((data.get("is") or {}).get("checks")) or [])
+    def check_alpha(
+        self, alpha_id: str, *, timeout: float = 900.0, pending_retries: int = 6, pending_wait: float = 10.0
+    ) -> list[dict[str, Any]]:
+        """Submission check; correlation checks can come back PENDING without Retry-After, so re-poll."""
+        checks: list[dict[str, Any]] = []
+        for attempt in range(pending_retries + 1):
+            data = self.poll(f"/alphas/{alpha_id}/check", timeout=timeout)
+            checks = list(((data.get("is") or {}).get("checks")) or [])
+            pending = any(
+                c.get("name") in ("SELF_CORRELATION", "PROD_CORRELATION") and c.get("result") == "PENDING" for c in checks
+            )
+            if not pending or attempt == pending_retries:
+                return checks
+            self._sleep(pending_wait)
+        return checks
 
     def yearly_stats(self, alpha_id: str, *, timeout: float = 300.0) -> list[dict[str, Any]]:
         data = self.poll(f"/alphas/{alpha_id}/recordsets/yearly-stats", timeout=timeout)
