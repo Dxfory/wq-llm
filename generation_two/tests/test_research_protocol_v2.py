@@ -13,6 +13,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     build_cluster_break_wave,
     build_cluster_neutral_wave,
     build_decay_probe,
+    build_subindustry_blend,
     build_gap_close_wave,
     build_neutralization_probe,
     build_revision_probe,
@@ -33,6 +34,7 @@ from generation_two.tools.build_research_protocol_v2 import (
     judge_asset_turnover,
     judge_decay_probe,
     judge_pe_blend_statistical,
+    judge_pe_blend_subindustry,
     judge_goodwill,
     judge_pe_goodwill,
     judge_pe_rerate,
@@ -1172,6 +1174,50 @@ def test_cluster_neutral_wave_changes_one_setting():
     assert missed["verdict"] == "new_thesis_rejected"
     assert missed["next_step"] == "asset_turnover_closed"
     assert missed["submit_allowed"] is False
+
+
+def test_subindustry_blend_is_the_last_neutralization():
+    bundle = build_subindustry_blend(seed=1)
+    row = bundle["wave1"][0]
+    assert row["expression"] == "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))"
+    assert row["settings"]["neutralization"] == "SUBINDUSTRY"
+    assert row["settings"]["decay"] == 0
+    assert row["auto_submit_allowed"] is False
+    assert bundle["policy"]["max_batch_size"] == 1
+    assert bundle["policy"]["max_concurrent_simulations"] == 1
+    assert bundle["policy"]["auto_submit_allowed"] is False
+    assert validate_queue_row(row) == []
+    lost = judge_pe_blend_subindustry(
+        _metrics(
+            expression=row["expression"],
+            settings={"neutralization": "SUBINDUSTRY", "decay": 0},
+            sharpe=1.50,
+            fitness=1.20,
+            returns=0.08,
+            turnover=0.12,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.05,
+        )
+    )
+    assert lost["verdict"] == "pe_blend_subindustry_closed"
+    assert lost["submit_allowed"] is False
+    screened = judge_pe_blend_subindustry(
+        _metrics(
+            expression=row["expression"],
+            settings={"neutralization": "SUBINDUSTRY", "decay": 0},
+            sharpe=1.70,
+            fitness=1.20,
+            returns=0.08,
+            turnover=0.12,
+            long_count=1000,
+            short_count=900,
+            drawdown=0.05,
+        )
+    )
+    assert screened["verdict"] == "pe_blend_subindustry_consultant_screen"
+    assert screened["submit_allowed"] is False
+    assert screened["needs_user_confirmation"] is True
 
 
 def test_consultant_screen_does_not_submit():

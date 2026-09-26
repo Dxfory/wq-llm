@@ -1,0 +1,176 @@
+{
+  "batch_id": "hypothesis_batch_021",
+  "rows": [
+    {
+      "alpha_id": "P02zmzlW",
+      "consultant_screen_pass": true,
+      "error_message": "",
+      "expression": "rank(-diff_current_vs_hist_pe_ratio) + 0.10 * rank(-ts_mean(returns, 5))",
+      "followup_allowed": false,
+      "judge_next_step": "stop_for_platform_checks",
+      "metrics": {
+        "drawdown": 0.046,
+        "fitness": 1.18,
+        "long_count": 1572,
+        "return_drawdown": 1.1457,
+        "returns": 0.0527,
+        "sharpe": 1.87,
+        "short_count": 1553,
+        "turnover": 0.1324
+      },
+      "needs_user_confirmation": true,
+      "next_step": "pe_blend_statistical_closed",
+      "note": "LOW_SHARPE PASS 1.87, LOW_FITNESS PASS 1.18, IS_LADDER_SHARPE PASS 2.31. LOW_SUB_UNIVERSE_SHARPE FAIL 0.60 versus 0.81. CLUSTER_TEST WARNING 0.76 versus 1.58. Both are worse than the industry parent. Not submitted.",
+      "platform_stage": "IS",
+      "platform_status": "UNSUBMITTED",
+      "probe_pass": true,
+      "role": "pe_blend_statistical",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "STATISTICAL",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "pe_blend_statistical_consultant_screen",
+      "visible_checks": [
+        {
+          "limit": 1.58,
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "value": 1.87
+        },
+        {
+          "limit": 1.0,
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "value": 1.18
+        },
+        {
+          "limit": 0.01,
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "value": 0.1324
+        },
+        {
+          "limit": 0.7,
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "value": 0.1324
+        },
+        {
+          "limit": null,
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "value": null
+        },
+        {
+          "limit": 0.81,
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "value": 0.6
+        },
+        {
+          "limit": 2.02,
+          "name": "IS_LADDER_SHARPE",
+          "result": "PASS",
+          "value": 2.31
+        },
+        {
+          "limit": 1.58,
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "value": 0.76
+        }
+      ],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": [
+        {
+          "sharpe": 4.44,
+          "year": "2014"
+        },
+        {
+          "sharpe": 1.72,
+          "year": "2015"
+        },
+        {
+          "sharpe": 1.89,
+          "year": "2016"
+        },
+        {
+          "sharpe": 0.8,
+          "year": "2017"
+        },
+        {
+          "sharpe": 0.21,
+          "year": "2018"
+        },
+        {
+          "sharpe": 1.04,
+          "year": "2019"
+        },
+        {
+          "sharpe": 1.9,
+          "year": "2020"
+        },
+        {
+          "sharpe": 3.05,
+          "year": "2021"
+        },
+        {
+          "sharpe": 1.86,
+          "year": "2022"
+        },
+        {
+          "sharpe": 1.96,
+          "year": "2023"
+        }
+      ]
+    },
+    {
+      "alpha_id": "npdq5j7d",
+      "consultant_screen_pass": false,
+      "error_message": "",
+      "expression": "rank(mdl31_ass_tvr_last_qtr)",
+      "followup_allowed": false,
+      "metrics": {
+        "drawdown": 0.1522,
+        "fitness": 0.63,
+        "long_count": 1398,
+        "return_drawdown": 0.4106,
+        "returns": 0.0625,
+        "sharpe": 0.89,
+        "short_count": 1501,
+        "turnover": 0.0173
+      },
+      "needs_user_confirmation": false,
+      "next_step": "asset_turnover_closed",
+      "note": "Sharpe 0.89 and return/drawdown 0.41. Page checks were not fetched. Closed.",
+      "platform_stage": null,
+      "platform_status": null,
+      "probe_pass": false,
+      "role": "asset_turnover_level",
+      "settings": {
+        "decay": 0,
+        "delay": 1,
+        "neutralization": "INDUSTRY",
+        "pasteurization": "ON",
+        "region": "USA",
+        "truncation": 0.08,
+        "universe": "TOP3000"
+      },
+      "simulation_status": "simulation_succeeded",
+      "submit_allowed": false,
+      "verdict": "score_fragile_stop",
+      "visible_checks": [],
+      "webpage_visible_consultant_pass": false,
+      "yearly_sharpe": []
+    }
+  ],
+  "submit_allowed": false,
+  "webpage_visible_consultant_passes": 0
+}

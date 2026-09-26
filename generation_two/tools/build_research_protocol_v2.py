@@ -1873,6 +1873,47 @@ def judge_asset_turnover(record: Dict[str, Any]) -> Dict[str, Any]:
     return decision
 
 
+def build_subindustry_blend(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    """One SUBINDUSTRY change on the blend that fails only the cluster test. Submit stays off."""
+
+    created_at = _generated_at(seed)
+    row = _row(
+        queue_id="hypothesis_batch_022_0001",
+        expression=PE_CARRIER_EXPRESSION,
+        created_at=created_at,
+        settings=_settings(neutralization="SUBINDUSTRY"),
+        role="pe_blend_subindustry",
+        reason="SUBINDUSTRY is the last confirmed neutralization. It must keep Sharpe and Fitness while the page is read for cluster.",
+    )
+    policy = _policy("usa_d1_subindustry_blend_v1")
+    policy["max_batch_size"] = 1
+    policy["max_concurrent_simulations"] = 1
+    policy["cooldown_seconds_between_runs"] = 5
+    card = {
+        "batch_id": "hypothesis_batch_022",
+        "hypothesis_id": "usa_d1_subindustry_blend_v1",
+        "created_at": created_at,
+        "seed": seed,
+        "held_rule": "This is the last neutralization of the blend. No MARKET, SECTOR, decay, or second weight follows.",
+        "auto_submit_allowed": False,
+        "probes": [
+            {
+                "role": "pe_blend_subindustry",
+                "expression": PE_CARRIER_EXPRESSION,
+                "neutralization": "SUBINDUSTRY",
+                "hypothesis": "Finer grouping may lift cluster 1.05 without the subuniverse damage from statistical neutralization.",
+            }
+        ],
+    }
+    return {"card": card, "wave1": [row], "policy": policy}
+
+
+def judge_pe_blend_subindustry(record: Dict[str, Any]) -> Dict[str, Any]:
+    """SUBINDUSTRY must keep Sharpe and Fitness. Submit stays off."""
+
+    return _judge_pe_screen(record, PE_CARRIER_EXPRESSION, "pe_blend_subindustry", neutralization="SUBINDUSTRY")
+
+
 def build_roa_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
     row = _row(
         queue_id="hypothesis_batch_008_0001",
