@@ -25,6 +25,7 @@ logger = logging.getLogger(__name__)
 
 URGENT = 100.0
 MAX_REFINE_DEPTH = 2
+COMBO_MAX_OPERATORS = 32
 
 
 def effective(row: Mapping[str, Any]) -> tuple[int, float, float]:
@@ -84,10 +85,15 @@ class Pipeline:
         dataset_id: str | None,
         parent_id: int | None = None,
         limit: int | None = None,
+        max_operators: int | None = None,
     ) -> int:
         items = []
         with self._lock:
             validator = self.validator
+            if max_operators is not None:
+                validator = ExpressionValidator(
+                    self.field_types, max_lookback=self.config.max_lookback, max_operators=max_operators
+                )
         for cand in candidates:
             result = validator.validate(cand.expr)
             if not result.ok:
@@ -203,6 +209,8 @@ class Pipeline:
         return all(self.followup_count(f) < cap for f in row.get("fields") or [])
 
     def is_crowded(self, row: Mapping[str, Any]) -> bool:
+        if row.get("origin") == "combo" or int(row.get("stage") or 1) >= 4:
+            return False
         return any(self.store.kv_get(self._field_key("crowded", row, f)) for f in row.get("fields") or [])
 
     def wants_corr_probe(self, row: Mapping[str, Any]) -> bool:
@@ -220,6 +228,8 @@ class Pipeline:
 
     def apply_correlation(self, row: Mapping[str, Any]) -> int:
         """Record SELF/PROD_CORRELATION per field; fields over either limit stop spending budget."""
+        if row.get("origin") == "combo" or int(row.get("stage") or 1) >= 4:
+            return 0
         checks = {c.get("name"): c for c in row.get("submit_checks") or []}
         fields = list(row.get("fields") or [])
         over = []
@@ -293,7 +303,7 @@ class Pipeline:
         signed = negate(expr) if sign < 0 else expr
         parent = int(row["id"])
         cap = self.config.max_children_per_parent
-        budget_left = self.field_budget_left(row)
+        budget_left = stage >= 4 or self.field_budget_left(row)
         added = 0
 
         if sign < 0 and sharpe >= t.group_stage_sharpe:
@@ -326,13 +336,20 @@ class Pipeline:
             )
 
         depth = int((row.get("meta") or {}).get("refine_depth") or 0)
-        if stage <= 3 and depth < MAX_REFINE_DEPTH and sharpe >= t.refine_stage_sharpe and not row.get("is_pass"):
+        if stage <= 4 and depth < MAX_REFINE_DEPTH and sharpe >= t.refine_stage_sharpe and not row.get("is_pass"):
             fails = [f for f in (row.get("fail_names") or "").split(",") if f]
             refined = [
-                replace(c, meta={**dict(c.meta), "refine_depth": depth + 1})
+                replace(c, stage=max(c.stage, stage), origin="combo" if stage >= 4 else c.origin, meta={**dict(c.meta), "refine_depth": depth + 1})
                 for c in refine_candidates(signed, fails, turnover=turnover, settings=settings, fields=fields, priority=URGENT + sharpe)
             ]
-            added += self.enqueue(refined, base_settings=settings, dataset_id=dataset_id, parent_id=parent, limit=cap)
+            added += self.enqueue(
+                refined,
+                base_settings=settings,
+                dataset_id=dataset_id,
+                parent_id=parent,
+                limit=cap,
+                max_operators=COMBO_MAX_OPERATORS if stage >= 4 else None,
+            )
         return added
 
     def replay(self, *, since_id: int = 0) -> int:
@@ -343,12 +360,12 @@ class Pipeline:
         return added
 
     def enqueue_combos(self, *, min_sharpe: float | None = None, top_k: int = 12, max_new: int = 30) -> int:
-        """Pair strong signals from different fields: rank(A) + w * rank(B)."""
+        """Pair strong signals from different datasets, crowded ones included: rank(A) + w * rank(B)."""
         min_sharpe = self.config.thresholds.combo_min_sharpe if min_sharpe is None else min_sharpe
         rows = self.store.query(
-            "SELECT * FROM experiments WHERE status = 'done' AND stage IN (1, 2) AND ABS(sharpe) >= ? "
+            "SELECT * FROM experiments WHERE status = 'done' AND stage IN (1, 2, 3) AND ABS(sharpe) >= ? "
             "ORDER BY ABS(sharpe) DESC LIMIT ?",
-            (min_sharpe, top_k * 4),
+            (min_sharpe, top_k * 8),
         )
         strong: list[tuple[str, dict[str, Any]]] = []
         seen_fields: set[str] = set()
@@ -368,11 +385,13 @@ class Pipeline:
             for secondary, srow in strong[i + 1 :]:
                 if prow.get("region") != srow.get("region") or prow.get("dataset_id") == srow.get("dataset_id"):
                     continue
+                strength = min(effective(prow)[1], effective(srow)[1])
                 added += self.enqueue(
-                    combo_candidates(primary, secondary, fields=tuple(prow.get("fields") or []) + tuple(srow.get("fields") or []), priority=60.0),
+                    combo_candidates(primary, secondary, fields=tuple(prow.get("fields") or []) + tuple(srow.get("fields") or []), priority=URGENT + strength),
                     base_settings=prow.get("settings") or self.base_settings(),
                     dataset_id=prow.get("dataset_id"),
                     parent_id=int(prow["id"]),
+                    max_operators=COMBO_MAX_OPERATORS,
                 )
                 if added >= max_new:
                     return added

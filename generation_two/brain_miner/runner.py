@@ -51,7 +51,7 @@ class MiningRunner:
         clock: Callable[[], float] = time.time,
         sleep: Callable[[float], None] = time.sleep,
         tag_submittable: bool = False,
-        combo_every: int = 200,
+        combo_every: int = 100,
         researcher: Any | None = None,
     ):
         self.client = client
@@ -332,6 +332,9 @@ class MiningRunner:
         pruned = self.pipeline.reapply_correlations()
         if pruned:
             logger.info("skipped %d pending candidates of crowded fields", pruned)
+        combos = self.pipeline.enqueue_combos()
+        if combos:
+            logger.info("enqueued %d combination candidates", combos)
         self._resume_running()
         if self.researcher is not None:
             for dataset_id in self.store.kv_get("seeded_datasets", []) or []:

@@ -211,7 +211,15 @@ def refine_candidates(
     return unique
 
 
-def combo_candidates(primary: str, secondary: str, *, fields: Sequence[str] = (), priority: float = 0.0) -> list[Candidate]:
+def combo_candidates(
+    primary: str,
+    secondary: str,
+    *,
+    fields: Sequence[str] = (),
+    priority: float = 0.0,
+    weights: Sequence[str] = ("0.5", "1"),
+) -> list[Candidate]:
+    """Balanced blends: two crowded but different signals decorrelate from any single production alpha."""
     return [
         Candidate(
             expr=f"rank({primary}) + {w} * rank({secondary})",
@@ -221,5 +229,5 @@ def combo_candidates(primary: str, secondary: str, *, fields: Sequence[str] = ()
             priority=priority,
             fields=tuple(fields),
         )
-        for w in ("0.1", "0.2", "0.35")
+        for w in weights
     ]

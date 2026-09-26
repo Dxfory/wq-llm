@@ -453,3 +453,29 @@ def test_high_self_correlation_also_marks_field_crowded(setup):
     )
     assert pipeline.apply_correlation(checked) > 0
     assert pipeline.is_crowded(checked)
+
+
+def test_combos_blend_long_signals_and_ignore_field_crowding(setup):
+    config, store, _ = setup
+    fields = FIELDS + [{"id": "fld_gamma", "type": "MATRIX", "dataset": "ds2", "coverage": 0.9}]
+    pipeline = Pipeline(store, config, catalog=FakeCatalog(fields))
+    size = 'densify(bucket(group_rank(cap, sector), range="0,1,0.1"))'
+    exprs = {
+        "fld_alpha": f"group_rank(group_rank(ts_rank(winsorize(ts_backfill(fld_alpha, 120), std=4), 120), {size}), industry)",
+        "fld_gamma": f"group_zscore(ts_zscore(winsorize(ts_backfill(fld_gamma, 120), std=4), 252), {size})",
+    }
+    for i, (fld, expr) in enumerate(exprs.items()):
+        eid = store.add_candidate(expr, pipeline.base_settings(), expr_hash=f"h-combo-{i}", stage=3, family="refine:x",
+                                  dataset_id="ds1" if fld == "fld_alpha" else "ds2", fields=[fld], origin="refine")
+        _done(store, pipeline, eid, sharpe=2.1 - 0.3 * i, fitness=1.4)
+    store.kv_set("crowded:USA:fld_alpha", True)
+    added = pipeline.enqueue_combos()
+    combos = [r for r in store.fetch_pending(50) if r["origin"] == "combo"]
+    assert added == len(combos) == 2
+    assert all(r["stage"] == 4 and r["priority"] >= URGENT for r in combos)
+    assert all(pipeline.validator.validate(r["expr"]).operator_count > config.max_operators for r in combos)
+    row = _done(store, pipeline, combos[0]["id"], sharpe=2.4, fitness=1.6)
+    assert not pipeline.is_crowded(row)
+    checked = store.record_submit_check(row["id"], [{"name": "PROD_CORRELATION", "result": "FAIL", "limit": 0.7, "value": 0.75}])
+    assert pipeline.apply_correlation(checked) == 0
+    assert not store.kv_get("crowded:USA:fld_gamma")
