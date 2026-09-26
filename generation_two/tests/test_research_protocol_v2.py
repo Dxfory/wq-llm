@@ -6,15 +6,18 @@ import sys
 from generation_two.tools.build_research_protocol_v2 import (
     LEVEL_EXPRESSION,
     REVISION_EXPRESSION,
+    REVISION_SCORE_EXPRESSION,
     SURPRISE_EXPRESSION,
     build_decay_probe,
     build_neutralization_probe,
     build_revision_probe,
+    build_revision_score_probe,
     build_surprise_probe,
     judge_decay_probe,
     judge_decay_stability,
     judge_neutralization_probe,
     judge_new_thesis,
+    judge_revision_score,
 )
 from generation_two.tools.run_controlled_simulation_queue import map_simulation_settings, validate_queue_row
 
@@ -123,6 +126,48 @@ def test_new_theses_use_absolute_gates_and_reject_imbalance():
     low_sharpe["sharpe"] = 0.69
     assert judge_new_thesis(low_sharpe, REVISION_EXPRESSION)["verdict"] == "new_thesis_rejected"
     assert judge_new_thesis(good, SURPRISE_EXPRESSION)["verdict"] == "wrong_expression"
+
+
+def test_revision_score_keeps_submit_off_and_flags_a_strong_inverse():
+    row = build_revision_score_probe(seed=1)["wave1"][0]
+    assert row["expression"] == REVISION_SCORE_EXPRESSION
+    assert row["settings"]["decay"] == 0
+    assert row["settings"]["neutralization"] == "INDUSTRY"
+    good = _metrics(
+        expression=REVISION_SCORE_EXPRESSION,
+        sharpe=0.70,
+        fitness=0.25,
+        returns=0.033,
+        turnover=0.20,
+        long_count=600,
+        short_count=500,
+        drawdown=0.02,
+    )
+    passed = judge_revision_score(good)
+    assert passed["verdict"] == "score_candidate"
+    assert passed["submit_allowed"] is False
+    assert passed["needs_user_confirmation"] is False
+    fragile = dict(good)
+    fragile["drawdown"] = 0.05
+    assert judge_revision_score(fragile)["verdict"] == "score_fragile_stop"
+    inverse = _metrics(
+        expression=REVISION_SCORE_EXPRESSION,
+        sharpe=-1.0,
+        fitness=-0.4,
+        returns=-0.04,
+        turnover=0.20,
+        long_count=500,
+        short_count=400,
+        drawdown=0.08,
+    )
+    flagged = judge_revision_score(inverse)
+    assert flagged["verdict"] == "inverse_candidate_needs_confirmation"
+    assert flagged["needs_user_confirmation"] is True
+    assert flagged["submit_allowed"] is False
+    mild_negative = dict(inverse)
+    mild_negative["sharpe"] = -0.8
+    assert judge_revision_score(mild_negative)["verdict"] == "new_thesis_rejected"
+    assert judge_revision_score(mild_negative)["needs_user_confirmation"] is False
 
 
 def test_consultant_screen_does_not_submit():

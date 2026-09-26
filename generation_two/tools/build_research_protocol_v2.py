@@ -20,6 +20,9 @@ SURPRISE_FIELD = "anl10_cpsfq1_pred_surps_v2_2364"
 LEVEL_EXPRESSION = f"ts_zscore({FIELD}, 20)"
 REVISION_EXPRESSION = f"ts_delta({FIELD}, 20)"
 SURPRISE_EXPRESSION = f"ts_zscore({SURPRISE_FIELD}, 20)"
+REVISION_SCORE_FIELD = "secondary_earnings_revision_component_medium_term_2"
+REVISION_SCORE_EXPRESSION = f"rank({REVISION_SCORE_FIELD})"
+RETURN_DRAWDOWN_MIN = 1.1
 
 BASELINE_METRICS = {
     "alpha_id": "xA3Gg3xq",
@@ -199,6 +202,50 @@ def judge_neutralization_probe(record: Dict[str, Any]) -> Dict[str, Any]:
     return _decision("neutralization_improved" if passed else "neutralization_no_improvement", deltas, passed, _consultant(record))
 
 
+def build_revision_score_probe(*, seed: Optional[int] = None) -> Dict[str, Any]:
+    row = _row(
+        queue_id="hypothesis_batch_006_0001",
+        expression=REVISION_SCORE_EXPRESSION,
+        created_at=_generated_at(seed),
+        settings=_settings(),
+        role="revision_score_rank",
+        reason="Single test of the medium-term secondary-earnings revision score. No extra operator or lookback.",
+    )
+    return {"wave1": [row], "policy": _policy("secondary_earnings_revision_score_v1")}
+
+
+def judge_revision_score(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Judge the model revision score. A large negative Sharpe stops for confirmation."""
+
+    if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
+        return _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
+    if str(record.get("expression") or "") != REVISION_SCORE_EXPRESSION:
+        return _decision("wrong_expression", {}, False, False)
+    sharpe = _float_or_none(record.get("sharpe"))
+    if sharpe is not None and sharpe <= -1.0 and _balanced(record) and _turnover_legal(record):
+        decision = _decision("inverse_candidate_needs_confirmation", {"probe_sharpe": sharpe}, False, False)
+        decision["needs_user_confirmation"] = True
+        return decision
+    base = judge_new_thesis(record, REVISION_SCORE_EXPRESSION)
+    if not base["probe_pass"]:
+        base["needs_user_confirmation"] = False
+        return base
+    drawdown = _float_or_none(record.get("drawdown"))
+    returns = _float_or_none(record.get("returns"))
+    if drawdown is None or drawdown <= 0 or returns is None:
+        return _decision("metrics_unreadable", base["deltas"], False, base["consultant_screen_pass"])
+    ratio = returns / drawdown
+    base["deltas"] = dict(base["deltas"])
+    base["deltas"]["return_drawdown"] = ratio
+    if ratio + COMPARISON_EPSILON < RETURN_DRAWDOWN_MIN:
+        rejected = _decision("score_fragile_stop", base["deltas"], False, base["consultant_screen_pass"])
+        rejected["needs_user_confirmation"] = False
+        return rejected
+    base["verdict"] = "score_candidate"
+    base["needs_user_confirmation"] = bool(base["consultant_screen_pass"])
+    return base
+
+
 def judge_new_thesis(record: Dict[str, Any], expression: str) -> Dict[str, Any]:
     if not isinstance(record, dict) or str(record.get("simulation_status") or "") != "simulation_succeeded":
         return _decision("not_simulated" if not isinstance(record, dict) else "simulation_incomplete", {}, False, False)
@@ -340,6 +387,21 @@ def _consultant(record: Dict[str, Any]) -> bool:
         and fitness > CONSULTANT_SCREEN["fitness_gt"]
         and CONSULTANT_SCREEN["turnover_gt"] < turnover < CONSULTANT_SCREEN["turnover_lt"]
     )
+
+
+def _balanced(record: Dict[str, Any]) -> bool:
+    long_count = _float_or_none(record.get("long_count"))
+    short_count = _float_or_none(record.get("short_count"))
+    if long_count is None or short_count is None or long_count <= 0 or short_count <= 0:
+        return False
+    return min(long_count, short_count) / max(long_count, short_count) + COMPARISON_EPSILON >= NEW_THESIS_GATE["min_side_ratio"]
+
+
+def _turnover_legal(record: Dict[str, Any]) -> bool:
+    turnover = _float_or_none(record.get("turnover"))
+    if turnover is None:
+        return False
+    return NEW_THESIS_GATE["turnover_gt"] < turnover < NEW_THESIS_GATE["turnover_lt"]
 
 
 def _missing_core(record: Dict[str, Any]) -> bool:
