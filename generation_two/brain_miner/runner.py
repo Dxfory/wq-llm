@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -70,6 +70,8 @@ class MiningRunner:
         self._llm_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="llm") if self.researcher else None
         self._active: dict[Future, list[int]] = {}
         self._check_future: Future | None = None
+        self._corr_queue: deque[dict[str, Any]] = deque()
+        self._corr_lock = threading.Lock()
         self._backoff_until = 0.0
         self._slots = config.max_concurrent
         self._last_report = 0.0
@@ -191,6 +193,10 @@ class MiningRunner:
         except Exception:
             logger.exception("follow-up generation failed for experiment %d", exp_id)
             added = 0
+        if self.pipeline.wants_corr_probe(updated):
+            self.pipeline.mark_corr_probe(updated)
+            with self._corr_lock:
+                self._corr_queue.append(updated)
         if self.researcher is not None and self._llm_executor is not None:
             try:
                 if self.researcher.wants_repair(updated):
@@ -235,6 +241,9 @@ class MiningRunner:
             return
         updated = self.store.record_submit_check(int(row["id"]), checks)
         self.stats.submit_checked += 1
+        skipped = self.pipeline.apply_correlation(updated)
+        if skipped:
+            logger.info("fields %s are crowded (prod_corr=%s); skipped %d pending candidates", updated.get("fields"), updated.get("prod_corr"), skipped)
         if updated.get("submittable"):
             self.stats.submittable.append(alpha_id)
             logger.warning(
@@ -263,6 +272,12 @@ class MiningRunner:
         if self._check_future is not None:
             return
         rows = self.store.needs_submit_check(1)
+        if not rows:
+            with self._corr_lock:
+                while self._corr_queue and not rows:
+                    candidate = self._corr_queue.popleft()
+                    if not self.pipeline.is_crowded(candidate):
+                        rows = [candidate]
         if rows:
             self._check_future = self._executor.submit(self._run_submit_check, rows[0])
 
@@ -297,6 +312,9 @@ class MiningRunner:
     ) -> RunStats:
         started = self.clock()
         deadline = started + max_hours * 3600.0 if max_hours else None
+        rescored = self.store.rescore()
+        if rescored:
+            logger.info("rescored pass flags for %d experiments", rescored)
         self._resume_running()
         if self.researcher is not None:
             for dataset_id in self.store.kv_get("seeded_datasets", []) or []:
@@ -325,7 +343,7 @@ class MiningRunner:
                             self._research_dataset(seeded)
                             continue
                     if idle_exit and not self._active and not counts.get("pending", 0) and self._check_future is None:
-                        if not self.store.needs_submit_check(1):
+                        if not self.store.needs_submit_check(1) and not self._corr_queue:
                             logger.info("nothing left to simulate")
                             break
                 self._maybe_submit_check()

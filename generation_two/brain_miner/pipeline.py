@@ -153,6 +153,40 @@ class Pipeline:
                 return ds.dataset_id
         return None
 
+    def _field_key(self, kind: str, row: Mapping[str, Any], field_id: str) -> str:
+        return f"{kind}:{row.get('region')}:{field_id}"
+
+    def is_crowded(self, row: Mapping[str, Any]) -> bool:
+        return any(self.store.kv_get(self._field_key("crowded", row, f)) for f in row.get("fields") or [])
+
+    def wants_corr_probe(self, row: Mapping[str, Any]) -> bool:
+        """First strong stage>=2 variant of a field gets an early PROD_CORRELATION probe."""
+        fields = list(row.get("fields") or [])
+        if row.get("status") != "done" or row.get("is_pass") or not fields or int(row.get("stage") or 1) < 2:
+            return False
+        if effective(row)[1] < self.config.thresholds.refine_stage_sharpe:
+            return False
+        return not self.store.kv_get(self._field_key("corr_probe", row, fields[0]))
+
+    def mark_corr_probe(self, row: Mapping[str, Any]) -> None:
+        for f in row.get("fields") or []:
+            self.store.kv_set(self._field_key("corr_probe", row, f), int(row["id"]))
+
+    def apply_correlation(self, row: Mapping[str, Any]) -> int:
+        """Record PROD_CORRELATION per field; crowded fields stop spending budget."""
+        checks = row.get("submit_checks") or []
+        prod = next((c for c in checks if c.get("name") == "PROD_CORRELATION"), None)
+        if prod is None or prod.get("value") is None:
+            return 0
+        limit = float(prod.get("limit") or 0.7)
+        skipped = 0
+        for f in row.get("fields") or []:
+            self.store.kv_set(self._field_key("prod_corr", row, f), float(prod["value"]))
+            if prod.get("result") == "FAIL" or float(prod["value"]) > limit:
+                self.store.kv_set(self._field_key("crowded", row, f), True)
+                skipped += self.store.skip_pending_with_field(f, f"crowded: PROD_CORRELATION {prod['value']}")
+        return skipped
+
     def reward(self, row: Mapping[str, Any]) -> float:
         if row.get("status") != "done":
             return 0.0
@@ -169,7 +203,7 @@ class Pipeline:
         return 0.0
 
     def on_result(self, row: Mapping[str, Any]) -> int:
-        if row.get("status") != "done" or row.get("sharpe") is None:
+        if row.get("status") != "done" or row.get("sharpe") is None or self.is_crowded(row):
             return 0
         t = self.config.thresholds
         sign, sharpe, fitness = effective(row)

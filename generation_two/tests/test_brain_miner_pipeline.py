@@ -229,3 +229,42 @@ def test_replay_is_idempotent_and_honours_new_thresholds(setup):
     first = pipeline.replay()
     assert first > 0
     assert pipeline.replay() == 0
+
+
+def test_prod_correlation_probe_marks_field_crowded_and_skips_pending(setup):
+    _, store, pipeline = setup
+    pipeline.seed_dataset("ds1")
+    gid = store.add_candidate(
+        "group_rank(rank(winsorize(ts_backfill(fld_alpha, 120), std=4)), subindustry)",
+        pipeline.base_settings(),
+        expr_hash="h-corr",
+        stage=2,
+        family="group:group_rank:subindustry",
+        dataset_id="ds1",
+        fields=["fld_alpha"],
+        origin="group",
+    )
+    row = _done(store, pipeline, gid, sharpe=1.4, fitness=0.6)
+    assert pipeline.wants_corr_probe(row)
+    pipeline.mark_corr_probe(row)
+    assert not pipeline.wants_corr_probe(row)
+    checked = store.record_submit_check(gid, [{"name": "PROD_CORRELATION", "result": "FAIL", "limit": 0.7, "value": 0.82}])
+    pending_alpha = [r for r in store.fetch_pending(100) if "fld_alpha" in r["fields"]]
+    assert pending_alpha
+    skipped = pipeline.apply_correlation(checked)
+    assert skipped == len(pending_alpha)
+    assert not [r for r in store.fetch_pending(100) if "fld_alpha" in r["fields"]]
+    assert [r for r in store.fetch_pending(100) if "fld_beta" in r["fields"]]
+    assert pipeline.is_crowded(row)
+    assert pipeline.on_result(row) == 0
+
+
+def test_rank_parents_get_magnitude_preserving_group_variants():
+    base = "winsorize(ts_backfill(fld_alpha, 120), std=4)"
+    cands = group_candidates(f"-rank({base})")
+    raw = [c for c in cands if "_raw:" in c.family]
+    assert raw and all(c.expr.split("(", 1)[1].startswith(f"-{base}") for c in raw)
+    assert not [c for c in group_candidates(f"ts_rank({base}, 66)") if "_raw:" in c.family]
+    tails = refine_candidates(f"group_rank(-rank({base}), subindustry)", ["LOW_FITNESS"], turnover=0.13, settings={"decay": 6})
+    assert any(c.family == "refine:tail_weight2" for c in tails)
+    assert not any(c.family.startswith("refine:decay") for c in tails)

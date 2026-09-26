@@ -546,3 +546,22 @@ def test_context_manager_reopen(tmp_path):
         assert reopened.counts_by_status()["pending"] == 1
     finally:
         reopened.close()
+
+
+def test_below_limit_metric_warnings_block_and_rescore_updates_rows(tmp_path):
+    store = ExperimentStore(tmp_path / "rescore.db")
+    exp_id = store.add_candidate("rank(close)", {"region": "USA"}, expr_hash="warn")
+    checks = [
+        {"name": "LOW_SHARPE", "result": "WARNING", "limit": 1.58, "value": 1.05},
+        {"name": "CLUSTER_TEST", "result": "WARNING", "limit": 1.58, "value": 0.6},
+        {"name": "MATCHES_THEMES", "result": "WARNING"},
+    ]
+    row = store.record_result(exp_id, alpha_id="A1", is_stats={"sharpe": 1.05}, checks=checks)
+    assert row["is_pass"] == 0
+    assert row["fail_names"] == "LOW_SHARPE"
+    store._require().execute("UPDATE experiments SET is_pass = 1, fail_names = '' WHERE id = ?", (exp_id,))
+    store._require().commit()
+    assert store.rescore() == 1
+    assert store.get(exp_id)["is_pass"] == 0
+    assert store.rescore() == 0
+    store.close()

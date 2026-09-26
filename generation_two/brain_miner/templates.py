@@ -100,6 +100,21 @@ def expansion_candidates(
     return out
 
 
+def _unwrap_rank(expr: str) -> str | None:
+    """Return the magnitude-preserving inner signal of rank(B) / -rank(B), or None."""
+    for prefix, sign in (("rank(", ""), ("-rank(", "-")):
+        if expr.startswith(prefix) and expr.endswith(")"):
+            inner = expr[len(prefix) : -1]
+            depth = 0
+            for ch in inner:
+                depth += {"(": 1, ")": -1}.get(ch, 0)
+                if depth < 0:
+                    return None
+            if depth == 0:
+                return f"{sign}{inner}" if sign else inner
+    return None
+
+
 def group_candidates(expr: str, *, fields: Sequence[str] = (), priority: float = 0.0) -> list[Candidate]:
     out = []
     for op in GROUP_OPS:
@@ -114,6 +129,20 @@ def group_candidates(expr: str, *, fields: Sequence[str] = (), priority: float =
                     fields=tuple(fields),
                 )
             )
+    inner = _unwrap_rank(expr)
+    if inner is not None:
+        for op in ("group_zscore", "group_neutralize"):
+            for group_name, group_expr in GROUPS:
+                out.append(
+                    Candidate(
+                        expr=f"{op}({inner}, {group_expr})",
+                        stage=2,
+                        origin="group",
+                        family=f"group:{op}_raw:{group_name}",
+                        priority=priority,
+                        fields=tuple(fields),
+                    )
+                )
     return out
 
 
@@ -145,7 +174,11 @@ def refine_candidates(
             )
         )
 
-    high_turnover = (turnover or 0.0) > 0.3 or bool(fails & {"HIGH_TURNOVER", "LOW_FITNESS"})
+    returns_limited = "LOW_FITNESS" in fails and (turnover or 0.0) <= 0.2
+    if returns_limited:
+        add(f"signed_power(rank({expr}) - 0.5, 2)", "refine:tail_weight2")
+        add(f"signed_power(rank({expr}) - 0.5, 3)", "refine:tail_weight3")
+    high_turnover = (turnover or 0.0) > 0.3 or ("LOW_FITNESS" in fails and not returns_limited) or "HIGH_TURNOVER" in fails
     if high_turnover:
         for new_decay in sorted({decay + 4, decay + 8, 15} - {decay}):
             add(expr, f"refine:decay{new_decay}", decay=new_decay)

@@ -72,11 +72,22 @@ def _decode_row(row: sqlite3.Row) -> dict[str, Any]:
     return decoded
 
 
+_METRIC_CHECKS = frozenset({"IS_LADDER_SHARPE"})
+
+
+def _is_metric_check(name: str) -> bool:
+    return name.startswith("LOW_") or name.startswith("HIGH_") or name in _METRIC_CHECKS
+
+
 def _is_blocking(check: dict) -> bool:
+    # Simulation results report below-limit metric checks as WARNING; /check reports them as FAIL.
     result = check.get("result")
+    name = str(check.get("name") or "")
     if result == "FAIL":
         return True
-    if result == "ERROR" and check.get("name") not in NON_BLOCKING_CHECKS:
+    if result == "ERROR" and name not in NON_BLOCKING_CHECKS:
+        return True
+    if result == "WARNING" and _is_metric_check(name):
         return True
     return False
 
@@ -649,6 +660,46 @@ class ExperimentStore:
                 """
             ).fetchall()
             return [_decode_row(row) for row in rows]
+
+    def skip_pending_with_field(self, field_id: str, reason: str) -> int:
+        pattern = f'%"{field_id}"%'
+
+        def run() -> int:
+            cur = self._require().execute(
+                "UPDATE experiments SET status = 'skipped', error = ?, finished_at = ? "
+                "WHERE status = 'pending' AND fields_json LIKE ?",
+                (reason, _utc_now(), pattern),
+            )
+            return int(cur.rowcount or 0)
+
+        return self._transaction(run)
+
+    def rescore(self) -> int:
+        """Recompute pass/submittable flags from stored checks after rule changes."""
+
+        def run() -> int:
+            conn = self._require()
+            rows = conn.execute(
+                "SELECT id, checks_json, submit_checks_json, fail_names, is_pass, submittable FROM experiments WHERE status = 'done'"
+            ).fetchall()
+            changed = 0
+            for row in rows:
+                checks = _loads_json(row["checks_json"], list)
+                names = ",".join(_blocking_names(checks))
+                is_pass = 1 if checks and not _has_blocking(checks) else 0
+                submittable = row["submittable"]
+                if row["submit_checks_json"]:
+                    submit_checks = _loads_json(row["submit_checks_json"], list)
+                    submittable = 0 if _has_blocking(submit_checks) or _correlation_pending(submit_checks) else 1
+                if (names, is_pass, submittable) != ((row["fail_names"] or ""), row["is_pass"], row["submittable"]):
+                    conn.execute(
+                        "UPDATE experiments SET fail_names = ?, is_pass = ?, submittable = ? WHERE id = ?",
+                        (names, is_pass, submittable, row["id"]),
+                    )
+                    changed += 1
+            return changed
+
+        return self._transaction(run)
 
     def counts_by_status(self) -> dict[str, int]:
         with self._lock:
