@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .store import ExperimentStore
+from .stress import submission_picks
 
 _TOP_FIELDS = (
     "id",
@@ -175,6 +176,7 @@ def build_report(
         "is_pass": {"count": pass_count, "rate": _rate(pass_count, done_count)},
         "submit_checked": submit_checked,
         "submittable": submittable,
+        "submission_picks": submission_picks(store.submittable_rows()),
         "top": top,
         "by_dataset": _accumulate(
             done,
@@ -233,9 +235,35 @@ def render_markdown(report: dict) -> str:
         f"- submit_checked: {report['submit_checked']}",
         f"- submittable: {report['submittable']}",
         "",
-        "## Top",
+        "## Submit one",
+        "",
+        "One alpha per signal family. Decay and blend-weight copies stay in `also`.",
         "",
     ]
+    picks = report.get("submission_picks") or []
+    if picks:
+        lines.extend(
+            _table(
+                ["alpha_id", "score", "sharpe", "fitness", "turnover", "prod_corr", "family_size", "also", "reasons"],
+                [
+                    [
+                        row.get("alpha_id"),
+                        row.get("score"),
+                        row.get("sharpe"),
+                        row.get("fitness"),
+                        row.get("turnover"),
+                        row.get("prod_corr"),
+                        row.get("family_size"),
+                        ", ".join(row.get("also") or []),
+                        "; ".join(row.get("reasons") or []),
+                    ]
+                    for row in picks
+                ],
+            )
+        )
+    else:
+        lines.append("none yet")
+    lines.extend(["", "## Top", ""])
     lines.extend(
         _table(
             list(_TOP_FIELDS),

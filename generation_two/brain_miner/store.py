@@ -593,6 +593,56 @@ class ExperimentStore:
 
         self._transaction(run)
 
+    def merge_meta(self, exp_id: int, patch: dict) -> dict | None:
+        def run() -> dict | None:
+            current = self._get_unlocked(exp_id)
+            if current is None:
+                return None
+            meta = dict(current.get("meta") or {})
+            meta.update(patch)
+            self._require().execute(
+                "UPDATE experiments SET meta_json = ? WHERE id = ?",
+                (_dump(meta), exp_id),
+            )
+            return self._get_unlocked(exp_id)
+
+        return self._transaction(run)
+
+    def skip_submission_family(self, row: dict, reason: str = "submission family already covered") -> int:
+        """Skip pending copies that only change decay, truncation, or blend weight."""
+        from .stress import submission_family
+
+        family = submission_family(row)
+        fields = [item for item in (row.get("fields") or []) if isinstance(item, str) and item]
+        if fields:
+            pending = self.query(
+                "SELECT * FROM experiments WHERE status = 'pending' AND fields_json LIKE ?",
+                (f'%"{fields[0]}"%',),
+            )
+        else:
+            pending = self.query(
+                "SELECT * FROM experiments WHERE status = 'pending' AND expr = ?",
+                (str(row.get("expr") or ""),),
+            )
+        ids = [
+            int(item["id"])
+            for item in pending
+            if item.get("id") != row.get("id") and submission_family(item) == family
+        ]
+        if not ids:
+            return 0
+        slots = ",".join("?" * len(ids))
+
+        def run() -> int:
+            cur = self._require().execute(
+                f"UPDATE experiments SET status = 'skipped', error = ?, finished_at = ? "
+                f"WHERE status = 'pending' AND id IN ({slots})",
+                (reason, _utc_now(), *ids),
+            )
+            return int(cur.rowcount or 0)
+
+        return self._transaction(run)
+
     def mark_skipped(self, exp_id: int, reason: str) -> None:
         def run() -> None:
             self._require().execute(

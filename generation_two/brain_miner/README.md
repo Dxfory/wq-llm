@@ -39,6 +39,8 @@ python generation_two/scripts/brain_miner.py start
 python generation_two/scripts/brain_miner.py report --all    # 每个通道的通过率、候选榜、可提交列表
 ```
 
+`Submit one` 每个信号族只推荐一条。排序看子宇宙余量、生产相关余量、换手，以及最弱年份（有分年数据时）。只改 decay、截断或组合权重的待跑副本会被跳过，不再占用模拟额度。
+
 日志在 `generation_two/brain_miner/data/logs/miner.log`；LLM 调用记录在 `data/llm/calls/`；研究纪要在 `data/llm/memo_<通道>.md`。日志出现 `SUBMITTABLE` 表示有可提交的 alpha，确认后运行 `submit <alpha_id> --confirm`。引擎不会自动提交。
 
 想调整通道、预算或并发，把 `generation_two/brain_miner/miner.example.json` 复制成同目录下的 `miner.local.json` 再修改（这个文件不进仓库）。Grok 相关参数用环境变量调整：`WQ_GROK_EFFORT`（默认 `xhigh`）、`WQ_GROK_MAX_PARALLEL`（默认 6 个代理并行）、`WQ_GROK_MODEL`（默认用 CLI 的默认模型）、`WQ_GROK_SANDBOX`（默认 `strict`，没有沙箱支持时自动降级）。

@@ -20,6 +20,7 @@ from .pipeline import Pipeline
 from .report import build_report, render_markdown
 from .scheduler import ThompsonScheduler, arm_key
 from .store import ExperimentStore
+from .stress import yearly_summary
 
 logger = logging.getLogger(__name__)
 
@@ -348,6 +349,10 @@ class MiningRunner:
             self._maybe_rescue(updated)
         if updated.get("submittable"):
             self.stats.submittable.append(alpha_id)
+            self._record_yearly_stress(updated)
+            twins = self.store.skip_submission_family(updated)
+            if twins:
+                logger.info("skipped %d pending copies of submittable %s", twins, alpha_id)
             logger.warning(
                 "SUBMITTABLE alpha %s S=%.2f F=%.2f self_corr=%s prod_corr=%s | %s",
                 alpha_id,
@@ -369,6 +374,35 @@ class MiningRunner:
                 updated.get("self_corr"),
                 updated.get("prod_corr"),
             )
+
+    def _record_yearly_stress(self, row: dict[str, Any]) -> None:
+        alpha_id = row.get("alpha_id")
+        if not alpha_id:
+            return
+        try:
+            yearly = self.client.yearly_stats(str(alpha_id))
+        except BrainError as exc:
+            logger.info("yearly stats unavailable for %s: %s", alpha_id, exc)
+            return
+        summary = yearly_summary(yearly)
+        if not summary:
+            return
+        compact = [
+            {
+                "year": item.get("year"),
+                "sharpe": item.get("sharpe"),
+                "returns": item.get("returns"),
+                "drawdown": item.get("drawdown"),
+                "turnover": item.get("turnover"),
+                "fitness": item.get("fitness"),
+            }
+            for item in yearly
+            if isinstance(item, dict)
+        ]
+        try:
+            self.store.merge_meta(int(row["id"]), {"yearly": compact, "stress": summary})
+        except Exception:
+            logger.exception("could not store yearly stress for %s", alpha_id)
 
     def _maybe_submit_check(self) -> None:
         if self._check_future is not None:
