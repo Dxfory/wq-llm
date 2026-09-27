@@ -108,6 +108,21 @@ Rules for the engine:
 - Engine changes must keep `generation_two/tests/test_brain_miner_*.py` passing. These tests use fake HTTP sessions only.
 - The legacy rules below (Phase A/B/C gates, operator blacklist, sidecar-only roadmap) still apply to legacy generation paths: Step4/Step5/Step6, template lab and alpha_factory. They do not apply to `generation_two/brain_miner/`.
 
+How to run it, on any machine, after `grok login --device-auth`:
+
+```bash
+python generation_two/scripts/brain_miner.py doctor
+python generation_two/scripts/brain_miner.py start
+```
+
+- `doctor` checks Python, timezone data, BRAIN credentials, lane budgets against the daily simulation cap, the hypothesis library, and a live grok CLI health check.
+- `start` launches every lane. Defaults are USA TOP3000 (daily budget 2400, concurrency 5) and USA TOP1000 (600, concurrency 3), overridable with `miner.local.json` copied from `miner.example.json`. One Ctrl-C drains in-flight simulations; a second exits immediately. Unfinished simulations resume from their saved URLs.
+- LLM calls use the logged-in `grok` CLI and the SuperGrok / Heavy subscription. `start` defaults effort to `xhigh` and parallel calls to 6 when those environment variables are unset. Field annotation uses `medium`, the critic uses `high`, and the memo uses `medium`.
+- If `grok` is missing or the health check fails, `start` keeps the systematic search and skips the agent team.
+- Agent outputs use origins `llm`, `llm_evolve`, and `llm_rescue`. They pass the same typesys gate, dedup, field budgets, and crowding rules as templates.
+- A SELF_CORRELATION rescue includes the correlated submitted alphas and a Sharpe target of 1.1 times the strongest blocking peer.
+- `auto` prefers the grok CLI. `WQ_LLM_BACKEND=openai` plus `WQ_LLM_BASE_URL` / `WQ_LLM_API_KEY` / `WQ_LLM_MODEL` is the API-key fallback.
+
 ---
 
 ## Current Development Stage
@@ -882,13 +897,19 @@ Do not skip directly to advanced evolution before Phase B and Phase C are comple
 
 ## Immediate Next Task
 
-Immediate work is on the brain_miner engine:
+The running system is `brain_miner`. After grok CLI login:
+
+```bash
+python generation_two/scripts/brain_miner.py doctor
+python generation_two/scripts/brain_miner.py start
+```
+
+`start` is the whole loop: both lanes, systematic search, the Grok agent team, submit checks, the daily-budget pause, and crash restart. It does not submit.
 
 ```text
-1. Keep the continuous brain_miner run healthy: error rate, near-pass rate, submittable alphas
-2. Tune stage thresholds and templates from experiment-store evidence
-3. Configure an LLM provider and use brain_miner/llm.py for field annotation and hypothesis templates, A/B-tested against the systematic baseline by near-pass rate per simulation
-4. Add self-correlation-aware selection among submittable alphas
+1. Keep that continuous run healthy across the daily simulation limit
+2. Compare llm / llm_evolve / llm_rescue results with the systematic baseline by near-pass rate per simulation
+3. Submit only with `submit <alpha_id> --confirm` after a person reviews the alpha
 ```
 
 Legacy sidecar tasks (research state report, field family classifier, generation policy, A-B hybrid planning, SuperAlpha readiness) stay frozen until the engine has produced 10–20 submitted alphas.

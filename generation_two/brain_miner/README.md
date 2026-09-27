@@ -102,7 +102,7 @@ python generation_two/scripts/brain_miner.py submit <alpha_id> --confirm   # 手
 
 ## 长期运行
 
-用守护脚本，进程崩溃或一轮跑完后会自动重启，按一次 Ctrl-C 才停止：
+日常用上面的 `start`。它自己重启崩溃的通道，并在每日额度用完后暂停到次日。下面的守护脚本是单通道的替代方式，进程崩溃或一轮跑完后会自动重启，按一次 Ctrl-C 才停止：
 
 ```bash
 tmux new -s miner 'HOURS=24 CONCURRENCY=5 RUN_ARGS="--daily-budget 2400" generation_two/scripts/run_brain_miner_forever.sh'
@@ -146,10 +146,12 @@ python generation_two/scripts/brain_miner.py library finnews_nlp_scores
 - 它们的提交检查失败在自相关（约 0.80）：和账户里已提交的 fundamental6 alpha（Sharpe 1.65）是同一个想法。平台的豁免条件是 Sharpe 高出 10%，即 1.82 以上。引擎因此把相关字段标为拥挤，转向其他数据集。
 - 纯系统化探针在新闻/NLP 数据上最高只到 Sharpe 1.63，并且卡在 Fitness 和子宇宙检查上。带经济学假设的模板明显更有效。所以假设库已扩到 15 个数据集、568 个候选，并刻意避开账户已提交 alpha 的主题。
 
-## LLM 在这套系统里的两种用法
+## LLM 的两条路径
 
-1. **离线研究（已完成）**：由 LLM 阅读字段描述，写出字段标注和假设模板，存进 `resources/hypotheses/`，经类型校验后入队。这次用的是 Grok。之后可以按同样的格式为新数据集或新区域补充。
-2. **运行时研究（配置后自动启用）**：设置 `WQ_LLM_*` 环境变量后，引擎每选中一个新数据集，都会在后台让 LLM 标注字段、提出假设模板；对只差一步的 alpha，会请它给出修改方案。所有输出都先经过类型校验，模板族以 `llm:` / `llm_repair` 开头，方便和系统模板对比效果。
+1. **运行时代理（`start` 的默认路径）**：登录 grok CLI 之后，`start` 会调用订阅额度。字段标注、研究员、评审、进化、拯救、研究纪要按上面的表触发。候选来源是 `llm`、`llm_evolve`、`llm_rescue`。自相关失败的拯救请求里带有相关的已提交 alpha，以及通过豁免所需的 Sharpe（对方 Sharpe 的 1.1 倍）。
+2. **离线假设库**：`resources/hypotheses/` 里是事先写好的字段标注和模板，选中数据集时一并入队，来源以 `library:` 开头。可以为新区域按同样格式补充。
+
+没有 grok CLI、健康检查也失败时，`start` 继续系统化搜索，只是不调用代理。`WQ_LLM_BACKEND=openai` 加上 `WQ_LLM_BASE_URL`、`WQ_LLM_API_KEY`、`WQ_LLM_MODEL` 可以改用按 token 计费的兼容接口。
 
 ## 实测得到的平台规则
 
@@ -161,17 +163,13 @@ python generation_two/scripts/brain_miner.py library finnews_nlp_scores
 - 接近每日上限时，模拟照常完成，但子模拟状态变为 WARNING，并附带"还剩 N 次"的提示。引擎按有 alpha id 即成功处理，并据此暂停。
 - 公开文献里有名的异象（分析师分歧、财务困境、低波动、内部人买入、期权订单不平衡、机构持仓集中）单独做都会因生产相关超标失败（实测 0.77–0.92）。引擎会剪掉这类字段，并用均衡权重的跨数据集组合去降低生产相关。
 
-## 可选：接入 LLM
+## 单通道运行
 
-`llm.py` 提供三个角色：字段语义标注、提出假设模板、给近失 alpha 提修改方案。LLM 的所有输出都要先通过类型校验才会入队。配置任意 OpenAI 兼容接口即可启用：
+`start` 是默认入口。只想跑一个区域或一个宇宙时，用 `run`，它和 `start` 共用同一个 grok CLI：
 
 ```bash
-export WQ_LLM_BASE_URL=https://api.x.ai/v1      # 或 https://api.deepseek.com/v1 等
-export WQ_LLM_API_KEY=...
-export WQ_LLM_MODEL=grok-4
+python generation_two/scripts/brain_miner.py run --hours 8 --concurrency 6 --daily-budget 2400
 ```
-
-没有配置时，引擎只跑系统化搜索，不受影响。
 
 ## 目录
 
@@ -183,7 +181,9 @@ export WQ_LLM_MODEL=grok-4
 | `templates.py` | 各阶段模板 |
 | `pipeline.py` | 根据结果决定下一步（取反、展开、分组、精修、组合） |
 | `store.py` / `scheduler.py` / `report.py` | 实验库、Thompson 调度、报表 |
-| `runner.py` / `cli.py` | 持续运行循环和命令行 |
-| `llm.py` | 可选的 LLM 研究助手 |
+| `runner.py` / `cli.py` / `service.py` | 单通道循环、命令行、多通道服务（`doctor` / `start`） |
+| `llm.py` / `llm_research.py` | 提示词、解析，以及字段标注和单研究员 |
+| `llm_backends.py` | grok CLI 后端；没有 CLI 时回退到 OpenAI 兼容接口 |
+| `agent_team.py` | 研究员、评审、进化、拯救、研究纪要 |
 
 运行数据都在 `generation_two/brain_miner/data/`，已被 git 忽略。
