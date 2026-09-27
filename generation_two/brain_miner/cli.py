@@ -235,6 +235,8 @@ def cmd_start(args: argparse.Namespace, config: MinerConfig) -> int:
     service_config = ServiceConfig.load(args.config)
     if args.no_llm:
         service_config.llm_enabled = False
+    os.environ.setdefault("WQ_GROK_EFFORT", "xhigh")
+    os.environ.setdefault("WQ_GROK_MAX_PARALLEL", "6")
     backend = make_llm_backend(service_config.llm_backend) if service_config.llm_enabled else None
     if backend is not None and hasattr(getattr(backend, "config", None), "log_dir"):
         backend.config.log_dir = Path(service_config.data_dir) / "llm" / "calls"
