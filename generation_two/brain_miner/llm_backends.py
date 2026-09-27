@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .llm import LLMClient, LLMConfig, LLMError
+from .llm import LLMClient, LLMConfig, LLMError, extract_json
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +31,11 @@ _DISALLOWED_TOOLS = (
 _INPUT_KEYS = ("input_tokens", "prompt_tokens", "inputTokens", "promptTokens")
 _OUTPUT_KEYS = ("output_tokens", "completion_tokens", "outputTokens", "completionTokens")
 _JSON_INSTRUCTION = "Answer with a single JSON object only."
+# The CLI is a coding agent; without this it sometimes spends its turns looking for workspace files.
+_HEADLESS_NOTE = (
+    "Headless request: no tools, files or workspace are available, so do not look for any. "
+    "Answer directly from this prompt."
+)
 _HEALTH_PROMPT = 'Reply with the JSON {"ok": true}'
 _BACKENDS = frozenset({"auto", "grok_cli", "openai", "none"})
 _TRUE = frozenset({"1", "true", "yes", "y", "on"})
@@ -229,6 +234,8 @@ def _render_prompt(messages: Any, *, json_mode: bool) -> str:
         parts.append("SYSTEM INSTRUCTIONS\n" + "\n\n".join(systems))
     if conversation:
         parts.append("\n\n".join(conversation))
+    if parts:
+        parts.append(_HEADLESS_NOTE)
     if json_mode:
         parts.append(_JSON_INSTRUCTION)
     body = "\n\n".join(parts).strip()
@@ -354,6 +361,14 @@ def _response_text(payload: dict[str, Any]) -> str | None:
     if isinstance(text, str) and text.strip():
         return text
     return None
+
+
+def _has_json(text: str) -> bool:
+    try:
+        extract_json(text)
+    except LLMError:
+        return False
+    return True
 
 
 def _auth_failed(stdout: str, stderr: str) -> bool:
@@ -579,6 +594,7 @@ class GrokCLIBackend:
                     json_schema=json_schema if isinstance(json_schema, dict) else None,
                     timeout=timeout,
                     effort=effort,
+                    json_mode=json_mode,
                 )
             except LLMError:
                 self._record_failure()
@@ -609,6 +625,7 @@ class GrokCLIBackend:
         json_schema: dict[str, Any] | None,
         timeout: float | None,
         effort: str | None = None,
+        json_mode: bool = False,
     ) -> tuple[str, dict[str, Any] | None, float]:
         retries = _retry_limit(self.config.max_retries)
         call_timeout = _call_timeout(self.config.timeout, timeout)
@@ -663,11 +680,14 @@ class GrokCLIBackend:
                     raise GrokAuthError(_AUTH_MESSAGE)
                 payload = _last_json_object(stdout) if code == 0 else None
                 text = _response_text(payload) if payload is not None else None
-                if text is not None and payload is not None:
+                if text is not None and payload is not None and json_mode and not _has_json(text):
+                    last_error = f"grok CLI answered without JSON: {_first_line(text, 160)}"
+                elif text is not None and payload is not None:
                     usage = payload.get("usage")
                     parsed = usage if isinstance(usage, dict) else None
                     return text, parsed, _cost_usd(payload)
-                last_error = _failure_message(code, payload, stderr)
+                else:
+                    last_error = _failure_message(code, payload, stderr)
             if attempt >= retries:
                 break
             self._sleep(_backoff(attempt))

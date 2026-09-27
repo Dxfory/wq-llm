@@ -169,6 +169,10 @@ def _emit(mode, prompt, args):
     if mode == "empty":
         sys.stdout.write(json.dumps({"text": "   ", "usage": {"input_tokens": 1, "output_tokens": 1}}) + "\\n")
         return 0
+    if mode == "prose":
+        text = "I'll check the workspace for annotation conventions first."
+        sys.stdout.write(json.dumps({"text": text, "usage": {"input_tokens": 3, "output_tokens": 2}}) + "\\n")
+        return 0
     payload = _payload(prompt, args)
     if mode == "extra":
         sys.stdout.write("note: headless run\\n")
@@ -537,6 +541,32 @@ def test_extra_lines_and_pretty_json(monkeypatch, tmp_path):
     second = json.loads(backend.chat([{"role": "user", "content": "two-longer"}]))
     assert first["ok"] is True and second["ok"] is True
     assert first["prompt_chars"] != second["prompt_chars"]
+
+
+def test_json_mode_retries_prose_without_json(monkeypatch, tmp_path):
+    _clear_env(monkeypatch)
+    binary = install_fake_grok(tmp_path)
+    log = tmp_path / "calls.jsonl"
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps(["prose", "ok", "prose"]), encoding="utf-8")
+    monkeypatch.setenv("WQ_FAKE_GROK_LOG", str(log))
+    monkeypatch.setenv("WQ_FAKE_GROK_PLAN", str(plan))
+    sleeps = []
+    backend = GrokCLIBackend(GrokCLIConfig(binary=str(binary), max_retries=2), sleep=sleeps.append)
+    result = json.loads(backend.chat([{"role": "user", "content": "annotate"}]))
+    assert result["ok"] is True
+    assert sleeps == [2.0]
+    assert len(_read_log(log)) == 2
+    assert "no tools, files or workspace" in _read_log(log)[0]["prompt"]
+
+    plain = backend.chat([{"role": "user", "content": "chat"}], json_mode=False)
+    assert plain == "I'll check the workspace for annotation conventions first."
+    assert len(_read_log(log)) == 3
+
+    plan.write_text(json.dumps(["prose"]), encoding="utf-8")
+    strict = GrokCLIBackend(GrokCLIConfig(binary=str(binary), max_retries=0), sleep=sleeps.append)
+    with pytest.raises(LLMError, match="without JSON: I'll check the workspace"):
+        strict.chat([{"role": "user", "content": "annotate"}])
 
 
 def test_retries_backoff_then_success(monkeypatch, tmp_path):
