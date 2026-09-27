@@ -1,8 +1,60 @@
 # brain_miner：WorldQuant BRAIN 因子挖掘引擎
 
-一个独立、可断点续跑的挖掘循环。它直接对接 BRAIN API，用类型化的 FASTEXPR 校验保证表达式合法，用分阶段的系统化搜索代替随机拼公式，并把提交检查（自相关、生产相关）纳入自动流程。
+一个独立、可断点续跑的挖掘系统。它直接对接 BRAIN API，用类型化的 FASTEXPR 校验保证表达式合法，用分阶段的系统化搜索代替随机拼公式，把提交检查（自相关、生产相关）纳入自动流程，并由一组 Grok 代理持续提出假设、审查、进化和拯救因子。
 
 它不依赖 `generation_two` 里的旧生成器、GUI 或旧数据库，也不会修改它们。
+
+## 快速开始（任何一台机器）
+
+1. 安装 Python 3.10 或更高版本，拉取代码，在仓库根目录安装依赖：
+
+```bash
+python -m pip install -r generation_two/brain_miner/requirements.txt
+```
+
+2. 配置 BRAIN 凭证（二选一，都不进仓库）：
+   - 环境变量 `WQ_BRAIN_EMAIL`、`WQ_BRAIN_PASSWORD`；
+   - 或者写文件 `~/.config/wq_brain/credential.json`，内容为 `["邮箱", "密码"]`（Windows 下是 `%USERPROFILE%\.config\wq_brain\credential.json`）。
+
+3. 安装 Grok 命令行并登录。调用走你的 SuperGrok / SuperGrok Heavy 订阅额度：
+
+```bash
+curl -fsSL https://x.ai/cli/install.sh | bash      # macOS / Linux；Windows 在 Git Bash 或 WSL 里执行
+grok login --device-auth                           # 按提示在浏览器打开链接、输入验证码
+sudo apt install -y bubblewrap                     # 仅 Linux，可选：让 grok 在 strict 沙箱里运行
+```
+
+4. 自检，然后启动：
+
+```bash
+python generation_two/scripts/brain_miner.py doctor
+python generation_two/scripts/brain_miner.py start
+```
+
+`start` 会先跑一遍自检，然后启动全部通道：默认 USA TOP3000 每天 2400 次模拟、USA TOP1000 每天 600 次。它会自动挑数据集、挖掘、调用 Grok 代理、跑提交检查，崩溃自动重建，每日额度用完暂停到次日，一直运行到你按 Ctrl-C。按一次会收尾后退出，按两次立即退出，下次启动会接着跑。建议放在 tmux、screen 或一个不关闭的终端窗口里。
+
+5. 查看结果：
+
+```bash
+python generation_two/scripts/brain_miner.py report --all    # 每个通道的通过率、候选榜、可提交列表
+```
+
+日志在 `generation_two/brain_miner/data/logs/miner.log`；LLM 调用记录在 `data/llm/calls/`；研究纪要在 `data/llm/memo_<通道>.md`。日志出现 `SUBMITTABLE` 表示有可提交的 alpha，确认后运行 `submit <alpha_id> --confirm`。引擎不会自动提交。
+
+想调整通道、预算或并发，把 `generation_two/brain_miner/miner.example.json` 复制成同目录下的 `miner.local.json` 再修改（这个文件不进仓库）。Grok 相关参数用环境变量调整：`WQ_GROK_EFFORT`（默认 `xhigh`）、`WQ_GROK_MAX_PARALLEL`（默认 6 个代理并行）、`WQ_GROK_MODEL`（默认用 CLI 的默认模型）、`WQ_GROK_SANDBOX`（默认 `strict`，没有沙箱支持时自动降级）。
+
+## LLM 在系统里做什么
+
+| 代理 | 何时触发 | 做什么 |
+|---|---|---|
+| 字段标注 | 每个数据集第一次被研究时 | 读字段描述，判断经济含义、单位、更新频率、是否是有效信号，排除日期和代码类字段 |
+| 研究员 | 新数据集入队、待跑的 LLM 候选少于 150 个时（每 10 分钟最多一个数据集） | 结合字段标注、研究纪要、已知拥挤主题和你已提交的 alpha，提出假设模板 |
+| 评审 | 每批假设 | 按新颖性、经济逻辑、换手和覆盖风险打分，只放行 5 分以上的；分数决定模拟优先级 |
+| 进化 | 每完成 150 次模拟 | 把有效结构迁移到其他数据集的相似字段，为高相关的强信号设计去相关组合，并做变异 |
+| 拯救 | 出现只差一步的 alpha，或提交检查因相关性失败 | 结合逐年表现、失败检查的数值、相关的已提交 alpha 和它的 Sharpe、已经试过的改法，给出定向修改 |
+| 研究纪要 | 每完成 300 次模拟 | 总结什么有效、什么拥挤、下一步试什么，作为所有代理的共享记忆 |
+
+所有代理的输出都要先通过类型校验和去重才会入队，然后由同一套调度、预算和剪枝机制处理。它们产出的候选在报表里以 `llm:`、`llm_evolve`、`llm_rescue` 开头，可以和系统模板对比效果。
 
 ## 工作方式
 
