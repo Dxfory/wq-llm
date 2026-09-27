@@ -262,6 +262,13 @@ class BrainClient:
         names = [p.get("name") for p in ((data.get("schema") or {}).get("properties") or [])]
         return [dict(zip(names, record)) for record in data.get("records") or []]
 
+    def self_correlations(self, alpha_id: str, *, timeout: float = 300.0, limit: int = 5) -> list[dict[str, Any]]:
+        data = self.poll(f"/alphas/{alpha_id}/correlations/self", timeout=timeout)
+        names = [p.get("name") for p in ((data.get("schema") or {}).get("properties") or [])]
+        rows = [dict(zip(names, record)) for record in data.get("records") or []]
+        rows.sort(key=lambda r: -(r.get("correlation") or 0.0))
+        return rows[:limit]
+
     def set_alpha_properties(
         self, alpha_id: str, *, name: str | None = None, tags: Iterable[str] | None = None, description: str | None = None
     ) -> None:

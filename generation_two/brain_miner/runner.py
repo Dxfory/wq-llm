@@ -89,6 +89,7 @@ class MiningRunner:
         self._llm_lock = threading.Lock()
         self._last_evolve_at = 0
         self._last_memo_at = 0
+        self._last_research_at = 0.0
         self._active: dict[Future, list[int]] = {}
         self._check_future: Future | None = None
         self._corr_queue: deque[dict[str, Any]] = deque()
@@ -264,15 +265,55 @@ class MiningRunner:
             updated.get("expr"),
         )
 
+    def _enrich_for_rescue(self, row: dict[str, Any]) -> dict[str, Any]:
+        """Attach yearly stats and self-correlation peers so the rescue agent sees why it failed."""
+        enriched = dict(row)
+        meta = dict(row.get("meta") or {})
+        alpha_id = row.get("alpha_id")
+        if alpha_id:
+            try:
+                meta["yearly"] = [
+                    {k: y.get(k) for k in ("year", "sharpe", "returns", "turnover", "fitness", "stage")}
+                    for y in self.client.yearly_stats(str(alpha_id))
+                ]
+            except BrainError as exc:
+                logger.debug("yearly stats unavailable for %s: %s", alpha_id, exc)
+            checks = {c.get("name"): c for c in row.get("submit_checks") or []}
+            if (checks.get("SELF_CORRELATION") or {}).get("result") == "FAIL":
+                try:
+                    meta["self_corr_peers"] = [
+                        {k: p.get(k) for k in ("id", "name", "correlation", "sharpe", "fitness", "turnover")}
+                        for p in self.client.self_correlations(str(alpha_id))
+                    ]
+                except BrainError as exc:
+                    logger.debug("self-correlation peers unavailable for %s: %s", alpha_id, exc)
+        enriched["meta"] = meta
+        return enriched
+
     def _maybe_rescue(self, row: dict[str, Any]) -> None:
         try:
             if self.team is not None:
                 if self.team.wants_rescue(row):
-                    self._submit_llm(f"rescue #{row['id']}", self.team.rescue, row)
+                    self._submit_llm(f"rescue #{row['id']}", lambda r=row: self.team.rescue(self._enrich_for_rescue(r)))
             elif self.researcher is not None and self.researcher.wants_repair(row):
                 self._submit_llm(f"repair #{row['id']}", self.researcher.repair, row)
         except Exception:
             logger.exception("[%s] rescue scheduling failed for experiment %s", self.name, row.get("id"))
+
+    def _pending_llm_candidates(self) -> int:
+        rows = self.store.query(
+            "SELECT COUNT(*) AS n FROM experiments WHERE status = 'pending' AND origin IN ('llm', 'llm_evolve', 'llm_rescue', 'library')"
+        )
+        return int(rows[0]["n"]) if rows else 0
+
+    def _next_research_target(self) -> str | None:
+        catalog = self.pipeline.catalog
+        if catalog is None:
+            return None
+        for ds in catalog.ranked_datasets():
+            if not self.store.kv_get(f"agent_research:{ds.dataset_id}") and not self.store.kv_get(f"research_started:{ds.dataset_id}"):
+                return ds.dataset_id
+        return None
 
     def _collect_finished(self) -> None:
         finished = [f for f in self._active if f.done()]
@@ -347,6 +388,7 @@ class MiningRunner:
             return
 
         def task() -> int:
+            self.pipeline.ensure_dataset_fields(dataset_id)
             self.researcher.annotations(dataset_id)
             probes = self.researcher.normalized_probes(dataset_id)
             added = self.pipeline.enqueue(probes, base_settings=self.pipeline.base_settings(), dataset_id=dataset_id) if probes else 0
@@ -361,6 +403,13 @@ class MiningRunner:
     def _maybe_run_agents(self) -> None:
         if self.team is None or self.llm_backlog() > 4:
             return
+        now = self.clock()
+        if now - self._last_research_at >= 600.0 and self._pending_llm_candidates() < 150:
+            self._last_research_at = now
+            target = self._next_research_target()
+            if target:
+                self.store.kv_set(f"research_started:{target}", now)
+                self._research_dataset(target)
         if self.stats.completed - self._last_evolve_at >= self.evolve_every:
             self._last_evolve_at = self.stats.completed
             self._submit_llm("evolve", self.team.evolve)

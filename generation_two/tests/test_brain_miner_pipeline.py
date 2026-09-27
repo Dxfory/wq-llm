@@ -513,3 +513,80 @@ def test_runner_respects_daily_budget_and_platform_limit(setup):
     assert store2.get(row["id"])["status"] == "pending"
     runner2.shutdown(wait=True)
     store2.close()
+
+
+class FakeTeam:
+    enabled = True
+
+    def __init__(self):
+        self.rescued, self.researched, self.evolved, self.memos = [], [], 0, 0
+
+    def wants_rescue(self, row):
+        if row["id"] in [r["id"] for r in self.rescued]:
+            return False
+        near_miss = (row.get("sharpe") or 0) >= 1.0 and not row.get("is_pass")
+        failed_check = bool(row.get("checked_at")) and not row.get("submittable")
+        return near_miss or failed_check
+
+    def rescue(self, row):
+        self.rescued.append(row)
+        return 0
+
+    def research_dataset(self, dataset_id):
+        self.researched.append(dataset_id)
+        return 0
+
+    def evolve(self):
+        self.evolved += 1
+        return 0
+
+    def update_memo(self):
+        self.memos += 1
+        return "memo"
+
+
+class FakeResearcher:
+    enabled = True
+
+    def annotations(self, dataset_id):
+        return {}
+
+    def normalized_probes(self, dataset_id):
+        return []
+
+    def wants_repair(self, row):
+        return False
+
+
+class YearlyClient(FakeClient):
+    def yearly_stats(self, alpha_id):
+        return [{"year": "2023", "sharpe": 0.4, "returns": 0.01, "turnover": 0.1, "fitness": 0.2, "stage": "TEST", "pnl": 1}]
+
+    def self_correlations(self, alpha_id):
+        return [{"id": "SUB1", "name": "old", "correlation": 0.81, "sharpe": 1.65, "fitness": 1.2, "turnover": 0.03}]
+
+    def check_alpha(self, alpha_id, *, timeout=0):
+        return [{"name": "SELF_CORRELATION", "result": "FAIL", "value": 0.81, "limit": 0.7}, {"name": "PROD_CORRELATION", "result": "PENDING"}]
+
+
+def test_runner_drives_agent_team_rescue_research_and_evolution(setup):
+    config, store, _ = setup
+    fields = FIELDS + [{"id": "fld_gamma", "type": "MATRIX", "dataset": "ds2", "coverage": 0.9}]
+    pipeline = Pipeline(store, config, catalog=RankedCatalog(fields))
+    pipeline.seed_dataset("ds1")
+    team = FakeTeam()
+
+    def sharpe_for(expr):
+        return 1.7 if "group_" in expr else (1.1 if "fld_alpha" in expr else 0.1)
+
+    runner = MiningRunner(
+        YearlyClient(sharpe_for), store, pipeline, config, sleep=lambda s: None,
+        researcher=FakeResearcher(), team=team, llm_workers=2, evolve_every=5, memo_every=10,
+    )
+    runner.run(max_simulations=60, auto_seed=False)
+    runner.shutdown(wait=True)
+    assert team.rescued, "near misses must be sent to the rescue agent"
+    assert all(r["meta"].get("yearly") for r in team.rescued)
+    assert any(r["meta"].get("self_corr_peers") for r in team.rescued), "failed self-correlation rows carry peers"
+    assert team.researched and team.researched[0] in ("ds1", "ds2")
+    assert team.evolved >= 1 and team.memos >= 1
