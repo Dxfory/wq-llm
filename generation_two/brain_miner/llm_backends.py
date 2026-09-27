@@ -554,6 +554,7 @@ class GrokCLIBackend:
         json_mode: bool = True,
         json_schema: dict[str, Any] | None = None,
         timeout: float | None = None,
+        effort: str | None = None,
     ) -> str:
         del temperature, max_tokens
         self._record_call()
@@ -577,6 +578,7 @@ class GrokCLIBackend:
                     work_dirs,
                     json_schema=json_schema if isinstance(json_schema, dict) else None,
                     timeout=timeout,
+                    effort=effort,
                 )
             except LLMError:
                 self._record_failure()
@@ -606,15 +608,17 @@ class GrokCLIBackend:
         *,
         json_schema: dict[str, Any] | None,
         timeout: float | None,
+        effort: str | None = None,
     ) -> tuple[str, dict[str, Any] | None, float]:
         retries = _retry_limit(self.config.max_retries)
         call_timeout = _call_timeout(self.config.timeout, timeout)
         last_error = "grok CLI failed"
+        base_config = replace(self.config, effort=effort) if isinstance(effort, str) and effort.strip() else self.config
         for attempt in range(retries + 1):
             state.attempts = attempt + 1
             work_dir = tempfile.mkdtemp(prefix="wq-grok-cwd-")
             work_dirs.append(work_dir)
-            effective_config = replace(self.config, sandbox="off") if self._sandbox_disabled else self.config
+            effective_config = replace(base_config, sandbox="off") if self._sandbox_disabled else base_config
             argv = _command_argv(
                 binary,
                 _cli_args(

@@ -144,6 +144,19 @@ def _signed(sign: int, value: Any) -> Any:
         return value
 
 
+ANNOTATION_EFFORT = "medium"
+
+
+def chat_with_effort(llm: Any, messages: list[dict[str, Any]], effort: str | None = None) -> str:
+    """Per-call reasoning effort for backends that support it (the grok CLI); others ignore it."""
+    if effort:
+        try:
+            return llm.chat(messages, json_mode=True, effort=effort)
+        except TypeError:
+            pass
+    return llm.chat(messages, json_mode=True)
+
+
 def _field_id(field: Mapping[str, Any]) -> str:
     raw = field.get("id")
     if isinstance(raw, str):
@@ -328,7 +341,7 @@ class LLMResearcher:
         known = {_field_id(field) for field in chunk}
         known.discard("")
         try:
-            text = self.llm.chat(build_field_annotation_messages(dict(dataset), list(chunk)), json_mode=True)
+            text = chat_with_effort(self.llm, build_field_annotation_messages(dict(dataset), list(chunk)), ANNOTATION_EFFORT)
             return parse_field_annotations(text, known)
         except Exception as exc:
             _swallow(exc)

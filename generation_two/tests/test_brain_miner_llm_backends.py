@@ -969,3 +969,16 @@ def test_sandbox_failure_falls_back_once_and_reports_stderr(monkeypatch, tmp_pat
     with pytest.raises(LLMError) as raised:
         failing.chat([{"role": "user", "content": "x"}])
     assert "grok CLI failed with exit 1: runtime error" in str(raised.value)
+
+
+def test_per_call_effort_overrides_config(monkeypatch, tmp_path):
+    _clear_env(monkeypatch)
+    binary = install_fake_grok(tmp_path)
+    log = tmp_path / "calls.jsonl"
+    monkeypatch.setenv("WQ_FAKE_GROK_LOG", str(log))
+    backend = GrokCLIBackend(GrokCLIConfig(binary=str(binary), effort="xhigh", max_retries=0))
+    backend.chat([{"role": "user", "content": "a"}], effort="medium")
+    backend.chat([{"role": "user", "content": "b"}])
+    first, second = [r["argv"] for r in _read_log(log)]
+    assert first[first.index("--effort") + 1] == "medium"
+    assert second[second.index("--effort") + 1] == "xhigh"
