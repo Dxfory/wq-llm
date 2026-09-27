@@ -81,6 +81,50 @@ SuperAlpha readiness
 
 ---
 
+## Primary Workflow: brain_miner Engine
+
+Since 2026-09 the primary mining workflow is the standalone engine in:
+
+```text
+generation_two/brain_miner/
+```
+
+It replaces random and LLM-index generation with a typed, staged, result-driven search that talks to BRAIN directly. See `generation_two/brain_miner/README.md`.
+
+Evidence behind the switch:
+
+- all 13 submitted alphas on the account came from `ts_op(winsorize(ts_backfill(field, 120), std=4), d)` and `group_op(..., densify(group))` templates
+- the legacy generator produced no submittable alpha after its operator blacklist removed `group_*`, `ts_backfill`, `bucket`, `trade_when`, `vec_*` and lookbacks above 60
+- alphas that pass IS checks mostly fail on PROD_CORRELATION (crowded ideas), so dataset choice must account for crowding
+
+Rules for the engine:
+
+- Expressions are gated by `brain_miner/typesys.py` (live operator signatures, field types, lookback range, required keywords), not by the legacy operator blacklist. Every REGULAR-scope operator in `brain_miner/resources/operators_live.json` is allowed when it type-checks.
+- COMBO-scope operators (`self_corr`, `reduce_*`, `combo_a`, `generate_stats`) must never appear in REGULAR alphas.
+- Negative-Sharpe alphas may be sign-flipped, except in regions whose simulated PnL includes trading costs (currently CHN).
+- The engine never submits automatically. `submit` requires `--confirm`.
+- Credentials come from `WQ_BRAIN_EMAIL` / `WQ_BRAIN_PASSWORD` or a file outside the repository. Never write them into the repository.
+- Runtime state lives in `generation_two/brain_miner/data/`, which is gitignored. Do not commit it.
+- Engine changes must keep `generation_two/tests/test_brain_miner_*.py` passing. These tests use fake HTTP sessions only.
+- The legacy rules below (Phase A/B/C gates, operator blacklist, sidecar-only roadmap) still apply to legacy generation paths: Step4/Step5/Step6, template lab and alpha_factory. They do not apply to `generation_two/brain_miner/`.
+
+How to run it, on any machine, after `grok login --device-auth`:
+
+```bash
+python generation_two/scripts/brain_miner.py doctor
+python generation_two/scripts/brain_miner.py start
+```
+
+- `doctor` checks Python, timezone data, BRAIN credentials, lane budgets against the daily simulation cap, the hypothesis library, and a live grok CLI health check.
+- `start` launches every lane. Defaults are USA TOP3000 (daily budget 2400, concurrency 5) and USA TOP1000 (600, concurrency 3), overridable with `miner.local.json` copied from `miner.example.json`. One Ctrl-C drains in-flight simulations; a second exits immediately. Unfinished simulations resume from their saved URLs.
+- LLM calls use the logged-in `grok` CLI and the SuperGrok / Heavy subscription. `start` defaults effort to `xhigh` and parallel calls to 6 when those environment variables are unset. Field annotation uses `medium`, the critic uses `high`, and the memo uses `medium`.
+- If `grok` is missing or the health check fails, `start` keeps the systematic search and skips the agent team.
+- Agent outputs use origins `llm`, `llm_evolve`, and `llm_rescue`. They pass the same typesys gate, dedup, field budgets, and crowding rules as templates.
+- A SELF_CORRELATION rescue includes the correlated submitted alphas and a Sharpe target of 1.1 times the strongest blocking peer.
+- `auto` prefers the grok CLI. `WQ_LLM_BACKEND=openai` plus `WQ_LLM_BASE_URL` / `WQ_LLM_API_KEY` / `WQ_LLM_MODEL` is the API-key fallback.
+
+---
+
 ## Current Development Stage
 
 The initial research sidecar pipeline has been implemented or is being completed:
@@ -114,15 +158,9 @@ Unified Research State Report
 → SuperAlpha Experiment Preparation
 ```
 
-Current immediate next task after Step 8:
+The sidecar pipeline is frozen. New work goes to the brain_miner engine (see "Primary Workflow" above and "Immediate Next Task" below).
 
-```text
-Unified Research State Report v1
-```
-
-This must remain sidecar-only.
-
-Do not directly connect all memory files to generation yet.
+Do not directly connect all memory files to legacy generation.
 
 ---
 
@@ -256,6 +294,8 @@ quantile
 unknown operators
 guessed ts_* operators
 ```
+
+Explicit approval: inside `generation_two/brain_miner/`, `ts_backfill`, `bucket`, `trade_when`, `group_*`, `vec_*`, `power`, `signed_power` and `quantile` are approved whenever they pass `typesys` validation. `self_corr` and `reduce_*` stay forbidden in REGULAR alphas because they are COMBO-scope operators.
 
 Heavy operators are:
 
@@ -857,30 +897,28 @@ Do not skip directly to advanced evolution before Phase B and Phase C are comple
 
 ## Immediate Next Task
 
-The immediate next task is:
+The running system is `brain_miner`. After grok CLI login:
 
-```text
-SA Readiness Analyzer v1
+```bash
+python generation_two/scripts/brain_miner.py doctor
+python generation_two/scripts/brain_miner.py start
 ```
 
-If Step 8 has already been completed, the next immediate task becomes:
+`start` is the whole loop: both lanes, systematic search, the Grok agent team, submit checks, the daily-budget pause, and crash restart. It does not submit.
 
 ```text
-Unified Research State Report v1
+1. Keep that continuous run healthy across the daily simulation limit
+2. Compare llm / llm_evolve / llm_rescue results with the systematic baseline by near-pass rate per simulation
+3. Submit only with `submit <alpha_id> --confirm` after a person reviews the alpha
 ```
 
-Unified Research State Report must be sidecar-only.
+Legacy sidecar tasks (research state report, field family classifier, generation policy, A-B hybrid planning, SuperAlpha readiness) stay frozen until the engine has produced 10–20 submitted alphas.
 
-Allowed likely files:
+Validation for engine changes:
 
-```text
-generation_two/tools/build_research_state_report.py
-generation_two/tests/test_build_research_state_report.py
-generation_two/reports/research_state_report.json
-generation_two/reports/research_state_summary.md
+```bash
+python -m pytest generation_two/tests/test_brain_miner_*.py -q
 ```
-
-It must not modify generation, simulation, GUI, storage schema, or real database files.
 
 ---
 
