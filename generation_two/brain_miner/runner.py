@@ -60,6 +60,11 @@ class MiningRunner:
         tag_submittable: bool = False,
         combo_every: int = 100,
         researcher: Any | None = None,
+        team: Any | None = None,
+        name: str = "miner",
+        llm_workers: int = 1,
+        evolve_every: int = 150,
+        memo_every: int = 300,
     ):
         self.client = client
         self.store = store
@@ -70,11 +75,20 @@ class MiningRunner:
         self.sleep = sleep
         self.tag_submittable = tag_submittable
         self.combo_every = combo_every
+        self.name = name
         self.researcher = researcher if researcher is not None and getattr(researcher, "enabled", False) else None
+        self.team = team if team is not None and getattr(team, "enabled", False) else None
+        self.evolve_every = evolve_every
+        self.memo_every = memo_every
         self.stats = RunStats()
         self.stop_event = threading.Event()
-        self._executor = ThreadPoolExecutor(max_workers=config.max_concurrent + 2, thread_name_prefix="miner")
-        self._llm_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="llm") if self.researcher else None
+        self._executor = ThreadPoolExecutor(max_workers=config.max_concurrent + 2, thread_name_prefix=f"{name}-sim")
+        uses_llm = self.researcher is not None or self.team is not None
+        self._llm_executor = ThreadPoolExecutor(max_workers=max(1, llm_workers), thread_name_prefix=f"{name}-llm") if uses_llm else None
+        self._llm_pending: set[Future] = set()
+        self._llm_lock = threading.Lock()
+        self._last_evolve_at = 0
+        self._last_memo_at = 0
         self._active: dict[Future, list[int]] = {}
         self._check_future: Future | None = None
         self._corr_queue: deque[dict[str, Any]] = deque()
@@ -90,6 +104,27 @@ class MiningRunner:
 
     def stop(self) -> None:
         self.stop_event.set()
+
+    def _submit_llm(self, label: str, fn: Callable[..., Any], *args: Any) -> None:
+        if self._llm_executor is None or self.stop_event.is_set():
+            return
+
+        def task() -> None:
+            try:
+                result = fn(*args)
+                if result:
+                    logger.info("[%s] LLM %s -> %s", self.name, label, result if isinstance(result, int) else "done")
+            except Exception:
+                logger.exception("[%s] LLM %s failed", self.name, label)
+
+        fut = self._llm_executor.submit(task)
+        with self._llm_lock:
+            self._llm_pending.add(fut)
+            self._llm_pending = {f for f in self._llm_pending if not f.done()}
+
+    def llm_backlog(self) -> int:
+        with self._llm_lock:
+            return sum(1 for f in self._llm_pending if not f.done())
 
     def _resume_running(self) -> None:
         by_url: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -216,12 +251,7 @@ class MiningRunner:
             self.pipeline.mark_corr_probe(updated)
             with self._corr_lock:
                 self._corr_queue.append(updated)
-        if self.researcher is not None and self._llm_executor is not None:
-            try:
-                if self.researcher.wants_repair(updated):
-                    self._llm_executor.submit(self.researcher.repair, updated)
-            except Exception:
-                logger.exception("LLM repair scheduling failed for experiment %d", exp_id)
+        self._maybe_rescue(updated)
         logger.info(
             "done #%d %s S=%.2f F=%.2f TO=%.3f pass=%s +%d | %s",
             exp_id,
@@ -233,6 +263,16 @@ class MiningRunner:
             added,
             updated.get("expr"),
         )
+
+    def _maybe_rescue(self, row: dict[str, Any]) -> None:
+        try:
+            if self.team is not None:
+                if self.team.wants_rescue(row):
+                    self._submit_llm(f"rescue #{row['id']}", self.team.rescue, row)
+            elif self.researcher is not None and self.researcher.wants_repair(row):
+                self._submit_llm(f"repair #{row['id']}", self.researcher.repair, row)
+        except Exception:
+            logger.exception("[%s] rescue scheduling failed for experiment %s", self.name, row.get("id"))
 
     def _collect_finished(self) -> None:
         finished = [f for f in self._active if f.done()]
@@ -263,6 +303,8 @@ class MiningRunner:
         skipped = self.pipeline.apply_correlation(updated)
         if skipped:
             logger.info("fields %s are crowded (prod_corr=%s); skipped %d pending candidates", updated.get("fields"), updated.get("prod_corr"), skipped)
+        if not updated.get("submittable"):
+            self._maybe_rescue(updated)
         if updated.get("submittable"):
             self.stats.submittable.append(alpha_id)
             logger.warning(
@@ -304,14 +346,27 @@ class MiningRunner:
         if self.researcher is None or self._llm_executor is None:
             return
 
-        def task() -> None:
+        def task() -> int:
             self.researcher.annotations(dataset_id)
             probes = self.researcher.normalized_probes(dataset_id)
             added = self.pipeline.enqueue(probes, base_settings=self.pipeline.base_settings(), dataset_id=dataset_id) if probes else 0
-            added += self.researcher.propose_templates(dataset_id)
-            logger.info("LLM research on %s enqueued %d candidates", dataset_id, added)
+            if self.team is not None:
+                added += self.team.research_dataset(dataset_id)
+            else:
+                added += self.researcher.propose_templates(dataset_id)
+            return added
 
-        self._llm_executor.submit(task)
+        self._submit_llm(f"research {dataset_id}", task)
+
+    def _maybe_run_agents(self) -> None:
+        if self.team is None or self.llm_backlog() > 4:
+            return
+        if self.stats.completed - self._last_evolve_at >= self.evolve_every:
+            self._last_evolve_at = self.stats.completed
+            self._submit_llm("evolve", self.team.evolve)
+        if self.stats.completed - self._last_memo_at >= self.memo_every:
+            self._last_memo_at = self.stats.completed
+            self._submit_llm("memo", self.team.update_memo)
 
     def _refresh_day(self, now: float) -> None:
         start = eastern_day_start(now)
@@ -376,8 +431,9 @@ class MiningRunner:
             logger.info("enqueued %d combination candidates", combos)
         self._resume_running()
         if self.researcher is not None:
+            marker = "agent_research" if self.team is not None else "llm_hypotheses"
             for dataset_id in self.store.kv_get("seeded_datasets", []) or []:
-                if not self.store.kv_get(f"llm_hypotheses:{dataset_id}"):
+                if not self.store.kv_get(f"{marker}:{dataset_id}"):
                     self._research_dataset(dataset_id)
         try:
             while True:
@@ -423,6 +479,7 @@ class MiningRunner:
                             logger.info("nothing left to simulate")
                             break
                 self._maybe_submit_check()
+                self._maybe_run_agents()
                 if self.stats.completed - self._last_combo_at >= self.combo_every:
                     self._last_combo_at = self.stats.completed
                     added = self.pipeline.enqueue_combos()

@@ -1,0 +1,17 @@
+{
+  "data_dir": null,
+  "llm": {
+    "enabled": true,
+    "backend": "auto"
+  },
+  "agents": {
+    "evolve_every": 150,
+    "memo_every": 300
+  },
+  "lanes": [
+    {"region": "USA", "universe": "TOP3000", "delay": 1, "daily_budget": 2400, "concurrency": 5},
+    {"region": "USA", "universe": "TOP1000", "delay": 1, "daily_budget": 600, "concurrency": 3}
+  ],
+  "submitted_refresh_hours": 6,
+  "restart_delay": 60
+}

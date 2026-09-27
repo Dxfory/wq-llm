@@ -25,7 +25,7 @@ logger = logging.getLogger("brain_miner")
 def _setup_logging(config: MinerConfig, verbose: bool) -> None:
     root = logging.getLogger()
     root.setLevel(logging.DEBUG if verbose else logging.INFO)
-    fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    fmt = logging.Formatter("%(asctime)s %(levelname)s [%(threadName)s] %(name)s: %(message)s")
     console = logging.StreamHandler(sys.stdout)
     console.setFormatter(fmt)
     root.addHandler(console)
@@ -198,11 +198,73 @@ def cmd_research(args: argparse.Namespace, config: MinerConfig) -> int:
 
 
 def cmd_report(args: argparse.Namespace, config: MinerConfig) -> int:
+    if args.all:
+        from .service import ServiceConfig
+
+        service_config = ServiceConfig.load(args.config)
+        for lane in service_config.lanes:
+            db = Path(service_config.data_dir) / lane.name / "miner.db"
+            if not db.exists():
+                print(f"## {lane.name}: no data yet\n")
+                continue
+            store = ExperimentStore(db)
+            report = build_report(store)
+            print(f"## Lane {lane.name}\n")
+            print(json.dumps(report, indent=1, default=str) if args.json else render_markdown(report))
+            store.close()
+        return 0
     store = ExperimentStore(config.db_path)
     report = build_report(store)
     print(json.dumps(report, indent=1, default=str) if args.json else render_markdown(report))
     store.close()
     return 0
+
+
+def cmd_doctor(args: argparse.Namespace, config: MinerConfig) -> int:
+    from .service import ServiceConfig, render_checks, run_doctor
+
+    service_config = ServiceConfig.load(args.config)
+    checks = run_doctor(service_config, check_llm=not args.no_llm)
+    print(render_checks(checks))
+    return 1 if any(not c.ok and c.critical for c in checks) else 0
+
+
+def cmd_start(args: argparse.Namespace, config: MinerConfig) -> int:
+    from .service import MiningService, ServiceConfig, describe, make_llm_backend, render_checks, run_doctor
+
+    service_config = ServiceConfig.load(args.config)
+    if args.no_llm:
+        service_config.llm_enabled = False
+    backend = make_llm_backend(service_config.llm_backend) if service_config.llm_enabled else None
+    if backend is not None and hasattr(getattr(backend, "config", None), "log_dir"):
+        backend.config.log_dir = Path(service_config.data_dir) / "llm" / "calls"
+    checks = run_doctor(service_config, backend=backend, check_llm=backend is not None)
+    print(render_checks(checks), flush=True)
+    if any(not c.ok and c.critical for c in checks):
+        print("fix the failed checks above, then run start again")
+        return 1
+    llm_check = next((c for c in checks if c.name == "LLM backend"), None)
+    if backend is not None and llm_check is not None and not llm_check.ok:
+        logger.warning("LLM backend unhealthy (%s); continuing without the agent team", llm_check.detail)
+        backend = None
+    logger.info("LLM backend: %s", describe(backend))
+    client = _client(config)
+    service = MiningService(service_config, client, backend)
+
+    def _stop(signum: int, _frame: Any) -> None:
+        if service.stop_event.is_set():
+            logger.warning("second signal: exiting now; in-flight simulations resume on next start")
+            logging.shutdown()
+            os._exit(130)
+        logger.warning("signal %d received; draining all lanes (send again to exit now)", signum)
+        service.stop()
+
+    signal.signal(signal.SIGINT, _stop)
+    signal.signal(signal.SIGTERM, _stop)
+    service.run_forever()
+    service.wait(timeout=180)
+    logging.shutdown()
+    os._exit(130)
 
 
 def cmd_status(args: argparse.Namespace, config: MinerConfig) -> int:
@@ -289,6 +351,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("report")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--all", action="store_true", help="report every lane of the service config")
+    p.add_argument("--config", type=Path, default=None)
+    p = sub.add_parser("doctor", help="check Python, dependencies, BRAIN login and the grok CLI")
+    p.add_argument("--config", type=Path, default=None)
+    p.add_argument("--no-llm", action="store_true")
+    p = sub.add_parser("start", help="run all lanes with the LLM agent team, supervised, until stopped")
+    p.add_argument("--config", type=Path, default=None)
+    p.add_argument("--no-llm", action="store_true")
     sub.add_parser("status")
     p = sub.add_parser("check", help="run the BRAIN submission check for one alpha")
     p.add_argument("alpha_id")
@@ -308,6 +378,8 @@ COMMANDS = {
     "replay": cmd_replay,
     "library": cmd_library,
     "report": cmd_report,
+    "doctor": cmd_doctor,
+    "start": cmd_start,
     "status": cmd_status,
     "check": cmd_check,
     "submit": cmd_submit,

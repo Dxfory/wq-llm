@@ -3,3 +3,4 @@ data/
 *.db-journal
 *.db-wal
 *.db-shm
+miner.local.json
